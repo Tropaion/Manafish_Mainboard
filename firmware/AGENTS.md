@@ -40,7 +40,9 @@ Communicates with the host firmware over USB CDC.
   `--execute` and a stopped Pi service; port `/dev/manafish-mcu`.
 - `tests/` — Unity tests (`test_*.c`), `mocks/`, `stubs/`, `support/`,
   `unity/`, and `test_startup_commands.py` (compiles the real startup function
-  with recording C stubs), the standalone Bosch SPI/USB buffer emulators, and
+  with recording C stubs), the standalone Bosch SPI/USB buffer emulators,
+  `test_am32_bootloader.c` (real ESC bank flasher against simulated AM32
+  bootloaders on a virtual one-wire UART), and
   `test_control_runtime.py` (real runtime/transport against a fake SDK),
   `test_control_smoke.py` (offline checks of bench evidence handling),
   `test_mainboard_bringup.py` (offline checks of the mainboard bench helper), and
