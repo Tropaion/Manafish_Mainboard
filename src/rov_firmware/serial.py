@@ -2,11 +2,15 @@
 
 import asyncio
 import contextlib
+from functools import partial
+import os
 from pathlib import Path
 
-from serial_asyncio_fast import open_serial_connection
+import serial
+from serial_asyncio_fast import connection_for_serial
 
 from .constants import (
+    MCU_FIRST_BOOT_FLASH_ATTEMPTS,
     MCU_FIRST_BOOT_RETRY_LIMIT,
     MCU_RUNTIME_CONFIG_STATE_APPLIED,
     MCU_RUNTIME_CONFIG_STATE_APPLYING,
@@ -17,6 +21,46 @@ from .log import log_error, log_info, log_warn
 from .models.toast import ToastContent
 from .rov_state import RovState
 from .toast import toast_error
+
+
+class _NonBlockingSerial(serial.Serial):
+    """Serial port whose writes never retry inside the event loop.
+
+    pyserial retries EAGAIN forever when ``write_timeout`` is 0, which the
+    asyncio transport always sets. A Pico that stops reading fills the TTY
+    queue and that retry loop then starves the whole firmware. Raising
+    ``BlockingIOError`` lets the transport buffer the data and wait until the
+    port is writable again.
+    """
+
+    def write(self, data: bytes | bytearray | memoryview) -> int:
+        if not self.is_open:
+            raise serial.PortNotOpenError
+        try:
+            return os.write(self.fd, data)
+        except BlockingIOError:
+            raise
+        except OSError as error:
+            msg = f"write failed: {error}"
+            raise serial.SerialException(msg) from error
+
+
+async def open_mcu_serial(
+    port: str,
+) -> tuple[asyncio.StreamReader, asyncio.StreamWriter]:
+    """Open the MCU serial port as a non-blocking asyncio stream pair."""
+    loop = asyncio.get_running_loop()
+    serial_instance = await loop.run_in_executor(
+        None, partial(_NonBlockingSerial, port, baudrate=115200)
+    )
+    reader = asyncio.StreamReader(loop=loop)
+    protocol = asyncio.StreamReaderProtocol(reader, loop=loop)
+    transport, _ = await connection_for_serial(loop, lambda: protocol, serial_instance)
+    # drain() then waits until the kernel accepted every byte, so callers'
+    # write timeouts fire instead of stale motor commands piling up.
+    transport.set_write_buffer_limits(high=0)
+    writer = asyncio.StreamWriter(transport, protocol, reader, loop)
+    return reader, writer
 
 
 class SerialManager:
@@ -36,6 +80,7 @@ class SerialManager:
         self.write_lock: asyncio.Lock = asyncio.Lock()
         self._first_boot_retries: int = 0
         self._first_boot_flashed: bool = False
+        self._first_boot_flash_attempts: int = 0
         self._connection_generation: int = 0
         self._mcu_protocol_config: tuple[str, int] | None = None
         self._mcu_protocol_request_id: int | None = None
@@ -85,6 +130,8 @@ class SerialManager:
                     self._first_boot_retries += 1
                     if (
                         not self._first_boot_flashed
+                        and self._first_boot_flash_attempts
+                        < MCU_FIRST_BOOT_FLASH_ATTEMPTS
                         and self._first_boot_retries >= MCU_FIRST_BOOT_RETRY_LIMIT
                     ):
                         await self._auto_flash_first_boot()
@@ -99,9 +146,7 @@ class SerialManager:
                             action=None,
                         )
                     return False
-                self.reader, self.writer = await open_serial_connection(
-                    url=serial_port, baudrate=115200
-                )
+                self.reader, self.writer = await open_mcu_serial(serial_port)
                 self._connection_generation += 1
                 self._mcu_protocol_config = None
                 self._mcu_protocol_request_id = None
@@ -129,17 +174,28 @@ class SerialManager:
                 return False
 
     async def _auto_flash_first_boot(self) -> None:
-        from .websocket.receive.mcu import flash_mcu_firmware  # noqa: PLC0415
+        from .websocket.receive.mcu import (  # noqa: PLC0415
+            bootsel_mcu_attached,
+            flash_mcu_firmware,
+        )
 
         if self.state.esc_firmware_recovery_required:
             log_warn("Skipping automatic MCU flash while ESC recovery is required.")
             return
-        self._first_boot_flashed = True
+        # An unplugged Pico is missing too; only a board in BOOTSEL needs firmware.
+        if not bootsel_mcu_attached():
+            return
+        # A Pico entering BOOTSEL is visible before udev grants access to it,
+        # so a failed flash gets retried after another round of lookups.
+        self._first_boot_flash_attempts += 1
+        self._first_boot_retries = 0
         board = self.state.rov_config.mcu_board
         log_warn(
             f"MCU not found after {MCU_FIRST_BOOT_RETRY_LIMIT} attempts. Auto-flashing {board.value} firmware..."
         )
-        await flash_mcu_firmware(self.state, board, show_toasts=True)
+        self._first_boot_flashed = await flash_mcu_firmware(
+            self.state, board, show_toasts=True
+        )
 
     async def ensure_connection(self) -> bool:
         """Return whether the MCU serial connection is ready for use."""

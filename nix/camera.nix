@@ -4,17 +4,59 @@
   ...
 }: let
   jq = lib.getExe pkgs.jq;
-  rpicamVid = lib.getExe' pkgs.rpi.rpicam-apps "rpicam-vid";
   systemctl = lib.getExe' pkgs.systemd "systemctl";
+  rpicamApps = pkgs.rpi.rpicam-apps;
+
+  # The firmware sends photo requests here (see rov_firmware/photo.py).
+  # systemd creates the directory for go2rtc, which starts the camera.
+  photoSocketDirectory = "manafish-camera";
+  photoSocket = "/run/${photoSocketDirectory}/photo.sock";
+
+  # rpicam-vid's streaming plus full-resolution photos on request, built
+  # against the same rpicam-apps library the stock apps use.
+  camerad = pkgs.stdenv.mkDerivation {
+    pname = "manafish-camerad";
+    version = "1.0.0";
+    src = ../camera;
+    nativeBuildInputs = [pkgs.pkg-config];
+    buildInputs = [rpicamApps pkgs.rpi.libcamera pkgs.boost];
+    buildPhase = ''
+      runHook preBuild
+      $CXX -std=c++20 -O2 -Wall -Wextra -Wno-unused-parameter -faligned-new \
+        -D_FILE_OFFSET_BITS=64 \
+        -I${rpicamApps}/include/rpicam-apps \
+        $(pkg-config --cflags libcamera) \
+        manafish_camerad.cpp -o manafish-camerad \
+        -L${rpicamApps}/lib -lrpicam_app \
+        $(pkg-config --libs libcamera) -lboost_program_options -pthread
+      runHook postBuild
+    '';
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 manafish-camerad $out/bin/manafish-camerad
+      runHook postInstall
+    '';
+    meta.mainProgram = "manafish-camerad";
+  };
   headlessRpicamApps = package:
-    package.override {
+    (package.override {
       withLibavEncoder = false;
       withDrmPreview = false;
       withQtPreview = false;
       withEglPreview = false;
       withWaylandPreview = false;
       withOpenCVPostProc = false;
-    };
+    }).overrideAttrs (_: {
+      # Upstream moved the v1.13.0 tag in October to code that needs a newer
+      # libcamera. Pin the original v1.13.0 commit that nixos-raspberrypi's
+      # hash was taken from, so a fresh download still matches it.
+      src = pkgs.fetchFromGitHub {
+        owner = "raspberrypi";
+        repo = "rpicam-apps";
+        rev = "6fcb0a3810715d05f01e06acb5f8e18e7d3a29cd";
+        hash = "sha256-JX/hPyDQ7SwhmDxb3PlzzaKaa2z4MBfwlxbIL5UrHwE=";
+      };
+    });
 
   # The camera settings live in the ROV config, which the firmware persists as
   # user `pi` with mode 0600. go2rtc therefore runs as `pi` (see below) so this
@@ -78,8 +120,8 @@
     }
 
     # The Pi 3 hardware H.264 encoder is limited to a 1920x1080 output frame.
-    WIDTH=$(clamp_int "$(get .camera.width)" 160 1920 1024)
-    HEIGHT=$(clamp_int "$(get .camera.height)" 160 1080 768)
+    WIDTH=$(clamp_int "$(get .camera.width)" 160 1920 1440)
+    HEIGHT=$(clamp_int "$(get .camera.height)" 160 1080 1080)
     # H.264 and the camera scaler require complete chroma pairs. The Python
     # model already enforces this, but repeat it here for manually edited or
     # otherwise corrupted persisted configuration.
@@ -101,7 +143,7 @@
       MAX_FRAMERATE=$ENCODER_MAX_FRAMERATE
     fi
     FRAMERATE=$(clamp_int "$(get .camera.framerate)" 1 "$MAX_FRAMERATE" 30)
-    BITRATE=$(clamp_int "$(get .camera.bitrate)" 1000000 25000000 3538944)
+    BITRATE=$(clamp_int "$(get .camera.bitrate)" 1000000 25000000 13996800)
     KEYFRAME_INTERVAL=$(clamp_int "$(get .camera.keyframeInterval)" 1 300 30)
     ROTATION=$(enum_or "$(get .camera.rotation)" 0 0 180)
     PROFILE=$(enum_or "$(get .camera.profile)" baseline baseline main high)
@@ -143,7 +185,7 @@
     if [ "$HFLIP" = "true" ]; then set -- "$@" --hflip; fi
     if [ "$VFLIP" = "true" ]; then set -- "$@" --vflip; fi
 
-    exec ${rpicamVid} "$@" -o -
+    exec ${lib.getExe camerad} --photo-socket "${photoSocket}" "$@" -o -
   '';
 
   # Applied by the firmware after a camera config change. Restarts the stream so
@@ -208,6 +250,9 @@ in {
       User = lib.mkForce "pi";
       Group = lib.mkForce "video";
       ProtectHome = lib.mkForce false;
+      # Owned by `pi`, so only the firmware can ask the camera for photos.
+      RuntimeDirectory = photoSocketDirectory;
+      RuntimeDirectoryMode = "0700";
     };
   };
 
@@ -226,7 +271,8 @@ in {
         origin = "*";
       };
       webrtc.listen = ":8555";
-      rtsp.listen = "";
+      # The app's object detection reads the camera from rtsp://<rov>:8554/cam.
+      rtsp.listen = ":8554";
       rtmp.listen = "";
     };
   };

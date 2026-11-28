@@ -300,14 +300,14 @@ class Camera(CamelCaseModel):
     value can never prevent the camera stream from starting.
     """
 
-    width: int = 1024
-    height: int = 768
+    width: int = 1440
+    height: int = 1080
     framerate: int = 30
     # Whether resolutions smaller than the largest supported crop the field of
     # view (via the imx477's faster 1332x990 sensor mode) instead of scaling
     # down from the full-FOV mode. See _max_framerate_for.
     crop_fov: bool = False
-    bitrate: int = 3_538_944
+    bitrate: int = 13_996_800
     keyframe_interval: int = 30
     profile: H264Profile = H264Profile.BASELINE
     level: H264Level = H264Level.LEVEL_4_2
@@ -455,6 +455,9 @@ class RovConfig(CamelCaseModel):
     camera: Camera = Camera()
     ip_address: str = "10.10.10.10"
     websocket_port: int = 9000
+    # The app's camera overlay layout for this ROV. The app owns its schema and
+    # defaults, so it is stored as-is; None means the app's default layout.
+    overlay: dict[str, Any] | None = None
 
     @field_validator("ip_address", mode="after")
     @classmethod
@@ -584,6 +587,7 @@ class PartialRovConfig(CamelCaseModel):
     camera: PartialCamera | None = None
     ip_address: str | None = None
     websocket_port: int | None = None
+    overlay: dict[str, Any] | None = None
 
     @field_validator("thruster_allocation", mode="before")
     @classmethod
@@ -621,12 +625,3 @@ class PartialRovConfig(CamelCaseModel):
 
 
 ThrusterTest = int
-
-
-class RegulatorSuggestions(CamelCaseModel):
-    """Suggestions for regulator tuning."""
-
-    pitch: AxisConfig
-    roll: AxisConfig
-    yaw: AxisConfig
-    depth: AxisConfig
