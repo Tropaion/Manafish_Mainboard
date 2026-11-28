@@ -48,7 +48,7 @@ flowchart LR
     imu["BMI270"]
     escsw["ESC power switch (GP14 / ESC_PWR_EN)"]
   end
-  app <-->|"Ethernet: WS 9000, go2rtc 1984, WebRTC 8555"| cm5
+  app <-->|"Ethernet: WS 9000, go2rtc 1984, WebRTC 8555, RTSP 8554, photos 9001"| cm5
   pse -->|"PoE center taps"| poe
   ws <-->|"SSH over Ethernet, rpiboot on J8 USB-C"| cm5
   cm5 <-->|"USB CDC, USB3-1 port"| mcu
@@ -75,7 +75,7 @@ flowchart LR
 | ID | Interface | Medium and protocol | Details | Status |
 |---|---|---|---|---|
 | E1 | app WebSocket | Ethernet tether, TCP 9000 | Config, status, telemetry, capability catalog (readings and actions), toasts. IP from `config.json` `ipAddress`, default 10.10.10.10/24. | **[upstream]** |
-| E2 | Video | go2rtc: API on :1984, WebRTC on :8555 | Stream `cam` = camera 1 **[upstream]**. Stream `cam2` = camera 2, on demand **[done]** (Phase 3). The streams follow rpicam's camera order: without camera 1, `cam` shows camera 2 and `cam2` fails. Config limits 1920x1080, 25 Mbit/s **[upstream]**. | see details |
+| E2 | Video | go2rtc: API on :1984, WebRTC on :8555, RTSP on :8554 (the app's object detection); photo outbox on :9001 (rov_firmware) | Stream `cam` = camera 1 **[upstream]**. Stream `cam2` = camera 2, on demand **[done]** (Phase 3). The streams follow rpicam's camera order: without camera 1, `cam` shows camera 2 and `cam2` fails. Config limits 1920x1080, 25 Mbit/s **[upstream]**. | see details |
 | E3 | DHCP for the surface computer | dnsmasq on eth0, authoritative | Range .150-.200 of the ROV's /24 (or .50-.100 when the ROV's own address falls in .150-.200). | **[upstream]** |
 | E4 | Service access | SSH `pi@10.10.10.10`, direct cable only | Dev loop: rsync of `software/src/`, service restart over SSH, `nixos-rebuild --target-host`. | **[upstream]** SSH; `nixos-rebuild --target-host` on the CM5 **[done]** (spike check 8, 2026-11-14) |
 | E5 | eMMC and EEPROM flashing | J8 USB-C: CM5 USB 2.0 port, device role, data only, no VBUS | rpiboot with jumper J7 pins 9-10 (nRPIBOOT); `mass-storage-gadget64` exposes the eMMC, `recovery5` updates the EEPROM. | hardware; procedure **[bring-up]** B3 |
@@ -137,7 +137,7 @@ bit 1), not from the pins. Pins and vin are checked at **[bring-up]** B9.
 |---|---|---|
 | BMI270 IMU | MCU SPI1, GP10 SCK, GP11 MOSI, GP12 MISO, GP13 CS; polled. Axis map per board **[done]**, measured at **[bring-up]** B13. | **[upstream]** |
 | ESC power switch (GP14 / ESC_PWR_EN) | GP14 through R31 180 Ω to the IC16 LED; 12 mA drive; low by default. | **[done]** |
-| J9 breakout | Free CM5 GPIO 4, 5, 7, 9, 10, 13, 16-23, 26, 27. | hardware |
+| J9 breakout | Free CM5 GPIO 4, 5, 7, 9, 10, 13, 16-23, 26, 27. Upstream's image opens 1-Wire on GPIO4 and PWM on GPIO18/19 (RP1 pwm0 channels 2/3) for custom actions; its SPI0 (GPIO7-11) stays off here (I6) | hardware; overlays **[upstream]** (v1.2.0), on the board **[bring-up]** (B4) |
 | J13 breakout | RP2354A GP22-29 (GP26-29 are ADC inputs); the only UART access. | hardware |
 
 ## 3.3 Out of scope

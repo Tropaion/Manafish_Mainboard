@@ -122,14 +122,13 @@ def motor_commands_neutral(
 ) -> bool:
     """No thruster can draw current from the pack right now.
 
-    True while ESC power reads off. Otherwise no thruster test, no auto-tuning,
-    and either no live pilot input (the MCU neutralises stale input at once) or
-    zero input without stabilization or depth hold, which drive the motors on
-    their own.
+    True while ESC power reads off. Otherwise no thruster test, and either no
+    live pilot input (the MCU neutralises stale input at once) or zero input
+    without stabilization or depth hold, which drive the motors on their own.
     """
     if power == EscPowerState.OFF:
         return True
-    if state.thrusters.test_thruster is not None or state.regulator.auto_tuning_active:
+    if state.thrusters.test_thruster is not None:
         return False
     if not direction_input_valid(state.thrusters, wall_now):
         return True

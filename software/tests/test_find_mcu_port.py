@@ -129,7 +129,7 @@ def first_boot(rov_state, monkeypatch):
     flashes: list[object] = []
     usb_products: set[str] = set()
 
-    async def open_connection(**_kwargs):
+    async def open_connection(*_args, **_kwargs):
         return object(), _Writer()
 
     async def flash(_state, board, **_kwargs):
@@ -140,7 +140,7 @@ def first_boot(rov_state, monkeypatch):
         serial_module, "find_mcu_port", lambda: ports.pop(0) if ports else None
     )
     monkeypatch.setattr(serial_module, "rp_usb_products", lambda: usb_products)
-    monkeypatch.setattr(serial_module, "open_serial_connection", open_connection)
+    monkeypatch.setattr(serial_module, "open_mcu_serial", open_connection)
     monkeypatch.setattr(serial_module, "log_diagnostic", lambda *_a, **_k: None)
     monkeypatch.setattr(serial_module, "log_error", lambda _message: None)
     monkeypatch.setattr(serial_module, "log_warn", lambda _message: None)
@@ -181,7 +181,8 @@ def test_an_mcu_left_in_bootsel_after_a_connection_gets_one_automatic_flash(
     first_boot, rov_state
 ):
     # A failed flash leaves the MCU in BOOTSEL (2e8a:000f), where it holds no ESC
-    # power; the first-boot flash may retry it once, after 5 misses in a row.
+    # power; it gets an automatic flash after 5 misses in a row (up to 3
+    # attempts while flashes fail; see test_mcu_first_boot.py).
     manager, ports, flashes, usb_products = first_boot
     ports.append("/dev/manafish-mcu")
 

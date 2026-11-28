@@ -46,13 +46,15 @@ flowchart TD
   s["service start"] --> b["release GPIO24/25; 000f without 0009: one RUN pulse"]
   b --> f{"MCU port found?"}
   f -->|no| r["retry every 1 s"]
-  r --> c{"5 failed lookups, never connected this run, not flashed yet?"}
-  c -->|yes| fb["first-boot flash, once"]
+  r --> c{"5 failed lookups in a row, never connected this run or MCU in BOOTSEL, no flash succeeded, under 3 attempts?"}
+  c -->|yes| fb["first-boot flash"]
   c -->|no| f
   f -->|yes| n["negotiate: GET_INFO gives 0xD6 version, then CAPS"]
   n --> d{"allowed dev build?"}
   d -->|yes| k["keep the dev build"]
-  d -->|no| e{"version equals bundled UF2?"}
+  d -->|no| v{"0xD6 version within 3 s after CAPS?"}
+  v -->|"no: notReported"| w
+  v -->|yes| e{"version equals bundled UF2?"}
   e -->|yes| ok["run"]
   e -->|no| w{"within 60 s of service start, first attempt?"}
   w -->|yes| fl["flash_mcu_firmware, see 6.3"]
@@ -63,8 +65,8 @@ flowchart TD
 |---|---|---|
 | Port lookup | `mcu_usb.find_mcu_port()`: `/dev/manafish-mcu` (udev symlink for 2e8a:0009), then a sysfs scan for a ttyACM backed by 2e8a:0009 (prefers the product "Manafish Mainboard"); no blind `ttyACM*` fallback. Upstream used `/dev/serial/by-id/usb-Raspberry_Pi_Pico*`, else any `/dev/ttyACM*` | udev **[done]** (Phase 3), Python **[done]** (Phase 4) |
 | BOOTSEL leftover | At start, before the first lookup: release GPIO24/25, then one `reset()` (10 ms GPIO24 pulse) if 2e8a:000f is present without 0009; not while the ESC recovery journal is set | **[done]** (Phase 4) |
-| First-boot flash | After `MCU_FIRST_BOOT_RETRY_LIMIT` (5) failed lookups in a row (a connection resets the count), once per run; skipped while ESC recovery is required; ignores the dev override. Before the first successful connection of the run any missing MCU qualifies; after it only an MCU waiting in BOOTSEL (2e8a:000f, left by a failed flash, holding no ESC power; any RP2350 boot ROM on the USB counts, so on the bench keep a second one in BOOTSEL off the CM5). A flash restarts the miss count. The flash resets the MCU through RUN/BOOTSEL, and after a mid-run USB loss of a running MCU the host has no session to send ESC power off while the MCU may still hold it on (host loss takes 30 s) | **[upstream]**; after the first connection only for BOOTSEL **[done]** (Phase 4) |
-| Version compare | Equality (`mcu_update_required` = not `mcu_versions_match`), so no downgrade refusal: `1.0.4-mb.1` replaces a running `1.0.4-rc.3` (test). Bundled version = highest SemVer of `~/mcu-firmware/mainboard-v*.uf2` | **[upstream]**; `-mb` test **[done]** (Phase 4) |
+| First-boot flash | After `MCU_FIRST_BOOT_RETRY_LIMIT` (5) failed lookups in a row (a connection resets the count); a failed flash is retried after another 5 misses (udev may not have granted access to a fresh BOOTSEL device yet), at most `MCU_FIRST_BOOT_FLASH_ATTEMPTS` (3) per run and none after one succeeded (upstream v1.2.0); skipped while ESC recovery is required; ignores the dev override. Before the first successful connection of the run any missing MCU qualifies; after it only an MCU waiting in BOOTSEL (2e8a:000f, left by a failed flash, holding no ESC power; any RP2350 boot ROM on the USB counts, so on the bench keep a second one in BOOTSEL off the CM5). A flash restarts the miss count. The flash resets the MCU through RUN/BOOTSEL, and after a mid-run USB loss of a running MCU the host has no session to send ESC power off while the MCU may still hold it on (host loss takes 30 s) | **[upstream]**; after the first connection only for BOOTSEL **[done]** (Phase 4) |
+| Version compare | Equality (`mcu_update_required` = not `mcu_versions_match`), so no downgrade refusal: `1.0.4-mb.1` replaces a running `1.0.4-rc.3` (test). Bundled version = highest SemVer of `~/mcu-firmware/mainboard-v*.uf2`. An MCU that has passed the capability check but reports no version within 3 s of the connection is set to `notReported` and treated as a mismatch (upstream v1.2.0), so it can be auto-flashed inside the window. The session is live then, so `flash_mcu_firmware` switches ESC power off before the RUN/BOOTSEL reset (6.3) | **[upstream]**; `-mb` test **[done]** (Phase 4) |
 | Prefix | `{PICO2: "mainboard"}`, matching the bundled `mainboard-v<ver>.uf2`; a stored or requested `pico` is normalised to `pico2`. Upstream's `pico`/`pico2` prefixes found nothing in the image, so before Phase 4 no auto-flash happened | **[done]** (Phase 4) |
 | Window | `MCU_AUTO_UPDATE_WINDOW_S` = 60 s from service start, at most one auto-flash per run (ADR-21) | **[upstream]** |
 | Dev override | Needs `MANAFISH_PICO_CONTROL_DEVELOPMENT=1`, identity `pico-control-dev:…`, CAPS feature bit 16 and the same USB generation. Otherwise test dev builds with the service stopped | **[upstream]**; **[bring-up]** (B7) |

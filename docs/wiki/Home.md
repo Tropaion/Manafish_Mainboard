@@ -94,12 +94,12 @@ true on a real board carries one of these labels:
 
 Hardware facts from the schematic and netlist carry no label.
 
-Imported upstream bases:
+Imported upstream bases and the last sync (`git subtree pull --squash`):
 
-| Folder | Upstream | Base |
-|---|---|---|
-| `firmware/` | [manafishrov/mcu-firmware](https://github.com/manafishrov/mcu-firmware) | `88bd6a0` |
-| `software/` | [manafishrov/firmware](https://github.com/manafishrov/firmware) | `9e282b5` |
+| Folder | Upstream | Imported at | Last synced at |
+|---|---|---|---|
+| `firmware/` | [manafishrov/mcu-firmware](https://github.com/manafishrov/mcu-firmware) | `88bd6a0` | `2bf4fd8` |
+| `software/` | [manafishrov/firmware](https://github.com/manafishrov/firmware) | `9e282b5` | `dd7acbf` (v1.2.0) |
 
 Naming trap: upstream's repo called "firmware" lives in `software/`.
 

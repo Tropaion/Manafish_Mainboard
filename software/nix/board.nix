@@ -23,6 +23,20 @@
       # GPIO14/15 are camera 2's IO0/IO1, not UART0. The base sets 1 without
       # mkDefault.
       enable_uart.value = lib.mkForce 0;
+      # sensors.nix holds the Pi 3 VPU clock for its SPI/I2C timing. On the
+      # CM5 both blocks sit in RP1 with their own clock, so keep the default.
+      core_freq_min.enable = lib.mkForce false;
+    };
+
+    # sensors.nix opens the header ports for custom actions. 1-Wire (GPIO4)
+    # and PWM (GPIO18/19, RP1 pwm0 channels 2/3) reach only the expansion
+    # header J9 here, so they stay.
+    config.all.base-dt-params = {
+      # The mainboard's LTC4162 and WSEN-PADS allow at most 400 kHz.
+      i2c_arm_baudrate.value = lib.mkForce 400000;
+      # SPI0 would drive GPIO8 (CE0) and GPIO11 (SCLK), the RP2354A's SWDIO
+      # and SWCLK.
+      spi.enable = lib.mkForce false;
     };
 
     # Without the [all] header this would land in the base's [cm5] section.
@@ -43,7 +57,8 @@
     '';
   };
 
-  # rpicam-vid encodes H.264 in software inside go2rtc's cgroup. Under CPU
+  # manafish-camerad (rpicam-vid's encoder) encodes H.264 in software inside
+  # go2rtc's cgroup. Under CPU
   # contention the MCU link and the command stream in manafish-firmware get
   # four times go2rtc's share (other services: 100). A share, not a priority.
   # vcgencmd for the get_throttled poll (soc_monitor.py): a unit's PATH holds

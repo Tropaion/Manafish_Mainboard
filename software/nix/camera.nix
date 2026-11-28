@@ -4,14 +4,47 @@
   ...
 }: let
   jq = lib.getExe pkgs.jq;
-  rpicamVid = lib.getExe' pkgs.rpi.rpicam-apps "rpicam-vid";
   systemctl = lib.getExe' pkgs.systemd "systemctl";
-  # The CM5 (BCM2712) has no H.264 encoder. rpicam-vid's `--codec h264` falls
-  # back to libx264 through libav there, so libav must stay enabled. Link the
-  # cached ffmpeg-headless that go2rtc already ships: it has libx264, and the
-  # default ffmpeg pulls in SDL and PipeWire and has to be compiled.
+  rpicamApps = pkgs.rpi.rpicam-apps;
+
+  # The firmware sends photo requests here (see rov_firmware/photo.py).
+  # systemd creates the directory for go2rtc, which starts the camera.
+  photoSocketDirectory = "manafish-camera";
+  photoSocket = "/run/${photoSocketDirectory}/photo.sock";
+
+  # rpicam-vid's streaming plus full-resolution photos on request, built
+  # against the same rpicam-apps library the stock apps use.
+  camerad = pkgs.stdenv.mkDerivation {
+    pname = "manafish-camerad";
+    version = "1.0.0";
+    src = ../camera;
+    nativeBuildInputs = [pkgs.pkg-config];
+    buildInputs = [rpicamApps pkgs.rpi.libcamera pkgs.boost];
+    buildPhase = ''
+      runHook preBuild
+      $CXX -std=c++20 -O2 -Wall -Wextra -Wno-unused-parameter -faligned-new \
+        -D_FILE_OFFSET_BITS=64 \
+        -I${rpicamApps}/include/rpicam-apps \
+        $(pkg-config --cflags libcamera) \
+        manafish_camerad.cpp -o manafish-camerad \
+        -L${rpicamApps}/lib -lrpicam_app \
+        $(pkg-config --libs libcamera) -lboost_program_options -pthread
+      runHook postBuild
+    '';
+    installPhase = ''
+      runHook preInstall
+      install -Dm755 manafish-camerad $out/bin/manafish-camerad
+      runHook postInstall
+    '';
+    meta.mainProgram = "manafish-camerad";
+  };
+  # The CM5 (BCM2712) has no H.264 encoder. rpicam-vid's `--codec h264`, and
+  # manafish-camerad's, which uses the same encoder classes, falls back to
+  # libx264 through libav there, so libav must stay enabled. Link the cached
+  # ffmpeg-headless that go2rtc already ships: it has libx264, and the default
+  # ffmpeg pulls in SDL and PipeWire and has to be compiled.
   headlessRpicamApps = package:
-    package.override {
+    (package.override {
       withLibavEncoder = true;
       ffmpeg = pkgs.ffmpeg-headless;
       withDrmPreview = false;
@@ -19,7 +52,17 @@
       withEglPreview = false;
       withWaylandPreview = false;
       withOpenCVPostProc = false;
-    };
+    }).overrideAttrs (_: {
+      # Upstream moved the v1.13.0 tag in October to code that needs a newer
+      # libcamera. Pin the original v1.13.0 commit that nixos-raspberrypi's
+      # hash was taken from, so a fresh download still matches it.
+      src = pkgs.fetchFromGitHub {
+        owner = "raspberrypi";
+        repo = "rpicam-apps";
+        rev = "6fcb0a3810715d05f01e06acb5f8e18e7d3a29cd";
+        hash = "sha256-JX/hPyDQ7SwhmDxb3PlzzaKaa2z4MBfwlxbIL5UrHwE=";
+      };
+    });
 
   # libpisp treats a library with a RUNPATH (every Nix build) as uninstalled
   # and looks for its config in the build tree, so libcamera fails on the CM5
@@ -169,7 +212,13 @@
     # go2rtc keeps only the first 512 bytes of stderr for its error message.
     # Drop libcamera's start-up INFO lines so rpicam-vid's own error fits.
     export LIBCAMERA_LOG_LEVELS='*:WARN'
-    exec ${rpicamVid} "$@" -o -
+
+    # rov_firmware/photo.py asks one socket for photos, and camerad replaces
+    # any socket file at its path, so only the first camera takes photos.
+    if [ "$CAMERA" = 0 ]; then
+      set -- --photo-socket "${photoSocket}" "$@"
+    fi
+    exec ${lib.getExe camerad} "$@" -o -
   '';
 
   # Applied by the firmware after a camera config change. Restarts the stream so
@@ -228,6 +277,9 @@ in {
       User = lib.mkForce "pi";
       Group = lib.mkForce "video";
       ProtectHome = lib.mkForce false;
+      # Owned by `pi`, so only the firmware can ask the camera for photos.
+      RuntimeDirectory = photoSocketDirectory;
+      RuntimeDirectoryMode = "0700";
     };
   };
 
@@ -251,7 +303,8 @@ in {
         origin = "*";
       };
       webrtc.listen = ":8555";
-      rtsp.listen = "";
+      # The app's object detection reads the camera from rtsp://<rov>:8554/cam.
+      rtsp.listen = ":8554";
       rtmp.listen = "";
     };
   };

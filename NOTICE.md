@@ -161,10 +161,10 @@ is covered by this repository's license.
 
 Imported with `git subtree --squash` and adapted for this board:
 
-| Folder | Upstream | Imported at |
-| --- | --- | --- |
-| `firmware/` | <https://github.com/manafishrov/mcu-firmware> | `88bd6a08a38bc79a3231bba4728303374ed3dd9e` |
-| `software/` | <https://github.com/manafishrov/firmware> | `9e282b5084bb8402c37d2adccdd348fd09f855a1` |
+| Folder | Upstream | Imported at | Last synced at |
+| --- | --- | --- | --- |
+| `firmware/` | <https://github.com/manafishrov/mcu-firmware> | `88bd6a08a38bc79a3231bba4728303374ed3dd9e` | `2bf4fd8cc61e0862fb98c70dd253400d9fcf863a` |
+| `software/` | <https://github.com/manafishrov/firmware> | `9e282b5084bb8402c37d2adccdd348fd09f855a1` | `dd7acbfb89d6b78fe62cd4eb0d83913d70abee0c` |
 
 Changes made here are under the same license. The software image bundles the
 mainboard UF2 built from `firmware/` (release `firmware-v1.0.4-mb.1` of this

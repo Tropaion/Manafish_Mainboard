@@ -150,8 +150,8 @@ stays safe only while that load alone fits the budget **[bring-up]** (B9, B10).
   ([battery.py](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/src/rov_firmware/battery.py),
   1 Hz on the event loop, no I/O of its own) evaluates it only after all motor commands have
   been neutral for 2 s; otherwise it keeps the level and restarts every window, so each window
-  is continuous neutral time. Neutral means ESC power reads off, or no thruster test, no
-  auto-tuning and either no live pilot input (older than 0.2 s: the MCU neutralises it) or zero
+  is continuous neutral time. Neutral means ESC power reads off, or no thruster test
+  and either no live pilot input (older than 0.2 s: the MCU neutralises it) or zero
   input without stabilization or depth hold **[done]** (Phase 4). With stabilization or depth
   hold on, the motors are never neutral, so the levels freeze and only the battery % moves
   (11.2).
@@ -275,17 +275,22 @@ these upstream files, which a subtree pull must keep on conflict: hooks in `main
 `pi_undervoltage`), `diagnostics.py`, the mock server and the blackbox `COLUMNS`;
 `websocket/receive/mcu.py` (BOOTSEL path, `mainboard` prefix, ESC off before reset);
 `serial.py` (calls `mcu_usb.find_mcu_port`, no ttyACM fallback, first-boot flash after the
-first connection only for an MCU in BOOTSEL, 5 misses in a row); `pico_control.py` (0x26, CAPS feature bits, health bits,
+first connection only for an MCU in BOOTSEL, 5 misses in a row; `_auto_flash_first_boot`
+drops upstream's `bootsel_mcu_attached()` check, because the soldered RP2354A cannot be
+unplugged and hardware BOOTSEL recovers one that does not enumerate before the first connection); `pico_control.py` (0x26, CAPS feature bits, health bits,
 `direction_input_valid()` for the battery monitor) and `pico_protocol.py` (0x26, health
 bits); `esc_firmware.py`;
 `esc_recovery.py`; `rov_state.py`; `models/config.py` (`pico` → `pico2`, camera defaults,
 fsync); `websocket/receive/config.py` (save in a worker thread); `tools/__init__.py` and
-`tools/test_thrusters.py`; `nix/camera.nix` (1280×960 / 4500000 fallbacks) and
+`tools/test_thrusters.py`; `nix/camera.nix` (1280×960 / 4500000 fallbacks, libav with
+`ffmpeg-headless`, camera index, `LIBCAMERA_LOG_LEVELS`, photo socket only for camera 0) and
 `nix/firmware.nix` (`"$@"` in the tools wrapper); and the upstream tests and fixture they
 change (`conftest.py`, `fixtures/capability-catalog.json`, `test_config.py`,
-`test_default_custom_actions.py`, `test_diagnostics.py`, `test_mcu_flash.py`,
-`test_mock_websocket_server.py`, `test_status.py`). The pytest gate guards the Python edits;
-nothing tests the two Nix ones).
+`test_default_custom_actions.py`, `test_diagnostics.py`, `test_mcu_first_boot.py`,
+`test_mcu_flash.py`, `test_mock_websocket_server.py`, `test_status.py`). The pytest gate
+guards the Python edits and, since upstream's v1.2.0 `test_camera_launcher_fallbacks_match_defaults`,
+the camera.nix fallbacks; nothing tests the `"$@"` in firmware.nix). `nix/sensors.nix` is
+upstream's file unchanged: the mainboard's 400 kHz I2C and SPI0 off live in board.nix.
 
 ## 8.10 Logging and diagnostics
 
@@ -301,27 +306,32 @@ nothing tests the two Nix ones).
 
 ## 8.11 Video encoding
 
-The BCM2712 has no H.264 encoder, so the CM5 encodes video in software: rpicam-vid hands
+The BCM2712 has no H.264 encoder, so the CM5 encodes video in software: manafish-camerad
+(upstream v1.2.0, rpicam-vid's option parser and encoder classes plus a photo server) hands
 the frames to libx264 through libav. Code:
 [nix/camera.nix](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/nix/camera.nix).
 
 ```mermaid
 flowchart LR
   cam["imx477 on J5 or J11"] -->|"CSI-2"| isp["libcamera, PiSP"]
-  isp --> vid["rpicam-vid --camera N"]
+  isp --> vid["manafish-camerad --camera N"]
   vid -->|"libav, libx264"| h264["H.264 on stdout"]
   h264 --> g2r["go2rtc exec source cam / cam2"]
   g2r -->|"WebRTC :8555"| app["app"]
+  g2r -->|"RTSP :8554"| det["app object detection"]
+  vid -->|"photo.sock, camera 0 only"| fw["rov_firmware photo.py"]
+  fw -->|"HTTP :9001 outbox"| app
 ```
 
 | Topic | Concept | Status |
 |---|---|---|
 | Encoder build | `rpi.rpicam-apps` (and `rpicam-apps`) built with `withLibavEncoder = true` and linked against nixpkgs `ffmpeg-headless` (8.1, has libx264, in the binary cache; the default ffmpeg pulls in SDL and PipeWire). Preview and post-processing backends stay off. Flake check `camera-headless` asserts both, and libx264 in the linked ffmpeg | **[done]** (Phase 3) |
-| Wrapper flags | `--camera N --codec h264 --libav-format h264 --low-latency`, plus profile, level, bitrate, keyframe interval and image settings from `config.json`, raw H.264 to stdout. `--libav-format h264` is needed to write to stdout; `--low-latency` selects x264's ultrafast preset with zerolatency tuning. `LIBCAMERA_LOG_LEVELS=*:WARN` keeps rpicam-vid's own error message within the first 512 bytes of stderr, which is all go2rtc keeps | **[done]** (Phase 3); runs with libx264, and go2rtc serves the configured Constrained Baseline, level 4.2, without B-frames **[done]** (spike checks 4-5) |
+| Wrapper flags | camerad takes rpicam-vid's options: `--camera N --codec h264 --libav-format h264 --low-latency`, plus profile, level, bitrate, keyframe interval and image settings from `config.json`, raw H.264 to stdout. `--libav-format h264` is needed to write to stdout; `--low-latency` selects x264's ultrafast preset with zerolatency tuning. `LIBCAMERA_LOG_LEVELS=*:WARN` keeps camerad's own error message within the first 512 bytes of stderr, which is all go2rtc keeps | **[done]** (Phase 3); runs with libx264, and go2rtc serves the configured Constrained Baseline, level 4.2, without B-frames **[done]** (spike checks 4-5) |
 | PiSP config | libpisp treats a library with a RUNPATH (every Nix build) as uninstalled and looks for `backend_default_config.json` in the build tree, so libcamera aborts on the CM5 with "BE: Could not find config json file" (nvmd/nixos-raspberrypi#48). `LIBPISP_BE_CONFIG_FILE` points at the installed file of `rpi.libpisp`, for every systemd unit (`systemd.globalEnvironment`) and for shells, SSH and sudo (`environment.sessionVariables`, via PAM). A `system.checks` build step fails if the file moves. Fixing libpisp would rebuild libcamera; the pin's overlay `libpisp-default-config-path` also wanted an uncached glibc. Removal trigger in 11.2 | **[done]** (Phase 3); confirmed by hand in spike check 3 and through go2rtc in check 5 **[done]** (2026-11-14) |
 | Sensor modes | 2028x1520 12-bit full field of view, or the 1332x990 10-bit crop when it is big enough. On PiSP, libcamera turns the packed (`:P`) raw request into its compressed raw format (CFE format `PC1B` for both modes) | **[upstream]** modes; both on PiSP **[done]** (spike, 2026-11-14) |
 | Camera order | go2rtc runs one wrapper per stream: `cam` with index 0, `cam2` with index 1. rpicam-apps numbers only the cameras it finds, sorted by libcamera id: with both fitted, CAM/DISP0 (J5, camera 1, `i2c@88000`) is index 0 and CAM/DISP1 (J11, camera 2, `i2c@70000`) index 1. Without camera 1, `cam` shows camera 2 and `cam2` fails | **[done]** (Phase 3); camera 1 alone is index 0 **[done]** (spike check 3); order with both **[bring-up]** (B8) |
-| On demand | go2rtc starts an `exec:` source with the first viewer and stops it after the last, so an unwatched camera costs no CPU | **[upstream]** go2rtc behaviour |
-| CPU share | go2rtc and its rpicam-vid children share one cgroup with `CPUWeight=50`; `manafish-firmware` has `CPUWeight=200` (other services 100). Under CPU contention the MCU link and command stream get four times go2rtc's share. This is a share, not a priority; both weights are set in board.nix. The control loop itself runs on the MCU | **[done]** (Phase 3) |
+| On demand | go2rtc starts an `exec:` source with the first viewer and stops it after the last, so an unwatched camera costs no CPU. An RTSP client on :8554 (the app's object detection reads `rtsp://<rov>:8554/cam`) counts as a viewer, so the encoder runs while detection is on | **[upstream]** go2rtc behaviour; RTSP **[upstream]** (v1.2.0), on the board **[bring-up]** (B8) |
+| Photos | `rov.photo.capture` (custom action, also `take_photo` in the SDK) asks `/run/manafish-camera/photo.sock`; camerad stops the video, takes a full-resolution still (JPEG and DNG) and resumes the stream. Only camera index 0 gets `--photo-socket` (camerad replaces any socket file at its path), and only while `cam` is watched. `photo.py` keeps the files in `~/.local/share/manafish/photo_outbox` until the app has downloaded and deleted them over HTTP :9001 | **[upstream]** (v1.2.0); camera 0 only **[done]**; DNG from the PiSP's compressed raw and the freeze with libx264 **[bring-up]** (B8) |
+| CPU share | go2rtc and its manafish-camerad children share one cgroup with `CPUWeight=50`; `manafish-firmware` has `CPUWeight=200` (other services 100). Under CPU contention the MCU link and command stream get four times go2rtc's share. This is a share, not a priority; both weights are set in board.nix. The control loop itself runs on the MCU | **[done]** (Phase 3) |
 | Limits | Output at most 1920x1080, bitrate 1-25 Mbit/s, framerate capped by the sensor mode and by H.264 level 4 (245,760 macroblocks/s). Both cameras share one set of settings. Upstream defaults were 1024x768, 3538944 bit/s; hull defaults 1280x960@30 at 4,500,000 bit/s (inside both ceilings: 4800 macroblocks x 30 = 144,000/s; full-FOV mode up to 40 fps), measured in the spike (Load). Stored configs keep their values; the wrapper fallbacks match the defaults | **[upstream]** limits; hull defaults **[done]** (Phase 4); confirm in the soak **[bring-up]** (B14) |
 | Load | CPU, SoC temperature and throttling: one stream at spike check 5, two streams in the 60 min closed-hull soak at B14 (QF-3, QP-4). Spike, on the open IO Board with one camera: 1024x768@30 at 3.5 Mbit/s through go2rtc for 15 min took rpicam-vid 43 % of one core (whole system 11 % of four cores), SoC up to 55 °C, and the stream never broke off; 1280x960@30 at 4.5 Mbit/s, encoder only for 5 min, took 62 % of one core (system 16 %), SoC up to 55 °C. Two such streams would need about 1.25 of four cores. EXT5V sagged to 4.58 V during these runs (supply not confirmed, 7.2), and one sample showed throttling. A replacement supply later held EXT5V at 4.87-4.90 V under a 4-core load with `get_throttled` 0x0; that load took the SoC from 50 to 74 °C in 26 s without a heatsink (7.2). Not measured yet: two streams, latency, closed hull | one stream **[done]** (spike, 2026-11-14); two streams, latency and the soak **[bring-up]** (B14) |

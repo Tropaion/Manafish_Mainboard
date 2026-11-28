@@ -1,0 +1,40 @@
+"""Guard the mainboard's overrides of upstream's Raspberry Pi config.
+
+board.nix is a local file, so a subtree pull never conflicts there; these
+checks fail instead when upstream's modules change what config.txt claims.
+"""
+
+from pathlib import Path
+import re
+
+
+NIX = Path(__file__).resolve().parents[1] / "nix"
+
+
+def test_board_overrides_upstream_header_ports():
+    board = (NIX / "board.nix").read_text()
+
+    # The LTC4162 and WSEN-PADS allow at most 400 kHz.
+    assert "i2c_arm_baudrate.value = lib.mkForce 400000;" in board
+    # SPI0 would drive GPIO8 and GPIO11, the RP2354A's SWDIO and SWCLK.
+    assert "spi.enable = lib.mkForce false;" in board
+    assert "core_freq_min.enable = lib.mkForce false;" in board
+    # GPIO14/15 are camera 2's IO0/IO1, not UART0.
+    assert "enable_uart.value = lib.mkForce 0;" in board
+
+
+def test_upstream_header_overlays_are_the_checked_ones():
+    """A new overlay from upstream may claim mainboard pins: check the netlist
+    first, then add it here (pwm-2chan: GPIO18/19, w1-gpio: GPIO4, J9 only)."""
+    sensors = (NIX / "sensors.nix").read_text()
+    overlays = set(re.findall(r"([\w-]+) = \{\s*enable = true;\s*params", sensors))
+
+    assert overlays == {"pwm-2chan", "w1-gpio"}
+    assert "spi0" not in sensors
+    assert "spi1" not in sensors
+
+
+def test_only_camera_zero_serves_photos():
+    launcher = (NIX / "camera.nix").read_text()
+
+    assert re.search(r'if \[ "\$CAMERA" = 0 \]; then\s*set -- --photo-socket', launcher)

@@ -7,17 +7,14 @@ from ..board_readings import BOARD_READING_DEFINITIONS, board_readings
 from ..models.actions import DirectionVector
 from ..models.config import ThrusterTest
 from ..motor_safety import motor_firmware_operation_blocker
+from ..photo import capture_photo
 from ..rov_state import RovState
 from ..websocket.receive.actions import (
     handle_cancel_thruster_test,
     handle_direction_vector,
     handle_start_thruster_test,
 )
-from ..websocket.receive.regulator import (
-    handle_cancel_regulator_auto_tuning,
-    handle_set_desired_depth,
-    handle_start_regulator_auto_tuning,
-)
+from ..websocket.receive.regulator import handle_set_desired_depth
 from ..websocket.receive.state import (
     handle_set_auto_stabilization,
     handle_set_depth_hold,
@@ -71,8 +68,7 @@ ACTION_DEFINITIONS = [
     ("attitude.set", "Set desired attitude", "numberArray"),
     ("thrusterTest.start", "Start thruster test", "number"),
     ("thrusterTest.cancel", "Cancel thruster test", "number"),
-    ("regulatorAutoTuning.start", "Start regulator tuning", "none"),
-    ("regulatorAutoTuning.cancel", "Cancel regulator tuning", "none"),
+    ("photo.capture", "Take photo", "none"),
     # Mainboard ESC power switch. Two no-input actions, because the app offers
     # overlay buttons only for inputType "none" and binds no keys to rov.*.
     ("escPower.on", "ESC power on", "none"),
@@ -126,8 +122,6 @@ async def invoke(state: RovState, identifier: str, value: object) -> None:
     toggles = {
         "rov.autoStabilization.toggle": handle_toggle_auto_stabilization,
         "rov.depthHold.toggle": handle_toggle_depth_hold,
-        "rov.regulatorAutoTuning.start": handle_start_regulator_auto_tuning,
-        "rov.regulatorAutoTuning.cancel": handle_cancel_regulator_auto_tuning,
     }
     if identifier in controls:
         blocker = motor_firmware_operation_blocker(state)
@@ -160,6 +154,9 @@ async def _invoke_special(state: RovState, identifier: str, value: object) -> No
         await handle_start_thruster_test(state, ThrusterTest(cast(int, value)))
     elif identifier == "rov.thrusterTest.cancel":
         await handle_cancel_thruster_test(state, ThrusterTest(cast(int, value)))
+    elif identifier == "rov.photo.capture":
+        # Resolves once the frame is taken; the app then downloads the files.
+        await capture_photo()
     elif identifier in {"rov.escPower.on", "rov.escPower.off"}:
         await _set_esc_power(state, on=identifier == "rov.escPower.on")
 

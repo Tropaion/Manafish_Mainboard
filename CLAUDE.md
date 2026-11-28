@@ -24,7 +24,9 @@ bundles the mainboard UF2 from the `firmware-v1.0.4-mb.1` release. It passed
 the spike on the CM5 IO Board (2026-11-14). Phase 4 (CM5 Python: mainboard MCU
 discovery and flashing, charger, PoE, hull sensors, battery, ESC power) is
 unit-tested and waits for bring-up. Phase 5 (`tools board-check`, `BRINGUP.md`)
-is done and waits for the boards.
+is done and waits for the boards. `software/` follows upstream v1.2.0 (`dd7acbf`),
+`firmware/` follows `2bf4fd8`; the bundled UF2 predates `2bf4fd8` (no ESC slot
+skipping) until a `firmware-v1.0.4-mb.2` release.
 
 ## Owner rules
 
@@ -154,9 +156,18 @@ git subtree pull --prefix=software --squash upstream-software main -m "Update so
   `software/nix/firmware.nix`, `software/sync-python-deps.sh`,
   `software/pyproject.toml`, `software/uv.lock`, `software/src/tools/__init__.py`
   and `software/src/tools/test_packages_available.py`; `"$@"` in the tools
-  wrapper of `software/nix/firmware.nix` and the 1280x960 / 4500000 fallbacks in
-  `software/nix/camera.nix` (no test guards these two). The other Phase 4 edits
-  to upstream files under `software/src` and `software/tests` are listed in wiki
-  8.9 and guarded by the pytest gate.
+  wrapper of `software/nix/firmware.nix` (no test guards it); the 1280x960 /
+  4500000 fallbacks and the `--photo-socket` guard for camera index 0 in
+  `software/nix/camera.nix`. The other Phase 4 edits to upstream files under
+  `software/src` and `software/tests` are listed in wiki 8.9 and guarded by the
+  pytest gate (`test_camera_launcher_fallbacks_match_defaults` only keeps the
+  camera.nix fallbacks equal to the `Camera()` defaults, which must stay
+  1280x960 / 4_500_000).
+- `software/nix/board.nix` overrides upstream's `sensors.nix`/`system.nix` with
+  `mkForce` (SPI0 off: GPIO8/11 are the RP2354A's SWD lines; I2C at 400 kHz;
+  `core_freq_min` off; `enable_uart` 0). `software/tests/test_board_nix.py`
+  checks these lines and the list of upstream overlays; if a pull changes
+  `sensors.nix`, check its pins against the netlist and grep `config-generated`
+  (wiki 7.2) for `spi`, `i2c_arm_baudrate=400000` and `enable_uart=0`.
 - Then run both quality gates. Read removed upstream files with
   `git show upstream-mcu/main:<path>` or `git show upstream-software/main:<path>`.

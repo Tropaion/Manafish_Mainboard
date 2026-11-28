@@ -165,7 +165,7 @@ def test_motor_commands_are_neutral_without_live_input(rov_state):
     assert not motor_commands_neutral(rov_state, wall_now=100.1, power=EscPowerState.ON)
 
 
-def test_stabilization_depth_hold_tests_and_tuning_drive_the_motors(rov_state):
+def test_stabilization_depth_hold_and_tests_drive_the_motors(rov_state):
     rov_state.thrusters.direction_vector = np.zeros(8, dtype=np.float32)
     rov_state.thrusters.last_direction_time = 100.0
     live = {"wall_now": 100.05, "power": EscPowerState.ON}
@@ -177,9 +177,6 @@ def test_stabilization_depth_hold_tests_and_tuning_drive_the_motors(rov_state):
     assert not motor_commands_neutral(rov_state, **live)
     rov_state.system_status.auto_stabilization = False
     rov_state.thrusters.test_thruster = 3
-    assert not motor_commands_neutral(rov_state, wall_now=999.0, power=EscPowerState.ON)
-    rov_state.thrusters.test_thruster = None
-    rov_state.regulator.auto_tuning_active = True
     assert not motor_commands_neutral(rov_state, wall_now=999.0, power=EscPowerState.ON)
 
 

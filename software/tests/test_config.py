@@ -1,4 +1,6 @@
 import json
+from pathlib import Path
+import re
 
 import numpy as np
 from pydantic import ValidationError
@@ -240,6 +242,8 @@ def test_rov_config_defaults_are_sensible():
     assert config.regulator.depth.kp == pytest.approx(2.0)
     assert config.regulator.depth.ki == pytest.approx(0.0)
     assert config.regulator.depth.kd == pytest.approx(0.5)
+    # The app substitutes its own default layout.
+    assert config.overlay is None
 
 
 _NULLSPACE_VECTORS = [
@@ -324,6 +328,27 @@ def test_camera_defaults_match_stream_baseline():
     assert camera.denoise == "off"
 
 
+def test_camera_launcher_fallbacks_match_defaults():
+    """The launcher reads config.json itself, so a missing camera section must
+    start the stream the firmware reports instead of an older default."""
+    launcher = (Path(__file__).resolve().parents[1] / "nix/camera.nix").read_text()
+    fallbacks = {
+        field: int(value)
+        for field, value in re.findall(
+            r'clamp_int "\$\(get \.camera\.(\w+)\)" \d+ \S+ (\d+)\)', launcher
+        )
+    }
+    camera = Camera()
+
+    assert fallbacks == {
+        "width": camera.width,
+        "height": camera.height,
+        "framerate": camera.framerate,
+        "bitrate": camera.bitrate,
+        "keyframeInterval": camera.keyframe_interval,
+    }
+
+
 @pytest.mark.parametrize(
     ("field", "value", "expected"),
     [
@@ -331,8 +356,8 @@ def test_camera_defaults_match_stream_baseline():
         ("width", 10, 160),
         ("width", 1281, 1280),
         ("height", 999999, 1080),
-        # At the default 1440x1080 (full-FOV only, crop_fov defaults False),
-        # the ceiling is the encoder's ~40.15fps rounded down to 40.
+        # At the mainboard default 1280x960 (full-FOV only, crop_fov defaults
+        # False), the full-FOV sensor mode's 40 fps is below the encoder's 51.
         ("framerate", 999, 40),
         ("framerate", 0, 1),
         ("bitrate", 10**12, 25000000),

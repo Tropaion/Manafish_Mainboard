@@ -1,12 +1,13 @@
 # Manafish Firmware
 
 > **Mainboard fork.** An adapted copy of
-> [manafishrov/firmware](https://github.com/manafishrov/firmware) at `9e282b5`
-> in the [Manafish Mainboard](../README.md) repository. Done here: the CM5
-> NixOS image `cm5-mainboard` with the mainboard MCU UF2, and the Pi-side
-> BMI270 code is gone (0x68 on I2C1 is the charger). Planned: the new I2C
-> sensors and charger (SHT45, WSEN-PADS, LTC4162) and MCU recovery over the
-> RP2354A's RUN and BOOTSEL lines. The root
+> [manafishrov/firmware](https://github.com/manafishrov/firmware), last synced
+> at `dd7acbf` (v1.2.0), in the [Manafish Mainboard](../README.md) repository.
+> Done here: the CM5 NixOS image `cm5-mainboard` with the mainboard MCU UF2, the
+> Pi-side BMI270 code is gone (0x68 on I2C1 is the charger), and the service
+> drives the new I2C sensors and charger (SHT45, WSEN-PADS, LTC4162), the ESC
+> power switch and MCU recovery over the RP2354A's RUN and BOOTSEL lines
+> (unit-tested, waiting for bring-up). The root
 > [CLAUDE.md](../CLAUDE.md) governs commits, tags and releases; upstream sync
 > uses `git subtree`. Run the commands below from `software/`.
 

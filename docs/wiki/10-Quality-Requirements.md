@@ -55,7 +55,7 @@ flowchart LR
 | QR-2 | +5V cut under load | CM5_3.3V stays above 1.8 V | B15 scope | **[bring-up]** (B15) |
 | QR-3 | `poweroff` | 3.3 V, the MCU and ESC_PWR drop (`POWER_OFF_ON_HALT=1`) | B15 | **[bring-up]** (B15) |
 | QR-4 | Blank or bricked MCU | Hardware BOOTSEL: 000f, flash, then 0009 with iProduct "Manafish Mainboard" and `/dev/manafish-mcu` | `mcu_gpio` order test; B7 (`usb.mcu`) | order test **[done]** (Phase 4), **[bring-up]** (B7) |
-| QR-5 | GPIO24/25 during CM5 power-up and boot | Never low over 10 cold boots | IO Board scope with the board's pull-ups wired (`BRINGUP.md`, section 5; there the service's first-boot flash attempt pulls both lines low once per run, because no MCU answers); B5 scope, `gpio.mcu_lines` for the static state | **[planned: Phase 3 spike]**, **[bring-up]** (B5) |
+| QR-5 | GPIO24/25 during CM5 power-up and boot | Never low over 10 cold boots | IO Board scope with the board's pull-ups wired (`BRINGUP.md`, section 5; there the service's first-boot flash pulls both lines low up to 3 times per run (`MCU_FIRST_BOOT_FLASH_ATTEMPTS`), each after 5 more failed lookups, because no MCU answers); B5 scope, `gpio.mcu_lines` for the static state | **[planned: Phase 3 spike]**, **[bring-up]** (B5) |
 | QR-6 | Cold start of Y1 | 20 reboots plus cold power cycles at 0-5 °C, and BOOTSEL when cold, all succeed | B7 | **[bring-up]** (B7) |
 | QR-7 | Thrusters running in a tank | Ethernet errors stay 0 during 30 min `iperf3` | B16 (`eth0.errors`) | **[bring-up]** (B16) |
 | QR-8 | PoE on vs off | `iperf3` 10 min each way; `ethtool -S` compared with and without PoE | B9 (`eth0.errors`) | **[bring-up]** (B9) |

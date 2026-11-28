@@ -1,8 +1,8 @@
 # Manafish MCU Firmware
 
 > **Mainboard fork.** An adapted copy of
-> [manafishrov/mcu-firmware](https://github.com/manafishrov/mcu-firmware) at
-> `88bd6a0` in the [Manafish Mainboard](../README.md) repository. Added here: a
+> [manafishrov/mcu-firmware](https://github.com/manafishrov/mcu-firmware), last
+> synced at `2bf4fd8`, in the [Manafish Mainboard](../README.md) repository. Added here: a
 > board target for the mainboard's RP2354A ([boards/](boards/),
 > `make build-mainboard`), the ESC power switch on GP14 (`src/esc_power.*`,
 > request 0x26 in [docs/PICO_CONTROL_PROTOCOL.md](docs/PICO_CONTROL_PROTOCOL.md))

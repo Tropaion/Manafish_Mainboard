@@ -288,6 +288,7 @@ after 5 failed port lookups, runs its first-boot flash of the bundled UF2
 | 5 | +5V cold, multimeter; compare with EXT5V | at most 5.25 V (R25 is 1 %); `soc.ext5v` PASS | `soc.ext5v` |
 | 6 | `cat /proc/cmdline` | contains `console=ttyAMA10,115200n8` | |
 | 7 | `charger.telemetry` and `charger.settings` details | vbat matches the bench supply; `charger.settings` shows the defaults (3.1) | `charger.*` |
+| 8 | J9 header overlays: `pinctrl get 4,18,19`, `ls /dev/spidev*`, `ls /sys/bus/w1/devices` | 18 and 19 in their PWM0 function (channels 2/3), 4 held by 1-Wire (`w1_bus_master1` listed); no `/dev/spidev*`, so SPI0 keeps GPIO8/11 (SWD, I6) free ([07](docs/wiki/07-Deployment-View.md), 7.2) | |
 
 ### B5 GPIO24/25
 
@@ -353,6 +354,9 @@ a 22-to-15 cable.
 | 3 | Play `cam` and `cam2` at `http://10.10.10.10:1984` | both play | |
 | 4 | CM5_3.3V current with both streaming | under 600 mA | |
 | 5 | Scope CM5_3.3V with both streaming | record the droop | |
+| 6 | While `cam` plays: take a photo from the app (custom action `rov.photo.capture`) | the photo appears in the app (downloaded from `:9001`, then gone from `~/.local/share/manafish/photo_outbox`); record how long the stream freezes | |
+| 7 | Play `rtsp://10.10.10.10:8554/cam` and `rtsp://10.10.10.10:8554/cam2` (for example `nix shell nixpkgs#ffmpeg -c ffplay ...` on the workstation) | both play | |
+| 8 | Take a photo while only `cam2` plays | fails with "The camera is not streaming; open the video first": only camera index 0 takes photos (`--photo-socket`, [08](docs/wiki/08-Crosscutting-Concepts.md), 8.11) | |
 
 Camera order and encoder load: [08](docs/wiki/08-Crosscutting-Concepts.md), 8.11.
 
@@ -443,7 +447,7 @@ Preconditions: thrusters in a safe test setup; pack on J6; the app.
 
 | # | Action | Pass |
 |---|---|---|
-| 1 | 10 % on each motor in turn | J3 drives M1-M4, J4 drives M5-M8 as mapped; spin direction right |
+| 1 | App thruster test on each motor in turn (about 0.5 %, the lowest speed that starts a motor; upstream v1.2.0) | J3 drives M1-M4, J4 drives M5-M8 as mapped; spin direction right |
 | 2 | Kill the host while spinning: `sudo systemctl kill -s KILL manafish-firmware` | neutral within 200 ms |
 | 3 | Magnet off while spinning | AM32 stops within 0.5 s |
 | 4 | IMU, service stopped: `mainboard_bringup.py ... imu --seconds 3` level, nose up, starboard down | record the three means |
@@ -510,7 +514,7 @@ Still open on the CM5 IO Board. Flashing it: [07](docs/wiki/07-Deployment-View.m
 | Item | Steps | Pass |
 |---|---|---|
 | EEPROM update rehearsal | The EEPROM steps of [07](docs/wiki/07-Deployment-View.md) 7.3, with the IO Board's jumpers: J2 pins 1-2 fitted (`nRPIBOOT`), J2 pins 3-4 (`EEPROM_nWP`) open, USB-C J11 to the workstation. Then remove the jumper and boot the image | `vcgencmd bootloader_config` shows the three settings. Record `vcgencmd bootloader_version` before (2026/05/11 on the owner's unit) and after. Optional: `systemctl poweroff`, then the header's 3.3 V pin reads 0 V |
-| GPIO24/25 scope (QR-5) | Wire 4.7 kΩ from GPIO24 (header pin 18) to 3V3 and 10 kΩ from GPIO25 (pin 22) to 3V3. Scope both through power-up and boot, 10 cold boots | Never low before the service starts. The service's first-boot flash drives both lines low once per run a few seconds after it starts, because no MCU answers on the IO Board (6.2); the journal line "MCU not found after 5 attempts" marks that intended pulse. With the pull-ups wired, `gpio.mcu_lines` PASSes |
+| GPIO24/25 scope (QR-5) | Wire 4.7 kΩ from GPIO24 (header pin 18) to 3V3 and 10 kΩ from GPIO25 (pin 22) to 3V3. Scope both through power-up and boot, 10 cold boots | Never low before the service starts. The service's first-boot flash drives both lines low up to 3 times per run (`MCU_FIRST_BOOT_FLASH_ATTEMPTS`), each after 5 more failed lookups, because no MCU answers on the IO Board (6.2); each attempt logs "MCU not found after 5 attempts" and marks that intended pulse. With the pull-ups wired, `gpio.mcu_lines` PASSes |
 | Pico 2 rehearsal (optional, plan open question 6) | Buy a Pico 2 (about €5). Wire GPIO24 → 330 Ω → RUN and GPIO25 → 1 kΩ → QSPI_SS (not a header pin; find its pad in the Pico 2 datasheet), GND to GND, its USB to the IO Board. Keep the QR-5 pull-ups | The service flashes the bundled UF2 through hardware BOOTSEL; then `usb.mcu` PASS ("Manafish Mainboard", `/dev/manafish-mcu`); `tools mcu-reset` and `tools mcu-recover` work; `mainboard_bringup.py info` shows "ESC power"; `esc on`/`off`/`watch` show the B11 timing on Pico 2 GP14. `control_smoke.py` stops with "IMU is not healthy" (no BMI270) |
 
 ## 6. Record sheet
@@ -558,6 +562,7 @@ Copy this section once per board.
 | B4 | EXT5V_V (`soc.ext5v`) | PASS | | V | | |
 | B4 | `/proc/cmdline` console | ttyAMA10 | | | | |
 | B4 | Charger settings | the defaults (3.1) | | | | |
+| B4 | `pinctrl get 4,18,19`, no `/dev/spidev*` | as B4 row 8 | | | | |
 | B5 | GPIO24 low events, 10 cold boots | 0 | | | | |
 | B5 | GPIO25 low events, 10 cold boots | 0 | | | | |
 | B5 | `pinctrl get 6,12,14,15,24,25` | as B5 row 2 | | | | |
@@ -584,6 +589,9 @@ Copy this section once per board.
 | B8 | `cam` and `cam2` play | both | | | | |
 | B8 | CM5_3.3V current, 2 streams | < 600 | | mA | | |
 | B8 | CM5_3.3V droop | record | | mV | | |
+| B8 | Photo from `cam`, stream freeze | arrives / record | | s | | |
+| B8 | RTSP `cam` and `cam2` on :8554 | both play | | | | |
+| B8 | Photo with only `cam2` playing | error | | | | |
 | B9 | iperf3 without PoE, each way | record | | Mbit/s | | |
 | B9 | Boots from PoE (Type 4) | yes | | | | |
 | B9 | Type 4: GPIO6 / GPIO12 | low / low | | | | |

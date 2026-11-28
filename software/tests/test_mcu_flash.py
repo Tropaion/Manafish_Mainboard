@@ -221,15 +221,48 @@ def test_mcu_flash_refuses_firmware_for_a_different_board(
     assert not popen_calls
 
 
-def test_mcu_flash_is_blocked_during_regulator_auto_tuning(rov_state, monkeypatch):
-    rov_state.regulator.auto_tuning_active = True
-
-    def unexpected_resolve(_board):
-        msg = "firmware resolution must not run while auto-tuning"
-        raise AssertionError(msg)
-
-    monkeypatch.setattr(mcu, "resolve_mcu_firmware", unexpected_resolve)
+def test_mcu_flash_reports_picotool_failure_with_non_utf8_output(
+    rov_state, monkeypatch, tmp_path
+):
+    firmware_path = tmp_path / "mainboard-v1.0.4-mb.1.uf2"
+    picotool = tmp_path / "picotool"
+    picotool.write_text(
+        "#!/bin/sh\nprintf 'Tracking device serial number \\327 for reboot\\n'\nexit 249\n"
+    )
+    picotool.chmod(0o755)
+    monkeypatch.setattr(
+        mcu, "resolve_mcu_firmware", lambda _board: (firmware_path, "1.0.4-mb.1")
+    )
+    monkeypatch.setattr(mcu, "detect_connected_mcu_boards", lambda: {McuBoard.PICO2})
+    monkeypatch.setattr(mcu, "_resolve_picotool_path", lambda: str(picotool))
+    # Mainboard: hardware BOOTSEL (GPIO24/GPIO25) runs before picotool.
+    monkeypatch.setattr(mcu, "enter_bootsel", lambda: None)
+    errors: list[tuple[str, bool]] = []
+    monkeypatch.setattr(
+        mcu,
+        "_report_flash_error",
+        lambda message, *, unexpected=False, **_kwargs: errors.append(
+            (message, unexpected)
+        ),
+    )
 
     assert not asyncio.run(
-        mcu.flash_mcu_firmware(rov_state, McuBoard.PICO, show_toasts=False)
+        mcu.flash_mcu_firmware(rov_state, McuBoard.PICO2, show_toasts=False)
     )
+    assert errors == [
+        (
+            "Firmware flash failed (rc=249):\n"
+            "Tracking device serial number � for reboot",
+            False,
+        )
+    ]
+    assert not rov_state.mcu_flashing
+
+
+def test_bootsel_detection_ignores_a_running_pico(tmp_path):
+    _add_usb_device(tmp_path, "usb1", "1d6b", "0002")
+    _add_usb_device(tmp_path, "1-1.3", "2e8a", "000a")
+    assert not mcu.bootsel_mcu_attached(tmp_path)
+
+    _add_usb_device(tmp_path, "1-1.4", "2E8A", "0003")
+    assert mcu.bootsel_mcu_attached(tmp_path)

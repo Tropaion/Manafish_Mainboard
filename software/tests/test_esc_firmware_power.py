@@ -196,6 +196,7 @@ def test_refused_commit_keeps_the_mcu_recovery_value():
             ),
             64,
             None,
+            set(),
         )
     assert caught.value.recovery_required
     assert "ESC power is not on" in str(caught.value)
