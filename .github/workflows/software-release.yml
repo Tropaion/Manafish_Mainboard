@@ -1,0 +1,230 @@
+name: Software Release
+
+# CM5 image release for a tag software-v<software/pyproject.toml version>-mb.N
+# (root CLAUDE.md, "Tags and releases"). Builds the image like
+# software-image.yml and signs it like upstream's
+# .github/actions/build-and-upload, but publishes to this repository's GitHub
+# releases (never the repo's latest: that is the newest stable app-v* release,
+# which the app's updater reads). The app flashes the image from the signed
+# cm5-mainboard-<version>.json.
+on:
+  push:
+    tags:
+      - software-v*
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: software
+
+env:
+  PRODUCT: cm5-mainboard
+
+jobs:
+  build:
+    runs-on: ubuntu-26.04-arm
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Validate release version
+        id: version
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          declared_version="$(sed -nE 's/^version = "([^"]+)"$/\1/p' pyproject.toml | head -n 1)"
+          if [[ "$declared_version" == *-mb* ]]; then
+            echo "::error::software/pyproject.toml must keep upstream's version, not $declared_version"
+            exit 1
+          fi
+          # Upstream's SemVer and release-candidate checks on the base version.
+          if [[ ! "$declared_version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
+            echo "::error::software/pyproject.toml version is not SemVer: $declared_version"
+            exit 1
+          fi
+          if [[ "${declared_version,,}" == *-rc* ]] && [[ ! "$declared_version" =~ -rc\.[1-9][0-9]*$ ]]; then
+            echo "::error::Release candidates must use X.Y.Z-rc.N: $declared_version"
+            exit 1
+          fi
+          if [[ ! "$TAG" =~ ^software-v(.+)-mb\.([1-9][0-9]*)$ ]] || [[ "${BASH_REMATCH[1]}" != "$declared_version" ]]; then
+            echo "::error::Release tag must be software-v${declared_version}-mb.N: $TAG"
+            exit 1
+          fi
+          # A trailing -mb.N alone is a stable release; other pre-release
+          # identifiers (1.2.0-rc.3-mb.1) make it a prerelease.
+          if [[ "$declared_version" == *-* ]]; then
+            prerelease=true
+          else
+            prerelease=false
+          fi
+          {
+            echo "version=${TAG#software-v}"
+            echo "prerelease=$prerelease"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@9383ce2bf08796b65508822f5982f49151badc4e # main
+        with:
+          diagnostic-endpoint: ""
+
+      - name: Magic Nix Cache
+        uses: DeterminateSystems/magic-nix-cache-action@f69a2d3e148e90223fe63ab6e3f6331f2e7e33dc # main
+        with:
+          diagnostic-endpoint: ""
+          # No FlakeHub account; the GitHub Actions cache is enough.
+          use-flakehub: false
+
+      - name: Build the SD image
+        run: nix build .#sdImage --accept-flake-config --max-jobs 4 --cores 4 -L
+
+      # One nix shell for minisign; python3 comes from the runner.
+      - name: Assemble and sign the release assets
+        shell: nix shell --inputs-from . nixpkgs#minisign -c bash --noprofile --norc -euo pipefail {0}
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+          TAG: ${{ github.ref_name }}
+          RELEASE_BASE: ${{ github.server_url }}/${{ github.repository }}/releases
+          SOFTWARE_SIGNING_KEY: ${{ secrets.SOFTWARE_SIGNING_KEY }}
+        run: |
+          if [[ -z "$SOFTWARE_SIGNING_KEY" ]]; then
+            echo "::error::The SOFTWARE_SIGNING_KEY secret is not set"
+            exit 1
+          fi
+
+          images=(result/sd-image/*.img.zst)
+          if [[ "${#images[@]}" -ne 1 || ! -f "${images[0]}" ]]; then
+            echo "::error::Expected one image in result/sd-image"
+            exit 1
+          fi
+          SD_IMAGE_NAME="${PRODUCT}-${VERSION}.img.zst"
+          CHECKSUM_NAME="${PRODUCT}-${VERSION}.sha256"
+          MANIFEST_NAME="${PRODUCT}-${VERSION}.json"
+          export SD_IMAGE_NAME CHECKSUM_NAME MANIFEST_NAME
+          mkdir -p dist
+          cp -L "${images[0]}" "dist/${SD_IMAGE_NAME}"
+          (cd dist && sha256sum "${SD_IMAGE_NAME}" > "${CHECKSUM_NAME}")
+
+          # GitHub rejects release assets of 2 GiB or more.
+          limit=$((2 * 1024 * 1024 * 1024))
+          size="$(stat -c %s "dist/${SD_IMAGE_NAME}")"
+          if [[ "$size" -ge "$limit" ]]; then
+            echo "::error::${SD_IMAGE_NAME} is ${size} bytes, over GitHub's 2 GiB release asset limit"
+            exit 1
+          fi
+
+          # The key is unencrypted (minisign -G -W); </dev/null makes an
+          # encrypted one fail instead of waiting for a password.
+          key_file="$(mktemp "$RUNNER_TEMP/minisign.XXXXXX")"
+          trap 'rm -f "$key_file"' EXIT
+          chmod 600 "$key_file"
+          printf '%s\n' "$SOFTWARE_SIGNING_KEY" > "$key_file"
+          unset SOFTWARE_SIGNING_KEY
+          sign() {
+            minisign -S -s "$key_file" -m "dist/$1" -x "dist/$1.minisig" < /dev/null
+          }
+          sign "${SD_IMAGE_NAME}"
+          sign "${CHECKSUM_NAME}"
+
+          # Upstream's manifest generator with GitHub release URLs. The image
+          # hash comes from the .sha256 file instead of a second pass.
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          dist = Path("dist")
+          version = os.environ["VERSION"]
+          tag = os.environ["TAG"]
+          release_base = os.environ["RELEASE_BASE"].rstrip("/")
+          download_url = f"{release_base}/download/{tag}"
+          image_name = os.environ["SD_IMAGE_NAME"]
+          checksum_name = os.environ["CHECKSUM_NAME"]
+          checksum = (dist / checksum_name).read_bytes()
+          sha256 = {
+              image_name: checksum.split()[0].decode(),
+              checksum_name: hashlib.sha256(checksum).hexdigest(),
+          }
+
+          artifacts = []
+          for file_name, kind, format_name in [
+              (image_name, "sd-image", "nixos-sd-image"),
+              (checksum_name, "checksums", "sha256sum"),
+          ]:
+              artifacts.append(
+                  {
+                      "name": file_name,
+                      "kind": kind,
+                      "format": format_name,
+                      "url": f"{download_url}/{file_name}",
+                      "size": (dist / file_name).stat().st_size,
+                      "sha256": sha256[file_name],
+                      "signature": {
+                          "url": f"{download_url}/{file_name}.minisig",
+                          "format": "minisign",
+                      },
+                  }
+              )
+
+          manifest = {
+              "version": version,
+              "product": os.environ["PRODUCT"],
+              "publishedAt": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
+              "releaseUrl": f"{release_base}/tag/{tag}",
+              "signing": {"enabled": True, "scheme": "minisign"},
+              "artifacts": artifacts,
+          }
+          manifest_path = dist / os.environ["MANIFEST_NAME"]
+          manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          PY
+          sign "${MANIFEST_NAME}"
+
+          # Check every signature against the key's public half, and show that
+          # public key: the app's SIGNING_PUBLIC_KEY must be the same.
+          minisign -R -s "$key_file" -p "$RUNNER_TEMP/minisign.pub" < /dev/null
+          for name in "${SD_IMAGE_NAME}" "${CHECKSUM_NAME}" "${MANIFEST_NAME}"; do
+            minisign -V -q -p "$RUNNER_TEMP/minisign.pub" -m "dist/${name}"
+          done
+          public_key="$(tail -n 1 "$RUNNER_TEMP/minisign.pub")"
+          echo "Signed with minisign public key ${public_key}" >> "$GITHUB_STEP_SUMMARY"
+          if ! grep -qF "\"${public_key}\"" ../app/src-tauri/src/constants.rs; then
+            echo "::error::app/src-tauri/src/constants.rs SIGNING_PUBLIC_KEY is not ${public_key}; the app would reject this image"
+            exit 1
+          fi
+          ls -l dist
+
+      - name: Create the release
+        working-directory: software/dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          PRERELEASE: ${{ steps.version.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          # gh lists releases newest first, so this is the last published one.
+          previous="$(
+            gh release list -R "$GITHUB_REPOSITORY" --limit 200 --json tagName -q '.[].tagName' \
+              | grep '^software-v' | grep -vxF "$TAG" | head -n 1 || true
+          )"
+          args=(--verify-tag --title "$TAG" --generate-notes --latest=false)
+          if [[ -n "$previous" ]]; then
+            args+=(--notes-start-tag "$previous")
+          fi
+          if [[ "$PRERELEASE" == true ]]; then
+            args+=(--prerelease)
+          fi
+          # Not the repo's latest release: that is the newest stable app-v*
+          # release, which the app's updater reads.
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" "${args[@]}" ./*

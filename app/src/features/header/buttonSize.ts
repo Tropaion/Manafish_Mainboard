@@ -5,3 +5,6 @@ import { isMobile } from '@/lib/platform';
  * finger-sized target.
  */
 export const headerButtonSize = isMobile ? 'icon-lg' : 'icon-xs';
+
+// Mainboard: the same sizes for a button with text, such as the camera switch.
+export const headerTextButtonSize = isMobile ? 'lg' : 'xs';

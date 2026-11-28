@@ -57,7 +57,8 @@ export const McuFirmwareVersionCard: Component<{
           {m.general_rov_settings_mcu_firmware_version_description()}
         </CardDescription>
         <CardAction class='flex flex-wrap gap-2'>
-          <div class='w-32 [&_[data-slot=field-label]:empty]:hidden'>{props.boardField}</div>
+          {/* Mainboard: w-44 (was w-32) fits the RP2354A mainboard label. */}
+          <div class='w-44 [&_[data-slot=field-label]:empty]:hidden'>{props.boardField}</div>
           <Button type='button' disabled={(props.disabled ?? false) || isPending()} onClick={flash}>
             {m.general_rov_settings_mcu_firmware_flash_button()}
           </Button>

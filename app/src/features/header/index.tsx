@@ -7,6 +7,7 @@ import { getCurrentWindow } from '@tauri-apps/api/window';
 import { ManafishLogo } from '@/components/icons/ManafishLogo';
 import * as m from '@/paraglide/messages';
 
+import { CameraButton } from './CameraButton';
 import { getIsMac } from './getIsMac';
 import { RecordingButton } from './RecordingButton';
 import { SettingsLink } from './SettingsLink';
@@ -280,6 +281,8 @@ export const Header: Component = () => {
         </span>
 
         <div class='flex items-center gap-1'>
+          {/* Mainboard: camera 1 / camera 2 switch. */}
+          <CameraButton />
           <RecordingButton />
           <SystemHealthPopover isMac={isMac()} />
           <SettingsLink isMac={isMac()} />

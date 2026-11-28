@@ -2,8 +2,12 @@ pub const MAX_STABLE_RELEASES: usize = 3;
 pub const MAX_PRERELEASES: usize = 2;
 
 // Firmware release repo (app self-update)
-pub const APP_REPO_OWNER: &str = "manafishrov";
-pub const APP_REPO_NAME: &str = "app";
+// Mainboard: the app and the CM5 software image are released from this monorepo
+// under app-v* and software-v* tags (firmware-v* tags carry the MCU UF2).
+pub const APP_REPO_OWNER: &str = "Tropaion";
+pub const APP_REPO_NAME: &str = "Manafish_Mainboard";
+pub const APP_RELEASE_TAG_PREFIX: &str = "app-v";
+pub const SOFTWARE_RELEASE_TAG_PREFIX: &str = "software-v";
 
 /// Markers the firmware CI wraps the artifact-links section in; stripped from
 /// notes shown in the app.
@@ -11,7 +15,8 @@ pub const ASSETS_MARKER_START: &str = "<!-- assets:start -->";
 pub const ASSETS_MARKER_END: &str = "<!-- assets:end -->";
 
 // Firmware signing
-pub const SIGNING_PUBLIC_KEY: &str = "RWQ79VrKeNgtcTOSQWqd8vI9zVSZbrzXzuUNUzht6ZpHwRLLnUZPSl8s";
+// Mainboard: the minisign public key of the SOFTWARE_SIGNING_KEY secret.
+pub const SIGNING_PUBLIC_KEY: &str = "TODO_OWNER_MINISIGN_PUBLIC_KEY";
 
 // Firmware progress event names
 pub const DOWNLOAD_PROGRESS_EVENT: &str = "firmware_download_progress";

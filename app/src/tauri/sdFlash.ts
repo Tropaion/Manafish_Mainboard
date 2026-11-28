@@ -2,7 +2,6 @@ import { toast } from '@manafishrov/ui/toaster';
 import { invoke } from '@tauri-apps/api/core';
 import { listen, type UnlistenFn } from '@tauri-apps/api/event';
 
-import { LEGACY_FIRMWARE_VERSION } from '@/lib/compatibility';
 import { logError } from '@/lib/log';
 import * as m from '@/paraglide/messages';
 import {
@@ -17,19 +16,23 @@ import {
   type FirmwareRelease,
   type FirmwareReleaseManifest,
   type FlashDrive,
+  type VersionEntryState,
 } from '@/stores/sdFlash';
 
 const PERCENT_FULL = 100;
 const FLASH_POLL_INTERVAL_MS = 200;
-const FIRMWARE_REPO_URL = 'https://github.com/manafishrov/firmware';
-const FIRMWARE_S3_BASE = 'https://s3.manafishrov.com/manafishrov-firmware/releases';
-const ARTIFACT_PREFIX = 'pi3-imx477';
+// Mainboard: CM5 images are assets of this monorepo's GitHub releases.
+const FIRMWARE_REPO_URL = 'https://github.com/Tropaion/Manafish_Mainboard';
+const ARTIFACT_PREFIX = 'cm5-mainboard';
 const DOWNLOAD_PROGRESS_EVENT = 'firmware_download_progress';
 const FLASH_PROGRESS_EVENT = 'firmware_flash_progress';
 const [UNSET]: undefined[] = [];
 
-const manifestUrlForVersion = (version: string): string =>
-  `${FIRMWARE_S3_BASE}/${version}/${ARTIFACT_PREFIX}-${version}.json`;
+export const manifestUrlForRelease = ({
+  tag,
+  version,
+}: Pick<VersionEntryState, 'tag' | 'version'>): string =>
+  `${FIRMWARE_REPO_URL}/releases/download/${tag}/${ARTIFACT_PREFIX}-${version}.json`;
 
 type DownloadProgressPayload = {
   version: string;
@@ -61,11 +64,13 @@ const isTerminalStatus = (status: string): boolean =>
 export const loadFirmwareVersions = (): Promise<void> => {
   setSdFlashState({ versionsStatus: VersionsStatus.loading, versionsError: UNSET });
   return invoke<FirmwareRelease[]>('list_firmware_releases', {
-    payload: { repoUrl: FIRMWARE_REPO_URL, legacyTag: `v${LEGACY_FIRMWARE_VERSION}` },
+    // Mainboard: no legacy mainboard release exists.
+    payload: { repoUrl: FIRMWARE_REPO_URL },
   })
     .then((releases) => {
       const entries = releases.map((release) => ({
         version: release.version,
+        tag: release.tag,
         publishedAt: release.publishedAt,
         prerelease: release.prerelease,
         legacy: release.legacy,
@@ -80,9 +85,9 @@ export const loadFirmwareVersions = (): Promise<void> => {
     });
 };
 
-const fetchManifest = (version: string): Promise<FirmwareReleaseManifest> =>
+const fetchManifest = (entry: VersionEntryState): Promise<FirmwareReleaseManifest> =>
   invoke<FirmwareReleaseManifest>('fetch_firmware_manifest', {
-    payload: { manifestUrl: manifestUrlForVersion(version) },
+    payload: { manifestUrl: manifestUrlForRelease(entry) },
   });
 
 export const setupFirmwareDownloadListener = (): Promise<UnlistenFn> =>
@@ -264,7 +269,7 @@ export const startFirmwareFlash = (version: string): Promise<void> => {
 
   initializeFlashState(version);
 
-  return fetchManifest(version)
+  return fetchManifest(entry)
     .then((manifest) => requireSdImage(manifest))
     .then((artifact) => beginFlashDownload(version, device, artifact))
     .catch((error: unknown) => {

@@ -14,7 +14,7 @@ Terms and abbreviations used across these docs. Status labels are explained on
 | Ag59800 PoE module | Silvertel PoE++ powered-device module. The board uses the Ag59824-LPB (24 V output, IC5, hand-soldered on the bottom side), a fixed Type 4 class 8 PD. Reports the PSE type on TYP2/TYP3. |
 | AHRS | Attitude and heading reference system. A Mahony filter on the MCU. |
 | AM32 | Open-source ESC firmware running on the ESCs. The image bundles an AM32 binary **[upstream]**; the MCU updates the ESCs over the signal lines (passthrough). |
-| app | The separate pilot application. Out of scope. |
+| app | The pilot application in `app/`, a port of manafishrov/app (Tauri 2). |
 | arc42 | The architecture documentation template used for this wiki. |
 | ATTITUDE | MCU telemetry frame 0x90 at 60 Hz: current and desired quaternion, desired depth, health bits, host and output age, motor commands. |
 | BAT_IN | Battery input net from J6 pin 2. The LTC4162 measures vbat here, so vbat sags under thruster load. |

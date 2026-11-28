@@ -30,6 +30,8 @@ flowchart LR
   cm5 -->|"USB, hardware BOOTSEL, picotool"| mcu
   mcu -->|"AM32 passthrough"| esc
   top <-->|"tether, direct cable, DHCP"| cm5
+  rel -->|"app installers and updates, signed CM5 images"| top
+  top -.->|"eMMC image over rpiboot (J8)"| cm5
 ```
 
 | Node | Runs | Storage | Status |
@@ -38,8 +40,8 @@ flowchart LR
 | RP2354A (MCU) | Mainboard UF2 from a `firmware-vX.Y.Z-mb.N` release | 2 MB in-package flash | board target, release workflow and release `firmware-v1.0.4-mb.1` **[done]**; bundled in the image **[done]** (Phase 3); flashed from the CM5 (hardware BOOTSEL, 8.4) **[done]** (Phase 4), on the board **[bring-up]** (B7) |
 | ESCs | AM32 2.21.1 (`AM32_SKYSTARS_AM60_V2_F421`, manafishrov/esc-firmware `v2.21.1`), flashed through the MCU | ESC flash | **[upstream]** |
 | Workstation | Nix with flakes and `extra-platforms = aarch64-linux`, qemu-aarch64 binfmt (F flag), uv, `~/usbboot`. rpiboot is not installed: it runs through `nix shell nixpkgs#rpiboot` (7.3). The `rpi-eeprom` submodule of `~/usbboot`, which the EEPROM update needs, is not initialised yet (7.3) | | **[done]** (Phase 0.1) |
-| GitHub Actions | CI and the release build | 7-day image artifacts, release assets | CI workflows **[done]** (Phase 1); release workflow **[done]** (Phase 2) |
-| Surface | the app (separate repo) | | out of scope |
+| GitHub Actions | CI and the release builds | 7-day image artifacts, release assets | CI workflows **[done]** (Phase 1); MCU release workflow **[done]** (Phase 2); app CI, app and software release workflows **[done]**, no app or software release yet |
+| Surface | The app from `app/`: AppImage or deb on Linux x86_64, NSIS installer on Windows x64, from `app-v*` releases | | port **[done]**; against a board **[bring-up]** |
 
 ## 7.2 Building the NixOS image
 
@@ -182,7 +184,7 @@ The owner runs every `sudo` step and every jumper. Write only to the new USB dis
 |---|---|---|
 | 1. USB boot mode | Fit J2 pins 1-2 (`nRPIBOOT`, silkscreen "Fit jumper to disable eMMC Boot"). Cable the USB-C port J11 ("Power In / USB Device") to the workstation; J11 also powers the board, so use a powered hub if the port can't | Power the board normally (J8 has no VBUS); fit J7 pins 9-10 (`nRPIBOOT`) |
 | 2. Expose the eMMC | `nix shell nixpkgs#rpiboot -c sh -c 'r=$(command -v rpiboot); sudo "$r" -d "${r%/bin/rpiboot}/share/rpiboot/mass-storage-gadget64"'`. Works in fish and zsh; rpiboot is not installed, and a bare `sudo "$(command -v rpiboot)"` runs an empty command. The gadget comes with the nixpkgs package, so flashing needs no usbboot clone | Same, over J8 |
-| 3. Write | `lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS`. On a re-flash the desktop may mount `FIRMWARE` or `NIXOS_SD`; if so, `sudo umount /dev/sdX1 /dev/sdX2`. Then `zstd -dc <image>.img.zst \| sudo dd of=/dev/sdX bs=4M conv=fsync` | Same |
+| 3. Write | `lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS`. On a re-flash the desktop may mount `FIRMWARE` or `NIXOS_SD`; if so, `sudo umount /dev/sdX1 /dev/sdX2`. Then `zstd -dc <image>.img.zst \| sudo dd of=/dev/sdX bs=4M conv=fsync` | Same; or, once a `software-v*` release exists, the app's "Flash eMMC" page writes the signed image to that disk (on Windows after the Raspberry Pi rpiboot installer's mass-storage-gadget64 option) |
 | 4. Boot | Unplug J11, remove the J2 jumper, then connect a 5 V/5 A USB-C supply to J11 | Remove the jumper, power-cycle with the magnet |
 | Status | **[done]** (spike, 2026-11-14) | **[bring-up]** (B3); if rpiboot over J8 fails, flash on the IO Board |
 
@@ -288,13 +290,16 @@ sequenceDiagram
 | Item | Rule | Status |
 |---|---|---|
 | MCU tag | `firmware-vX.Y.Z-mb.N`; X.Y.Z from the `MCU_FIRMWARE_VERSION_*` macros in `firmware/src/version.h` (now 1.0.4; the first release is `firmware-v1.0.4-mb.1`). Never `-rc`: `version.py` and the flake reject `X.Y.Z-rc.N-mb.N` | scheme in CLAUDE.md **[done]** (owner-approved) |
-| Release workflow | `firmware-release.yml` on `firmware-v*`: version check against `version.h`, no `-rc`, `-DMANAFISH_RELEASE_VERSION=X.Y.Z-mb.N`, memory check, assets `mainboard-vX.Y.Z-mb.N.uf2` with the third-party notices (`NOTICE.md`, BMI270, Pico SDK, pico_printf, TinyUSB and pio-dshot licenses), published, `prerelease: false` (ADR-24) | **[done]** |
+| Release workflow | `firmware-release.yml` on `firmware-v*`: version check against `version.h`, no `-rc`, `-DMANAFISH_RELEASE_VERSION=X.Y.Z-mb.N`, memory check, assets `mainboard-vX.Y.Z-mb.N.uf2` with the third-party notices (`NOTICE.md`, BMI270, Pico SDK, pico_printf, TinyUSB and pio-dshot licenses), published, `prerelease: false` (ADR-24), `make_latest: false` (the latest release is the newest stable app release) | **[done]** |
 | Flake input | One `mcu-firmware` input: `https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.1/mainboard-v1.0.4-mb.1.uf2`. The pico/pico2 inputs from manafishrov are gone | **[done]** (Phase 3) |
 | Version from the lock | `releaseVersionFromLock` accepts `/download/v…/` (AM32) and `/download/firmware-v…/`: `.*/download/(firmware-)?(v[^/]+)/.*` with `elemAt matched 1` (`head` would return the first group). It reads the tracked `flake.lock` | **[done]** (Phase 3) |
 | New MCU tag into the image | Change the `mcu-firmware` URL in `software/flake.nix`, run `nix flake lock` from `software/`, `git add software/flake.nix software/flake.lock`. The next image bundles `mainboard-vX.Y.Z-mb.N.uf2` | **[done]** (CLAUDE.md) |
-| Software tag | `software-v<pyproject version>-mb.N`, for example `software-v1.2.0-rc.3-mb.1`; never write `-mb` into `pyproject.toml`. No software release workflow is planned yet | scheme in CLAUDE.md **[done]** |
+| Software tag | `software-v<pyproject version>-mb.N`, for example `software-v1.2.0-mb.1` or `software-v1.2.0-rc.3-mb.1`; never write `-mb` into `pyproject.toml`. A trailing `-mb.N` alone is stable; `-rc.3-mb.1` is a prerelease | scheme in CLAUDE.md **[done]** |
+| Software release workflow | `software-release.yml` on `software-v*`: checks the tag against `pyproject.toml`, builds `.#sdImage` on `ubuntu-26.04-arm`, publishes `cm5-mainboard-<v>.img.zst`, `.sha256` and the manifest `cm5-mainboard-<v>.json` (upstream's generator with this repo's release URLs), each with a minisign `.minisig` from the secret `SOFTWARE_SIGNING_KEY`. One job builds, signs (one `nix shell` for minisign) and creates the release with generated notes from the previous `software-v*` tag. Never latest (`--latest=false`) | **[done]**; no release yet; public key from the owner pending |
+| App tag and workflow | `app-v<tauri.conf.json version>-mb.N`, for example `app-v1.1.0-mb.1`. `app-release.yml` builds with `tauri build --config` set to version `X.Y.Z-mb.N` and `MANAFISH_RELEASE_VERSION` for `version.rs` (the source keeps upstream's version): Linux deb (updater compiled out) and AppImage with upstream's WebRTC WebKitGTK, Windows NSIS only (MSI rejects `-mb.N`), `latest.json` signed with `TAURI_SIGNING_PRIVATE_KEY` (and `_PASSWORD`). The assemble job writes `latest.json` and creates the release with generated notes from the previous `app-v*` tag. A stable release becomes the repo's latest, which the updater endpoint `releases/latest/download/latest.json` follows; firmware and software releases never are | **[done]**; no release yet; updater key from the owner pending |
+| Versions on the device | The service reports its pyproject version (1.2.0), not `-mb.N`, so the app compares CM5 images by upstream version only | **[done]** |
 | Tag hygiene | Ask first; confirm version and notes; push one tag (`git push origin <tag>`), never `--tags`; never fetch upstream tags (their `v*` tags trigger release workflows) | **[done]** (CLAUDE.md) |
-| Storage | GitHub release assets in this repo; no S3, no minisign | rule in CLAUDE.md **[done]**; first release `firmware-v1.0.4-mb.1` published **[done]** |
+| Storage | GitHub release assets in this repo; no S3. Only `software-v*` assets carry minisign signatures, checked by the app against `SIGNING_PUBLIC_KEY` in `app/src-tauri/src/constants.rs` | rule in CLAUDE.md **[done]**; first release `firmware-v1.0.4-mb.1` published **[done]** |
 
 ## 7.8 Dev loops
 
@@ -302,6 +307,7 @@ sequenceDiagram
 |---|---|---|
 | Python on the device | `rsync -rlt --delete --exclude __pycache__ --exclude "*.egg-info" --exclude config.json software/src/ pi@10.10.10.10:firmware/src/`, then restart the service with `ssh -t pi@10.10.10.10 'sudo systemctl restart manafish-firmware; journalctl -fu manafish-firmware'`. Never overwrite the device config. New Python dependencies need an image rebuild; the next new image replaces the synced tree | documented in CLAUDE.md **[done]** |
 | App work without hardware | `uv run tools` → "Run Mock Websocket Server Locally" | **[upstream]** |
+| App | From `app/`: `nix shell nixpkgs#bun -c bun run tauri dev`; never a plain `bun install` (its `prepare` script installs lefthook hooks into the monorepo). Gates in CLAUDE.md | **[upstream]** loop; rules **[done]** |
 | MCU by hand on the device | `sudo systemctl stop manafish-firmware`, wait 35 s, then `tools mcu-reset` (10 ms RUN pulse) or `tools mcu-recover [UF2]` (hardware BOOTSEL, then `picotool load -v -x` of the given or bundled image). Both refuse earlier and while the ESC recovery journal is set (8.4). Without arguments `tools` shows the menu; the image's `tools` script passes its arguments on | **[done]** (Phase 4); on the board **[bring-up]** (B7) |
 | NixOS change without reflashing | `nix shell nixpkgs#nixos-rebuild-ng -c nixos-rebuild switch --flake ./software#cm5-mainboard --target-host pi@10.10.10.10 --sudo --ask-sudo-password`; builds on the workstation. To deploy a commit rather than the working tree, use a flake URL with `rev`: `git+file://<repo>?dir=software&rev=<rev>#cm5-mainboard`; uncommitted files then cannot mark the build dirty | flakes and `trusted-users` on the device **[done]**; the loop itself **[done]** (spike check 8, 2026-11-14). Generation 3, built from the clean rev 087329c through such a URL, deployed with `nixos-rebuild-ng switch --target-host`: it boots after a power cycle (generational bootloader), `config.json` was kept, the service PATH has `vcgencmd` (`get_throttled` read and logged) and the `tools` script passes `"$@"` (`tools mcu-reset --help` works) **[done]** (IO Board, 2026-11-14/15) |
 | MCU firmware | `cd firmware && nix develop`, `make test`, `make build-pico2`; `make build-mainboard`, and `flash-mainboard` without `-f` (expects BOOTSEL already) | **[upstream]** / **[done]** |
@@ -310,7 +316,9 @@ sequenceDiagram
 
 ## 7.9 CI workflows
 
-Upstream's own workflows and pre-commit files were removed on import **[done]**. The root
+Upstream's own workflows and pre-commit files were removed on import **[done]**, except
+`app/.github`, which stays inert (GitHub runs only the root workflows; the app workflows reuse
+its scripts). The root
 workflows below were added in Phase 1 **[done]**; they run only after an owner-approved push,
 and their first runs were green **[done]**. Run the gates in CLAUDE.md by hand
 before every commit anyway.
@@ -321,6 +329,9 @@ before every commit anyway.
 | [software-ci.yml](https://github.com/Tropaion/Manafish_Mainboard/blob/main/.github/workflows/software-ci.yml) | push or PR to `main` touching `software/**`, `firmware/src/control/**` or the file; manual | Job `python`: `uv sync`, `ruff check --no-fix`, `ruff format --check`, `ty check`, pytest with `PICO_CONTROLLER_SOURCE` (the differential test runs). Job `nix`: `nix fmt -- --ci .`, `nix flake check`, `nix build --accept-flake-config --dry-run .#sdImage`, dependency sync must be a no-op | **[done]** |
 | [software-image.yml](https://github.com/Tropaion/Manafish_Mainboard/blob/main/.github/workflows/software-image.yml) | push to `main` touching `software/flake.nix`, `software/flake.lock`, `software/nix/**` or the file; manual | Builds `.#sdImage` on `ubuntu-26.04-arm` (ADR-23), uploads artifact `sd-image` for 7 days. Builds the CM5 image `cm5-mainboard` from the first push of the Phase 3 change on | **[done]** |
 | [firmware-release.yml](https://github.com/Tropaion/Manafish_Mainboard/blob/main/.github/workflows/firmware-release.yml) | tag `firmware-v*` | See 7.7 | **[done]** |
+| [app-ci.yml](https://github.com/Tropaion/Manafish_Mainboard/blob/main/.github/workflows/app-ci.yml) | push to `main` touching `app/**` or the file; manual | Upstream's desktop checks without macOS and mobile: release identity scripts, `bun run fmt:check`, `lint`, `test`, `build`; `cargo fmt --check`, `clippy -D warnings`, `cargo test` | **[done]**, not run yet |
+| [app-release.yml](https://github.com/Tropaion/Manafish_Mainboard/blob/main/.github/workflows/app-release.yml) | tag `app-v*`; manual (test build `X.Y.Z-mb.0`, no release) | See 7.7 | **[done]**, not run yet |
+| [software-release.yml](https://github.com/Tropaion/Manafish_Mainboard/blob/main/.github/workflows/software-release.yml) | tag `software-v*` | See 7.7 | **[done]**, not run yet |
 | [actionlint.yaml](https://github.com/Tropaion/Manafish_Mainboard/blob/main/.github/actionlint.yaml) | | Adds the `ubuntu-26.04` and `ubuntu-26.04-arm` labels for actionlint | **[done]** |
 | [.pre-commit-config.yaml](https://github.com/Tropaion/Manafish_Mainboard/blob/main/.pre-commit-config.yaml) | commit hook | ruff check (with `--fix`), ruff format and ty through `uv run` in `software/`; clang-format v19.1.7 for `firmware/` without `third_party` and `tests/unity` | **[done]** |
 

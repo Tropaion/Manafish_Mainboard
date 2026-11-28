@@ -43,7 +43,16 @@ pub fn get_config_path() -> Option<PathBuf> {
 
 fn stored_version_is_newer(stored: &str, current: &str) -> bool {
   match (Version::parse(stored), Version::parse(current)) {
-    (Ok(stored), Ok(current)) => stored > current,
+    // Mainboard: -mb.N releases order by upstream version, then N.
+    (Ok(stored), Ok(current)) => {
+      match (
+        crate::version::split_mainboard(&stored),
+        crate::version::split_mainboard(&current),
+      ) {
+        (Some(stored), Some(current)) => stored > current,
+        _ => stored > current,
+      }
+    },
     _ => false,
   }
 }
@@ -270,6 +279,10 @@ mod tests {
       // A prerelease is older than its stable, so it never looks newer.
       ("1.0.13-rc.1", "1.0.13", false),
       ("1.0.13", "1.0.13-rc.1", true),
+      // Mainboard releases: plain semver would put mb.1 below rc.3-mb.1.
+      ("1.2.0-mb.1", "1.2.0-rc.3-mb.1", true),
+      ("1.2.0-rc.3-mb.1", "1.2.0-mb.1", false),
+      ("1.1.0-mb.2", "1.1.0-mb.1", true),
       // Unparseable stored versions must never trigger a config reset.
       ("", "1.0.0", false),
       ("abc.def.ghi", "1.0.0", false),

@@ -1,13 +1,16 @@
 import { describe, expect, it, vi } from 'vitest';
 
 import { createDefaultOverlayLayout } from '@/stores/overlayDefaults';
-import { OverlayWidgetType } from '@/stores/overlayTypes';
+import { normaliseLayout } from '@/stores/overlayLayout';
+import { OverlayWidgetType, type OverlayWidget } from '@/stores/overlayTypes';
 
 import { getOverlayWidgetPlacement, overlayWidgetPlacements } from './definitions';
 
 vi.mock('@/lib/log', () => ({ logWarn: vi.fn() }));
 
 const [undef] = [] as undefined[];
+// Mainboard: the mainboard capability widgets follow the built-in defaults.
+const isBuiltIn = (widget: OverlayWidget): boolean => widget.type !== OverlayWidgetType.capability;
 
 describe('overlay widget placements', () => {
   it('covers every widget type', () => {
@@ -66,7 +69,7 @@ describe('default overlay layout', () => {
   });
 
   it('keeps the default placement order', () => {
-    expect(layout.widgets.map((widget) => [widget.id, widget.type])).toEqual([
+    expect(layout.widgets.filter(isBuiltIn).map((widget) => [widget.id, widget.type])).toEqual([
       ['connection-status', OverlayWidgetType.connectionStatus],
       ['recording', OverlayWidgetType.recording],
       ['stabilization', OverlayWidgetType.autoStabilization],
@@ -88,6 +91,45 @@ describe('default overlay layout', () => {
       ['current-draw', OverlayWidgetType.currentDraw],
       ['battery', OverlayWidgetType.batteryLevel],
       ['work', OverlayWidgetType.workIndicator],
+    ]);
+  });
+});
+
+// Mainboard: the added placements must not cover each other or need refitting.
+describe('mainboard default overlay layout', () => {
+  const layout = createDefaultOverlayLayout('Default');
+
+  it('places widgets without overlaps at supported sizes', () => {
+    for (const [index, first] of layout.widgets.entries()) {
+      for (const second of layout.widgets.slice(index + 1)) {
+        const overlaps =
+          first.column < second.column + second.columnSpan &&
+          second.column < first.column + first.columnSpan &&
+          first.row < second.row + second.rowSpan &&
+          second.row < first.row + first.rowSpan;
+        expect(overlaps, `${first.id} overlaps ${second.id}`).toBe(false);
+      }
+    }
+    expect(normaliseLayout(layout)).toEqual(layout);
+  });
+
+  it('places the mainboard widgets after the built-in ones, pointing at ROV capabilities', () => {
+    const builtInCount = layout.widgets.findIndex(
+      (widget) => widget.type === OverlayWidgetType.capability,
+    );
+    const sources = layout.widgets
+      .slice(builtInCount)
+      .map((widget) => [widget.id, widget.options.sourceKind, widget.options.sourceId]);
+    expect(sources).toEqual([
+      ['esc-power', 'reading', 'rov.escPower'],
+      ['esc-power-on', 'action', 'rov.escPower.on'],
+      ['esc-power-off', 'action', 'rov.escPower.off'],
+      ['charger-state', 'reading', 'rov.chargerState'],
+      ['battery-voltage', 'reading', 'rov.batteryVoltage'],
+      ['poe-type', 'reading', 'rov.poeType'],
+      ['hull-temperature', 'reading', 'rov.hullTemperature'],
+      ['hull-humidity', 'reading', 'rov.hullHumidity'],
+      ['soc-temperature', 'reading', 'rov.socTemperature'],
     ]);
   });
 });

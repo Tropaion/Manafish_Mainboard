@@ -38,7 +38,7 @@ def embedded_versions() -> dict[str, str]:
     cargo = _load_toml(ROOT / "src-tauri" / "Cargo.toml")
     tauri = json.loads((ROOT / "src-tauri" / "tauri.conf.json").read_text())
     appstream = ElementTree.parse(
-        ROOT / "src-tauri" / "com.manafishrov.manafish.metainfo.xml"
+        ROOT / "src-tauri" / "io.github.tropaion.manafish-mainboard.metainfo.xml"
     )
     newest_release = appstream.find("./releases/release")
     if newest_release is None or newest_release.get("version") is None:
@@ -50,7 +50,7 @@ def embedded_versions() -> dict[str, str]:
             ROOT / "src-tauri" / "Cargo.lock", "manafish"
         ),
         "src-tauri/tauri.conf.json": str(tauri["version"]),
-        "src-tauri/com.manafishrov.manafish.metainfo.xml": newest_release.get(
+        "src-tauri/io.github.tropaion.manafish-mainboard.metainfo.xml": newest_release.get(
             "version", ""
         ),
     }

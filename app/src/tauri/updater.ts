@@ -2,7 +2,6 @@ import { toast } from '@manafishrov/ui/toaster';
 import { Channel, invoke } from '@tauri-apps/api/core';
 import { check, type DownloadEvent } from '@tauri-apps/plugin-updater';
 
-import { LEGACY_APP_VERSION } from '@/lib/compatibility';
 import { logError, logInfo } from '@/lib/log';
 import { isMobile } from '@/lib/platform';
 import * as m from '@/paraglide/messages';
@@ -230,7 +229,8 @@ export const loadAppReleases = (): Promise<void> => {
   }
 
   setAppReleasesState({ status: ReleasesStatus.loading, error: UNSET });
-  return invoke<AppReleasePayload[]>('fetch_app_releases', { legacyTag: `v${LEGACY_APP_VERSION}` })
+  // Mainboard: no legacy mainboard release exists.
+  return invoke<AppReleasePayload[]>('fetch_app_releases', {})
     .then((releases) => {
       setAppReleasesState({
         status: ReleasesStatus.ready,
@@ -241,6 +241,12 @@ export const loadAppReleases = (): Promise<void> => {
       logError('Failed to load app releases:', error);
       setAppReleasesState({ status: ReleasesStatus.error, error: errorMessage(error) });
     });
+};
+
+// Mainboard: tags are app-v<version>; the listed entry has the version.
+const installedVersion = (tag: string): string | undefined => {
+  const entry = updatesStore.releases.entries.find((release) => release.tag === tag);
+  return entry ? entry.version : UNSET;
 };
 
 export const installAppReleaseVersion = (tag: string): Promise<void> => {
@@ -266,7 +272,7 @@ export const installAppReleaseVersion = (tag: string): Promise<void> => {
       setAppUpdateState({
         availableUpdate: UNSET,
         error: UNSET,
-        latestVersion: tag.replace(/^v/, ''),
+        latestVersion: installedVersion(tag),
         status: 'readyToRestart',
       });
       toast.update(toastId, {

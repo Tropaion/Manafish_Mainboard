@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   toast: vi.fn(),
   actions: [{ id: 'rov.photo.capture' }],
   recording: { webrtcConnected: true },
+  config: { webrtcSignalingApiPath: '/api/webrtc?src=cam' },
 }));
 
 vi.mock('@manafishrov/ui/toaster', () => ({ toast: { create: mocks.toast } }));
@@ -14,7 +15,9 @@ vi.mock('@/paraglide/messages', () => ({
   toasts_photo_capture_failed: (): string => 'Could not take photo',
   toasts_photo_needs_video: (): string => 'Open the video first',
   toasts_photo_needs_firmware_update: (): string => 'Update the ROV firmware',
+  toasts_photo_needs_camera_1: (): string => 'Switch to camera 1',
 }));
+vi.mock('@/stores/config', () => ({ configStore: mocks.config }));
 vi.mock('@/stores/capabilities', () => ({
   capabilityStore: { catalog: { actions: mocks.actions } },
 }));
@@ -30,6 +33,7 @@ const reset = (): void => {
   setPhotoStore({ isCapturing: false, flashCount: 0 });
   mocks.actions.splice(0, mocks.actions.length, { id: 'rov.photo.capture' });
   mocks.recording.webrtcConnected = true;
+  mocks.config.webrtcSignalingApiPath = '/api/webrtc?src=cam';
   mocks.invokeAction.mockImplementation((): Promise<void> => Promise.resolve());
   mocks.invokeCommand.mockImplementation((): Promise<null> => Promise.resolve(null));
 };
@@ -47,6 +51,19 @@ describe('taking a photo', () => {
       expect(mocks.invokeCommand).toHaveBeenCalledWith('receive_photos', {}, { warnOnly: true });
       expect(photoStore.isCapturing).toBe(false);
       expect(mocks.toast).not.toHaveBeenCalled();
+    });
+  });
+
+  // Mainboard: photos come from camera 1 only.
+  it('refuses to capture camera 1 while camera 2 is shown', () => {
+    mocks.config.webrtcSignalingApiPath = '/api/webrtc?src=cam2';
+
+    return takePhoto().then(() => {
+      expect(mocks.invokeAction).not.toHaveBeenCalled();
+      expect(photoStore.flashCount).toBe(0);
+      expect(mocks.toast).toHaveBeenCalledWith(
+        expect.objectContaining({ description: 'Switch to camera 1', type: 'error' }),
+      );
     });
   });
 

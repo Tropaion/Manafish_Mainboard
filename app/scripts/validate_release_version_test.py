@@ -19,7 +19,7 @@ PATHS = (
     "src-tauri/Cargo.toml",
     "src-tauri/Cargo.lock",
     "src-tauri/tauri.conf.json",
-    "src-tauri/com.manafishrov.manafish.metainfo.xml",
+    "src-tauri/io.github.tropaion.manafish-mainboard.metainfo.xml",
 )
 VERSION = "1.0.18-rc.1"
 

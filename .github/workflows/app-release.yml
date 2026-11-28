@@ -1,0 +1,525 @@
+name: App Release
+
+# Desktop app release for a tag app-v<tauri.conf.json version>-mb.N, adapted
+# from upstream's app/.github/workflows/build.yaml: Linux x86_64 (deb and
+# AppImage with a WebRTC WebKitGTK) and Windows x64 (NSIS). No macOS or mobile.
+# The source versions stay at upstream's; the bundles get <version>-mb.N
+# through `tauri build --config` and the binary through
+# MANAFISH_RELEASE_VERSION, so the updater orders mb.2 after mb.1.
+# A stable release becomes the repo's latest: the updater endpoint is
+# releases/latest/download/latest.json.
+# A manual run builds <version>-mb.0 and keeps the bundles as workflow
+# artifacts without creating a release.
+on:
+  push:
+    tags:
+      - app-v*
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  validate:
+    runs-on: ubuntu-26.04
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      prerelease: ${{ steps.version.outputs.prerelease }}
+      updater: ${{ steps.version.outputs.updater }}
+      config: ${{ steps.version.outputs.config }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Validate release version
+        id: version
+        env:
+          EVENT: ${{ github.event_name }}
+          TAG: ${{ github.ref_name }}
+          HAS_UPDATER_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY != '' }}
+        run: |
+          set -euo pipefail
+          # Upstream's package.json has no version; tauri.conf.json is the source.
+          app_version="$(jq -r .version src-tauri/tauri.conf.json)"
+          if [[ "$app_version" == *-mb* ]]; then
+            echo "::error::app/src-tauri/tauri.conf.json must keep upstream's version, not $app_version"
+            exit 1
+          fi
+          # Upstream's check: tauri.conf.json, Cargo.toml, Cargo.lock and the
+          # AppStream metadata all carry the same version.
+          python3 scripts/validate-release-version.py "$app_version"
+
+          if [[ "$EVENT" == push ]]; then
+            if [[ ! "$TAG" =~ ^app-v(.+)-mb\.([1-9][0-9]*)$ ]] || [[ "${BASH_REMATCH[1]}" != "$app_version" ]]; then
+              echo "::error::Release tag must be app-v${app_version}-mb.N: $TAG"
+              exit 1
+            fi
+            version="${TAG#app-v}"
+          else
+            version="${app_version}-mb.0"
+          fi
+          # A trailing -mb.N alone is a stable release; other pre-release
+          # identifiers (1.1.0-rc.5-mb.1) make it a prerelease.
+          if [[ "$app_version" == *-* ]]; then
+            prerelease=true
+          else
+            prerelease=false
+          fi
+
+          # The release needs both real public keys and the updater key.
+          missing=()
+          if [[ "$(jq -r .plugins.updater.pubkey src-tauri/tauri.conf.json)" == TODO_* ]]; then
+            missing+=("the updater public key in app/src-tauri/tauri.conf.json")
+          fi
+          if [[ "$HAS_UPDATER_KEY" != true ]]; then
+            missing+=("the TAURI_SIGNING_PRIVATE_KEY secret")
+          fi
+          if grep -qE 'SIGNING_PUBLIC_KEY.*"TODO_' src-tauri/src/constants.rs; then
+            missing+=("the minisign public key in app/src-tauri/src/constants.rs")
+          fi
+          updater=true
+          if [[ "${#missing[@]}" -gt 0 ]]; then
+            for item in "${missing[@]}"; do
+              if [[ "$EVENT" == push ]]; then
+                echo "::error::Missing $item"
+              else
+                echo "::warning::Missing $item"
+              fi
+            done
+            if [[ "$EVENT" == push ]]; then
+              exit 1
+            fi
+            # tauri build decodes the updater public key, so a test build
+            # without the keys skips the updater artifacts.
+            updater=false
+          fi
+
+          {
+            echo "version=$version"
+            echo "prerelease=$prerelease"
+            echo "updater=$updater"
+            # The `tauri build --config` override of both build jobs.
+            echo "config=$(jq -nc --arg version "$version" --argjson updater "$updater" \
+              '{version: $version, bundle: {createUpdaterArtifacts: $updater}}')"
+          } >> "$GITHUB_OUTPUT"
+
+  build-linux:
+    needs: validate
+    # Upstream bundles on 24.04: the WebKitGTK build and the AppImage's
+    # gstreamer plugins come from this release.
+    runs-on: ubuntu-24.04
+    env:
+      # version.rs reports it; Cargo.toml keeps upstream's version.
+      MANAFISH_RELEASE_VERSION: ${{ needs.validate.outputs.version }}
+      RELEASE_CONFIG: ${{ needs.validate.outputs.config }}
+      CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('app/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Set up Rust
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal
+          rustup default 1.99.0
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: app/src-tauri
+          # Tag runs can restore caches saved on main; a manual run on main saves one.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          # The AppImage copies every plugin in this host's gstreamer-1.0
+          # directory (bundleMediaFramework), so list each one WebKit's
+          # WebRTC playback needs, not only what the deb Depends name.
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            libudev-dev \
+            pkg-config \
+            libavcodec-dev \
+            libavdevice-dev \
+            libavfilter-dev \
+            libavformat-dev \
+            libavutil-dev \
+            libswresample-dev \
+            libswscale-dev \
+            gstreamer1.0-plugins-base \
+            gstreamer1.0-gl \
+            gstreamer1.0-plugins-good \
+            gstreamer1.0-plugins-bad \
+            gstreamer1.0-libav \
+            gstreamer1.0-nice \
+            xdg-utils \
+            patchelf
+          # Runtime deps of the bundled WebKitGTK: the AppImage bundler
+          # (linuxdeploy) resolves every NEEDED of the webkit resource tree
+          # on this host and hard-fails on any it cannot find.
+          sudo apt-get install -y \
+            libwoff1 \
+            libjxl0.7 \
+            libavif16 \
+            libenchant-2-2 \
+            libsecret-1-0 \
+            libhyphen0 \
+            libmanette-0.2-0
+
+      - name: Prepare Linux detection runtime
+        run: python3 scripts/prepare-linux-detection.py
+
+      - name: Download WebRTC-enabled WebKitGTK
+        env:
+          # Upstream's public ghcr.io/manafishrov/webkitgtk-webrtc:2.48.7-x86_64,
+          # pinned to the digest of its only layer.
+          WEBKITGTK_BLOB: sha256:802cebec69348dd7d30839e87a263a48713f6fed260130ebda2f5583472f1fcf
+        run: |
+          set -euo pipefail
+          # Distro WebKitGTK has no WebRTC compiled in, so the packages ship
+          # upstream's build under <resources>/webkit. The app binary's rpath
+          # prefers it.
+          token="$(curl -fsSL "https://ghcr.io/token?scope=repository:manafishrov/webkitgtk-webrtc:pull" | jq -r .token)"
+          curl -fsSL -H "Authorization: Bearer $token" -o webkitgtk.tar.zst \
+            "https://ghcr.io/v2/manafishrov/webkitgtk-webrtc/blobs/${WEBKITGTK_BLOB}"
+          echo "${WEBKITGTK_BLOB#sha256:}  webkitgtk.tar.zst" | sha256sum -c -
+          mkdir -p src-tauri/webkit
+          tar -C src-tauri/webkit --strip-components=1 -I zstd -xf webkitgtk.tar.zst
+          rm webkitgtk.tar.zst
+
+      - name: Bundle FFmpeg and WebKitGTK libraries
+        run: |
+          set -euo pipefail
+          # Upstream's step, unchanged. Bundle FFmpeg and its full dependency
+          # closure so the package works across distro versions. The denylist
+          # holds everything that must come from the host instead: the
+          # GTK/WebKit/GL desktop stack, libsoup (loads host gio modules),
+          # libgst* (must match the host's gstreamer plugins, pulled in via the
+          # deb Depends; the AppImage instead ships this host's core and
+          # plugins together) and libssl/libcrypto (host gst plugins like
+          # gstdtls link the host openssl pair; pinning an older bundled
+          # libcrypto breaks the symbol-versioning contract and crashes
+          # WebRTC's DTLS path).
+          triplet="$(dpkg-architecture -qDEB_HOST_MULTIARCH)"
+          libdir="/usr/lib/${triplet}"
+          deny='^(ld-linux|libc\.|libm\.|libdl\.|libpthread\.|librt\.|libgcc_s\.|libstdc\+\+|libz\.|libresolv|libselinux|libpcre|libffi|libuuid|libmount|libblkid|libsystemd|libcap|libgcrypt|libgpg-error|libglib-2|libgobject-2|libgio-2|libgmodule-2|libgthread|libgtk-3|libgdk-3|libgdk_pixbuf|libwebkit2gtk|libjavascriptcoregtk|libsoup|libgst|libssl|libcrypto|libcairo|libcairo-gobject|libpango|libpangocairo|libpangoft2|libharfbuzz|libfontconfig|libfreetype|libexpat|libpng|libpixman|libgraphite|libthai|libdatrie|libfribidi|libepoxy|libGL|libOpenGL|libEGL|libGLX|libGLdispatch|libGLU|libgbm|libdrm|libva|libvdpau|libwayland|libX11|libxcb|libXext|libXfixes|libXrender|libXi|libXrandr|libXcursor|libXcomposite|libXdamage|libXinerama|libXxf86vm|libXau|libXdmcp|libxkbcommon|libxshmfence|libxcb-|librsvg|libgmodule|libatk|libatspi|libdbus)'
+
+          copy_soname() {
+            # Name the copy by its real ELF SONAME - the exact name the loader
+            # requests. Guessing from the filename breaks on multi-part majors
+            # like libjxl.so.0.7.
+            local src="$1"
+            local real soname
+            real="$(readlink -f "$src")"
+            soname="$(patchelf --print-soname "$real" 2>/dev/null || true)"
+            [ -n "$soname" ] || soname="$(basename "$real")"
+            cp -Lf "$real" "src-tauri/${soname}"
+          }
+
+          # BFS over the dependency closure; a one-level walk would miss
+          # transitive deps such as libjxl's own libbrotli/libhwy.
+          declare -A seen=()
+          queue=()
+          for f in "${libdir}"/libav*.so.* "${libdir}"/libsw*.so.*; do
+            [ -e "$f" ] || continue
+            queue+=("$f")
+          done
+          # Also seed with the bundled WebKitGTK's third-party deps (icu, webp,
+          # woff2, ...); the webkit files themselves ship as the webkit/ tree.
+          while read -r wk; do
+            while read -r dep; do
+              dbase="$(basename "$dep")"
+              if [ -e "$dep" ] && ! echo "$dbase" | grep -Eq "$deny"; then
+                queue+=("$dep")
+              fi
+            done < <(ldd "$wk" 2>/dev/null | awk '/=> \//{print $3}')
+          done < <(find src-tauri/webkit/lib src-tauri/webkit/libexec -type f \( -name '*.so*' -o -perm -u+x \) 2>/dev/null)
+          while [ "${#queue[@]}" -gt 0 ]; do
+            cur="${queue[0]}"
+            queue=("${queue[@]:1}")
+            base="$(basename "$(readlink -f "$cur")")"
+            if [ -n "${seen[$base]:-}" ]; then
+              continue
+            fi
+            seen[$base]=1
+            copy_soname "$cur"
+            while read -r dep; do
+              dbase="$(basename "$dep")"
+              if [ -e "$dep" ] && ! echo "$dbase" | grep -Eq "$deny"; then
+                queue+=("$dep")
+              fi
+            done < <(ldd "$cur" 2>/dev/null | awk '/=> \//{print $3}')
+          done
+          # $ORIGIN rpath lets the bundled libs find their siblings; the app
+          # binary's DT_RUNPATH does not apply to transitive loads.
+          for f in src-tauri/*.so*; do
+            [ -e "$f" ] || continue
+            # shellcheck disable=SC2016 # $ORIGIN is for the loader, not the shell.
+            patchelf --set-rpath '$ORIGIN' "$f" || true
+          done
+          # Wire the webkit tree to its own libs and the resource root.
+          # Relative $ORIGIN paths cover the installed tree and the AppImage;
+          # the absolute paths are a fallback for helpers that get copied out
+          # by the exec-bit recovery in the app.
+          for f in src-tauri/webkit/lib/*.so*; do
+            [ -f "$f" ] || continue
+            # shellcheck disable=SC2016
+            patchelf --set-rpath '$ORIGIN:$ORIGIN/../..' "$f" || true
+          done
+          for f in src-tauri/webkit/libexec/webkit2gtk-4.1/*; do
+            [ -f "$f" ] || continue
+            # shellcheck disable=SC2016
+            patchelf --set-rpath '$ORIGIN/../../lib:$ORIGIN/../../..:/usr/lib/Manafish/webkit/lib:/usr/lib/Manafish' "$f" || true
+          done
+          for f in src-tauri/webkit/lib/webkit2gtk-4.1/injected-bundle/*.so*; do
+            [ -f "$f" ] || continue
+            # shellcheck disable=SC2016
+            patchelf --set-rpath '$ORIGIN/../..:$ORIGIN/../../../..' "$f" || true
+          done
+          echo '{"bundle": {"resources": ["*.so*", "webkit", "detection-runtime", "../LICENSE"]}}' > src-tauri/tauri.linux.conf.json
+
+      - name: Install frontend dependencies
+        # --ignore-scripts: "prepare" would run lefthook install.
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      # deb: package-manager owned, so the in-app updater is compiled out (it
+      # can only replace an AppImage in place). Upstream also builds an rpm
+      # for stable versions; RPM rejects the -mb.N version, so there is none.
+      - name: Build deb
+        env:
+          MANAFISH_UPDATER_DISABLED: "1"
+          VITE_UPDATER_DISABLED: "1"
+          LD_LIBRARY_PATH: ${{ github.workspace }}/app/src-tauri/webkit/lib
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: bun run tauri build --ci --bundles deb --config "$RELEASE_CONFIG"
+
+      # AppImage: a direct download, so the in-app updater stays on.
+      # LD_LIBRARY_PATH makes the AppImage bundler resolve libwebkit2gtk to the
+      # WebRTC build instead of the host one. linuxdeploy also bundles this
+      # host's libgstreamer, so bundleMediaFramework (tauri.conf.json) ships
+      # the matching plugins.
+      - name: Build AppImage
+        env:
+          LD_LIBRARY_PATH: ${{ github.workspace }}/app/src-tauri/webkit/lib
+          # Providers are optional dlopen libraries. Their vendor runtimes stay
+          # on the host; do not make AppImage construction require every GPU SDK.
+          LINUXDEPLOY_EXCLUDED_LIBRARIES: "libcublas*.so*;libcurand.so*;libcudart.so*;libcuda.so*;libcudnn*.so*;libmigraphx*.so*;libamdhip64.so*;libopenvino*.so*"
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: bun run tauri build --ci --bundles appimage --config "$RELEASE_CONFIG"
+
+      - name: Upload bundles
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-linux-x86_64
+          path: |
+            app/src-tauri/target/release/bundle/deb/*.deb
+            app/src-tauri/target/release/bundle/appimage/*.AppImage
+            app/src-tauri/target/release/bundle/appimage/*.AppImage.sig
+          if-no-files-found: error
+          retention-days: 7
+
+  build-windows:
+    needs: validate
+    runs-on: windows-latest
+    env:
+      # version.rs reports it; Cargo.toml keeps upstream's version.
+      MANAFISH_RELEASE_VERSION: ${{ needs.validate.outputs.version }}
+      RELEASE_CONFIG: ${{ needs.validate.outputs.config }}
+      CMAKE_POLICY_VERSION_MINIMUM: "3.5"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Cache Bun dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ hashFiles('app/bun.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Set up Rust
+        shell: bash
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal
+          rustup default 1.99.0
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: app/src-tauri
+          # Tag runs can restore caches saved on main; a manual run on main saves one.
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Install Windows dependencies
+        shell: powershell
+        run: |
+          $VCINSTALLDIR = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" `
+            -latest -property installationPath
+          Add-Content $env:GITHUB_ENV "LIBCLANG_PATH=$VCINSTALLDIR\VC\Tools\LLVM\x64\bin`n"
+          $url = "https://github.com/GyanD/codexffmpeg/releases/download/7.1/ffmpeg-7.1-full_build-shared.7z"
+          Invoke-WebRequest $url -OutFile ffmpeg-release-full-shared.7z
+          # Mainboard: pinned; upstream downloads it unchecked.
+          $sha256 = "01915dfe8591248be20d3d83453c91c1f71cfd10c07460e6fa2d2e667f513606"
+          if ((Get-FileHash ffmpeg-release-full-shared.7z -Algorithm SHA256).Hash -ne $sha256) {
+            throw "FFmpeg archive checksum mismatch"
+          }
+          7z x ffmpeg-release-full-shared.7z
+          mkdir ffmpeg
+          mv ffmpeg-*/* ffmpeg/
+          Add-Content $env:GITHUB_ENV "FFMPEG_DIR=${pwd}\ffmpeg`n"
+          copy-item "ffmpeg\bin\*.dll" src-tauri/
+          # ort copies DirectML.dll beside the compiled executable. Stage it
+          # after compilation so the installer includes it with the FFmpeg DLLs.
+          Set-Content src-tauri/tauri.windows.conf.json '{"build": {"beforeBundleCommand": "copy /Y src-tauri\\target\\release\\DirectML.dll src-tauri\\DirectML.dll"}, "bundle": {"resources": ["*.dll", "../LICENSE"]}}'
+
+      - name: Install frontend dependencies
+        # --ignore-scripts: "prepare" would run lefthook install.
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      # NSIS only: WiX/MSI rejects pre-release versions such as -mb.N.
+      - name: Build NSIS installer
+        shell: bash
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: bun run tauri build --ci --bundles nsis --config "$RELEASE_CONFIG"
+
+      - name: Upload bundles
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: app-windows-x86_64
+          path: |
+            app/src-tauri/target/release/bundle/nsis/*-setup.exe
+            app/src-tauri/target/release/bundle/nsis/*-setup.exe.sig
+          if-no-files-found: error
+          retention-days: 7
+
+  assemble:
+    needs: [validate, build-linux, build-windows]
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - name: Download bundles
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131 # v7.0.0
+        with:
+          pattern: app-*
+          path: dist
+          merge-multiple: true
+
+      # By hand, not with tauri-action: that would build and publish per
+      # runner, but one release collects the bundles of both runners.
+      - name: Write the updater manifest
+        working-directory: dist
+        env:
+          VERSION: ${{ needs.validate.outputs.version }}
+          UPDATER: ${{ needs.validate.outputs.updater }}
+          BASE_URL: ${{ github.server_url }}/${{ github.repository }}/releases/download/app-v${{ needs.validate.outputs.version }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          debs=(*.deb)
+          appimages=(*.AppImage)
+          installers=(*-setup.exe)
+          if [[ "${#debs[@]}" -ne 1 || "${#appimages[@]}" -ne 1 || "${#installers[@]}" -ne 1 ]]; then
+            echo "::error::Expected one deb, one AppImage and one NSIS installer:" *
+            exit 1
+          fi
+          for file in "${debs[0]}" "${appimages[0]}" "${installers[0]}"; do
+            if [[ "$file" != *"_${VERSION}_"* ]]; then
+              echo "::error::$file does not carry version $VERSION"
+              exit 1
+            fi
+          done
+          if [[ "$UPDATER" != true ]]; then
+            echo "::warning::Test build without updater signatures; no latest.json"
+            exit 0
+          fi
+          # Tauri's updater looks up <os>-<arch>-<installer> first, then
+          # <os>-<arch>. The deb has the updater compiled out.
+          jq -n \
+            --arg version "$VERSION" \
+            --arg pub_date "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            --arg appimage_url "${BASE_URL}/${appimages[0]}" \
+            --rawfile appimage_sig "${appimages[0]}.sig" \
+            --arg nsis_url "${BASE_URL}/${installers[0]}" \
+            --rawfile nsis_sig "${installers[0]}.sig" \
+            '($appimage_sig | sub("\\s+$"; "")) as $appimage_sig
+            | ($nsis_sig | sub("\\s+$"; "")) as $nsis_sig
+            | {
+              version: $version,
+              notes: "",
+              pub_date: $pub_date,
+              platforms: {
+                "linux-x86_64": {signature: $appimage_sig, url: $appimage_url},
+                "linux-x86_64-appimage": {signature: $appimage_sig, url: $appimage_url},
+                "windows-x86_64": {signature: $nsis_sig, url: $nsis_url},
+                "windows-x86_64-nsis": {signature: $nsis_sig, url: $nsis_url}
+              }
+            }' > latest.json
+          cat latest.json
+
+      - name: Create the release
+        if: github.event_name == 'push'
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          PRERELEASE: ${{ needs.validate.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          test -f latest.json
+          # gh lists releases newest first, so this is the last published one.
+          previous="$(
+            gh release list -R "$GITHUB_REPOSITORY" --limit 200 --json tagName -q '.[].tagName' \
+              | grep '^app-v' | grep -vxF "$TAG" | head -n 1 || true
+          )"
+          args=(--verify-tag --title "$TAG" --generate-notes)
+          if [[ -n "$previous" ]]; then
+            args+=(--notes-start-tag "$previous")
+          fi
+          # A stable release becomes the repo's latest, which the updater
+          # endpoint follows; firmware-v* and software-v* releases never do.
+          if [[ "$PRERELEASE" == true ]]; then
+            args+=(--prerelease)
+          else
+            args+=(--latest)
+          fi
+          gh release create "$TAG" -R "$GITHUB_REPOSITORY" "${args[@]}" ./*

@@ -1,8 +1,10 @@
 import { toast } from '@manafishrov/ui/toaster';
 
+import { isPhotoCamera } from '@/lib/camera';
 import { logWarn } from '@/lib/log';
 import * as m from '@/paraglide/messages';
 import { capabilityStore } from '@/stores/capabilities';
+import { configStore } from '@/stores/config';
 import { photoStore, setPhotoStore } from '@/stores/photo';
 import { recordingStore } from '@/stores/recording';
 import { invokeAction } from '@/tauri/capabilities';
@@ -22,6 +24,15 @@ const showCaptureError = (description: string): void => {
   toast.create({ title: m.toasts_photo_capture_failed(), description, type: 'error' });
 };
 
+// Mainboard: the ROV only takes photos with camera 1; never capture it unseen.
+const refusesSecondCamera = (): boolean => {
+  if (isPhotoCamera(configStore.webrtcSignalingApiPath)) {
+    return false;
+  }
+  showCaptureError(m.toasts_photo_needs_camera_1());
+  return true;
+};
+
 /*
  * Asks the ROV for a full-resolution photo. The video freezes while the camera
  * switches mode, so a white flash marks the freeze as the shutter. Once the ROV
@@ -29,7 +40,8 @@ const showCaptureError = (description: string): void => {
  * background and reports progress with its own toast.
  */
 export const takePhoto = (): Promise<void> => {
-  if (photoStore.isCapturing) {
+  // Mainboard: refusesSecondCamera() added.
+  if (photoStore.isCapturing || refusesSecondCamera()) {
     return Promise.resolve();
   }
   if (!recordingStore.webrtcConnected) {

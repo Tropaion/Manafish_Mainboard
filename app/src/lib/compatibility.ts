@@ -2,17 +2,20 @@ import { createSignal } from 'solid-js';
 
 import bundledCompatibility from '@/compatibility.json';
 import { logError } from '@/lib/log';
-import { compareVersions, isNewerVersion } from '@/lib/version';
+import { compareVersions, isNewerVersion, stripMainboardSuffix } from '@/lib/version';
 
 // Stable app releases mapped to the stable firmware releases they were verified with.
 // Older apps fetch this file from main to learn about newer releases.
+// Mainboard: fetched from this monorepo, keyed by upstream versions (no -mb.N).
 const COMPATIBILITY_URL =
-  'https://raw.githubusercontent.com/manafishrov/app/main/src/compatibility.json';
+  'https://raw.githubusercontent.com/Tropaion/Manafish_Mainboard/main/app/src/compatibility.json';
 
 // The last releases for ROVs with the IMU on the white JST connector (I2C).
 // Newer releases read the IMU over SPI, which requires soldering it to the Pico.
 export const LEGACY_APP_VERSION = '1.0.18';
 export const LEGACY_FIRMWARE_VERSION = '1.1.6';
+// Mainboard: no legacy mainboard ROVs exist, so the legacy checks never fire.
+const LEGACY_RELEASES_EXIST = false;
 
 type Compatibility = Record<string, string[]>;
 
@@ -26,10 +29,15 @@ const isCompatibility = (value: unknown): value is Compatibility =>
       Array.isArray(versions) && versions.every((version) => typeof version === 'string'),
   );
 
+// Mainboard: a trailing -mb.N names a mainboard build of the upstream version.
 export const releaseVersion = (version: string): string =>
-  version.trim().replace(/^v/, '').split('+', 1)[0] ?? '';
+  stripMainboardSuffix(version.trim().replace(/^v/, '').split('+', 1)[0] ?? '');
 
 const isAtMost = (version: string, limit: string): boolean => {
+  // Mainboard: covers isLegacyApp, isLegacyFirmware and leavesLegacyApp.
+  if (!LEGACY_RELEASES_EXIST) {
+    return false;
+  }
   const comparison = compareVersions(version, limit);
   return typeof comparison === 'number' && comparison <= 0;
 };
@@ -83,5 +91,7 @@ export const leavesLegacyFirmware = (
   installedFirmwareVersion: string,
   targetFirmwareVersion: string,
 ): boolean =>
+  // Mainboard: an unknown installed version skips isAtMost, so guard here too.
+  LEGACY_RELEASES_EXIST &&
   (isLegacyApp(appVersion) || !isNewerVersion(installedFirmwareVersion, LEGACY_FIRMWARE_VERSION)) &&
   isNewerVersion(targetFirmwareVersion, LEGACY_FIRMWARE_VERSION);

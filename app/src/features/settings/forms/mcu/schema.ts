@@ -10,6 +10,13 @@ export const getCompatibleDshotSpeed = (
   speed: DshotSpeedFormValue,
 ): DshotSpeedFormValue => (board === McuBoard.pico && speed === '1200' ? '600' : speed);
 
+/**
+ * Mainboard: the RP2354A enumerates like a Pico 2 and the ROV normalises a
+ * stored "pico" to "pico2", so the board picker shows a stored Pico as the mainboard.
+ */
+export const mainboardMcuBoard = (board: McuBoardValue): McuBoardValue =>
+  board === McuBoard.pico ? McuBoard.pico2 : board;
+
 export const formSchema = zod
   .object({
     mcuBoard: zod.array(zod.enum([McuBoard.pico, McuBoard.pico2])).length(1),

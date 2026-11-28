@@ -27,7 +27,7 @@ let captureSequence = 0;
 type StatusEvent = Extract<DetectionEvent, { type: 'status' }>;
 
 const resolveOptions = (): DetectionOptions | null => {
-  const { detection, ipAddress } = configStore;
+  const { detection, ipAddress, webrtcSignalingApiPath } = configStore;
   if (
     !detection.enabled ||
     detection.modelId === null ||
@@ -41,7 +41,8 @@ const resolveOptions = (): DetectionOptions | null => {
     executionProvider: detection.executionProvider,
     confidenceThreshold: detection.confidenceThreshold,
     classIds: classIds ? [...classIds] : null,
-    streamUrl: detectionStreamUrl(ipAddress),
+    // Mainboard: follows the camera selected by the signalling path.
+    streamUrl: detectionStreamUrl(ipAddress, webrtcSignalingApiPath),
   };
 };
 

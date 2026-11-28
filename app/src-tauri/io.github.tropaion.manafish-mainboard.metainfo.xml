@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.manafishrov.manafish</id>
+  <!-- Mainboard: own app id, so its settings and updater stay separate from upstream's app. The deb package, install paths and NSIS directory are still upstream's, so the two apps replace each other. -->
+  <id>io.github.tropaion.manafish-mainboard</id>
 
-  <name>Manafish</name>
-  <summary>Control your Manafish ROV</summary>
+  <name>Manafish Mainboard</name>
+  <summary>Control your Manafish ROV with the CM5 mainboard</summary>
 
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>AGPL-3.0-or-later</project_license>
 
-  <developer id="com.manafishrov">
-    <name>Manafish</name>
+  <developer id="io.github.tropaion">
+    <name>Tropaion</name>
   </developer>
 
   <description>
@@ -28,18 +29,19 @@
     </ul>
   </description>
 
-  <launchable type="desktop-id">com.manafishrov.manafish.desktop</launchable>
+  <launchable type="desktop-id">io.github.tropaion.manafish-mainboard.desktop</launchable>
 
   <categories>
     <category>Utility</category>
   </categories>
 
-  <url type="homepage">https://www.manafishrov.com</url>
-  <url type="bugtracker">https://github.com/manafishrov/app/issues</url>
-  <url type="vcs-browser">https://github.com/manafishrov/app</url>
+  <url type="homepage">https://github.com/Tropaion/Manafish_Mainboard</url>
+  <url type="bugtracker">https://github.com/Tropaion/Manafish_Mainboard/issues</url>
+  <url type="vcs-browser">https://github.com/Tropaion/Manafish_Mainboard</url>
 
   <screenshots>
     <screenshot type="default">
+      <!-- Mainboard: upstream's screenshot of the same app. -->
       <image>https://raw.githubusercontent.com/manafishrov/app/main/.github/screenshots/main.png</image>
       <caption>Piloting view with live video and telemetry</caption>
     </screenshot>

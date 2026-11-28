@@ -303,7 +303,15 @@ fn with_plugins(builder: Builder<tauri::Wry>) -> Builder<tauri::Wry> {
 
   #[cfg(desktop)]
   if !updater_disabled {
-    builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
+    // Mainboard: order X.Y.Z-mb.N releases by upstream version, then N
+    // (semver would put 1.1.0-mb.1 before 1.1.0).
+    builder = builder.plugin(
+      tauri_plugin_updater::Builder::new()
+        .default_version_comparator(|_, remote| {
+          version::is_newer_app_version(&remote.version, &version::current_app_version())
+        })
+        .build(),
+    );
   }
   #[cfg(mobile)]
   {

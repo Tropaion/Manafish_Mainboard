@@ -7,6 +7,7 @@ import {
   formSchema,
   getCompatibleDshotSpeed,
   getDshotSpeedFormValue,
+  mainboardMcuBoard,
   parseDshotSpeed,
 } from './schema';
 
@@ -73,5 +74,14 @@ describe('MCU board changes', () => {
     handleBoardChange(McuBoard.pico);
 
     expect(updates).toEqual(['speed:600', 'board:pico']);
+  });
+});
+
+// Mainboard: old configs keep loading, and the picker shows them as the RP2354A.
+describe('mainboard MCU board', () => {
+  it('still accepts a stored Pico and offers it as the mainboard board', () => {
+    expect(formSchema.safeParse({ ...values, dshotSpeed: ['600'] }).success).toBe(true);
+    expect(mainboardMcuBoard(McuBoard.pico)).toBe(McuBoard.pico2);
+    expect(mainboardMcuBoard(McuBoard.pico2)).toBe(McuBoard.pico2);
   });
 });

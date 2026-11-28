@@ -69,8 +69,9 @@ ACTION_DEFINITIONS = [
     ("thrusterTest.start", "Start thruster test", "number"),
     ("thrusterTest.cancel", "Cancel thruster test", "number"),
     ("photo.capture", "Take photo", "none"),
-    # Mainboard ESC power switch. Two no-input actions, because the app offers
-    # overlay buttons only for inputType "none" and binds no keys to rov.*.
+    # Mainboard ESC power switch. Two no-input actions, because upstream's app
+    # offers overlay buttons only for inputType "none" and binds no keys to
+    # rov.*; the app in app/ also lets keys bind these two.
     ("escPower.on", "ESC power on", "none"),
     ("escPower.off", "ESC power off", "none"),
 ]

@@ -1,7 +1,8 @@
 # 3. Context and Scope
 
 The system is the mainboard with its two programmable parts, the CM5 and the
-RP2354A (MCU), plus the image and release pipeline. Status labels are
+RP2354A (MCU), plus the image and release pipeline and the pilot app in
+`app/`. Status labels are
 explained on [Home](Home).
 
 ## 3.1 Business context
@@ -16,19 +17,20 @@ flowchart LR
   owner["Owner workstation"] -->|"SSH, rsync, rpiboot"| rov
   owner -->|"approved pushes and tags"| gh["GitHub: Tropaion/Manafish_Mainboard"]
   gh -->|"CI builds, release assets"| owner
-  up["Upstream: manafishrov/mcu-firmware, manafishrov/firmware"] -->|"git subtree pull --squash"| owner
+  gh -->|"app installers and updates, CM5 images"| app
+  up["Upstream: manafishrov/mcu-firmware, manafishrov/firmware, manafishrov/app"] -->|"git subtree pull --squash"| owner
 ```
 
 | Partner | Exchanges with the system |
 |---|---|
 | ROV pilot | Uses the app only; never talks to the board directly. |
-| app | Commands, config, status, readings, actions, toasts, video. Separate repo, out of scope. |
+| app | Commands, config, status, readings, actions, toasts, video; flashes the CM5 eMMC over rpiboot. Lives in `app/` (manafishrov/app, ported to the mainboard **[done]**); against a board **[bring-up]**. |
 | PoE PSE | Up to 90 W (Type 4) on the tether. The Ag59800 PoE module reports the PSE type. |
 | 5S battery | Powers the ROV; charged by the LTC4162 charger when PoE is present. Its BMS is the only overcurrent protection on the ESC branch. |
 | Thrusters and ESCs | Two 4-in-1 ESCs running AM32 firmware, eight thrusters. |
 | Owner workstation | Development, flashing, deployment over a direct cable. Runs every `sudo` step. |
-| GitHub | Main repo, CI **[done]**, release assets: MCU UF2 (workflow and first release `firmware-v1.0.4-mb.1` **[done]**). The CM5 image is a CI artifact **[done]**; no software release yet. |
-| Upstream repos | Source of `firmware/` and `software/`. Pulled in by subtree; tags are never fetched. |
+| GitHub | Main repo, CI **[done]**, release assets: MCU UF2 (workflow and first release `firmware-v1.0.4-mb.1` **[done]**). The CM5 image is a CI artifact **[done]**. Signed CM5 images (`software-v*`) and app installers (`app-v*`): workflows **[done]**, no release yet. |
+| Upstream repos | Source of `firmware/`, `software/` and `app/`. Pulled in by subtree; tags are never fetched. |
 
 ## 3.2 Technical context
 
@@ -51,6 +53,7 @@ flowchart LR
   app <-->|"Ethernet: WS 9000, go2rtc 1984, WebRTC 8555, RTSP 8554, photos 9001"| cm5
   pse -->|"PoE center taps"| poe
   ws <-->|"SSH over Ethernet, rpiboot on J8 USB-C"| cm5
+  app -.->|"eMMC image on the rpiboot USB disk"| cm5
   cm5 <-->|"USB CDC, USB3-1 port"| mcu
   cm5 -->|"GPIO24 RUN, GPIO25 QSPI_SS"| mcu
   cm5 -.->|"SWD GPIO8, GPIO11"| mcu
@@ -78,7 +81,7 @@ flowchart LR
 | E2 | Video | go2rtc: API on :1984, WebRTC on :8555, RTSP on :8554 (the app's object detection); photo outbox on :9001 (rov_firmware) | Stream `cam` = camera 1 **[upstream]**. Stream `cam2` = camera 2, on demand **[done]** (Phase 3). The streams follow rpicam's camera order: without camera 1, `cam` shows camera 2 and `cam2` fails. Config limits 1920x1080, 25 Mbit/s **[upstream]**. | see details |
 | E3 | DHCP for the surface computer | dnsmasq on eth0, authoritative | Range .150-.200 of the ROV's /24 (or .50-.100 when the ROV's own address falls in .150-.200). | **[upstream]** |
 | E4 | Service access | SSH `pi@10.10.10.10`, direct cable only | Dev loop: rsync of `software/src/`, service restart over SSH, `nixos-rebuild --target-host`. | **[upstream]** SSH; `nixos-rebuild --target-host` on the CM5 **[done]** (spike check 8, 2026-11-14) |
-| E5 | eMMC and EEPROM flashing | J8 USB-C: CM5 USB 2.0 port, device role, data only, no VBUS | rpiboot with jumper J7 pins 9-10 (nRPIBOOT); `mass-storage-gadget64` exposes the eMMC, `recovery5` updates the EEPROM. | hardware; procedure **[bring-up]** B3 |
+| E5 | eMMC and EEPROM flashing | J8 USB-C: CM5 USB 2.0 port, device role, data only, no VBUS | rpiboot with jumper J7 pins 9-10 (nRPIBOOT); `mass-storage-gadget64` exposes the eMMC, `recovery5` updates the EEPROM. The app's "Flash eMMC" page writes a signed `software-v*` image to that disk, or `dd` does. | hardware; procedure **[bring-up]** B3 |
 | E6 | PoE input | MagJack center taps to the Ag59800 PoE module (Ag59824, 24 V) | Fixed Type 4 class 8 PD. The module does no LLDP; some PSEs give at most 15.4 W until they get LLDP. | hardware |
 | E7 | Cameras | 22-pin MIPI CSI-2; J5 = MIPI0, J11 = MIPI1 | Camera 1 (J5) uses the dedicated CAM pins. Camera 2 (J11) uses i2c0 on GPIO0/GPIO1 and GPIO14/GPIO15 as IO0/IO1. HQ camera (imx477) with a 22-to-15 cable. | camera 1 **[upstream]** on the Pi 3; CM5 overlays **[done]** (Phase 3); camera 1 detected on the IO Board **[done]** (spike, 2026-11-14); camera 2 and both on the board **[bring-up]** B8 |
 | E8 | ESC signals | DShot (or PWM): GP6-9 to J3 (ESC A, M1-M4), GP18-21 to J4 (ESC B, M5-M8) | Matches `motors.h` bases 6/18: no remap. Lines are bare. AM32 passthrough updates over the same lines. | **[upstream]**; motor map **[bring-up]** B13 |
@@ -86,7 +89,7 @@ flowchart LR
 | E10 | Battery | J6 XT60 (pin 2 = BAT_IN), 5S | Through the LTC4162 charger; also feeds the ESC power switch. | hardware |
 | E11 | Magnet switch | J12, MAG_ON to load switch IC15 | Cuts the switched 5 V rail. Not readable by the CM5. | hardware; toggling **[bring-up]** B2 |
 | E12 | Depth sensor | MS5837-30BA module on J1, I2C1 0x76 | Read by the rov_firmware service at 15 Hz and forwarded to the MCU (PRESSURE 0x11). | **[upstream]** |
-| E13 | GitHub release assets | HTTPS | The software flake fetches the MCU UF2 at build time: `mainboard-vX.Y.Z-mb.N.uf2` from this repo, now `firmware-v1.0.4-mb.1` **[done]** (Phase 3). | see details |
+| E13 | GitHub release assets | HTTPS | The software flake fetches the MCU UF2 at build time: `mainboard-vX.Y.Z-mb.N.uf2` from this repo, now `firmware-v1.0.4-mb.1` **[done]** (Phase 3). The app lists `software-v*` images and updates itself from `app-v*` releases ([Deployment View](07-Deployment-View), 7.7). | see details |
 
 ### CM5 to RP2354A (MCU)
 
@@ -144,7 +147,7 @@ bit 1), not from the pins. Pins and vin are checked at **[bring-up]** B9.
 
 | Item | Where it lives |
 |---|---|
-| The app, including app support for `cam2` | Separate repo. The contract stays unchanged. |
+| App features not tied to the board | [manafishrov/app](https://github.com/manafishrov/app); they come in by subtree pull into `app/`. The service contract stays unchanged. |
 | ESC firmware (AM32) | [manafishrov/esc-firmware](https://github.com/manafishrov/esc-firmware). The image only bundles a binary **[upstream]**. |
 | Changes to upstream repos | Nothing is pushed upstream; their changes come in by subtree pull. |
 | PCB redesign | `hardware/` is fixed for this board revision. Findings become notes and BOM recommendations. |

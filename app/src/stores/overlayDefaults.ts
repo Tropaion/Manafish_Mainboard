@@ -1,3 +1,5 @@
+// Mainboard: the mainboard service's readings and actions follow the built-in widgets.
+import { createMainboardOverlayWidgets } from '@/stores/mainboardOverlayDefaults';
 import {
   OVERLAY_GRID_COLUMNS,
   OVERLAY_GRID_ROWS,
@@ -81,7 +83,10 @@ export const createDefaultOverlayLayout = (name: string): OverlayLayout => ({
   name,
   columns: OVERLAY_GRID_COLUMNS,
   rows: OVERLAY_GRID_ROWS,
-  widgets: DEFAULT_PLACEMENTS.map((placement) => toWidget(placement)),
+  widgets: [
+    ...DEFAULT_PLACEMENTS.map((placement) => toWidget(placement)),
+    ...createMainboardOverlayWidgets(),
+  ],
 });
 
 export const createDefaultOverlayConfig = (name: string): OverlayConfig => ({

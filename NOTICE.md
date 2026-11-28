@@ -156,8 +156,8 @@ is covered by this repository's license.
 
 - **Copyright:** the Manafish contributors. The files carry no copyright line.
 - **License:** AGPL-3.0-or-later, as stated in each upstream README (and in
-  `software/pyproject.toml`). `firmware/LICENSE` and `software/LICENSE` hold
-  the unmodified GNU AGPL v3 text.
+  `software/pyproject.toml`). `firmware/LICENSE`, `software/LICENSE` and
+  `app/LICENSE` hold the unmodified GNU AGPL v3 text.
 
 Imported with `git subtree --squash` and adapted for this board:
 
@@ -165,11 +165,15 @@ Imported with `git subtree --squash` and adapted for this board:
 | --- | --- | --- | --- |
 | `firmware/` | <https://github.com/manafishrov/mcu-firmware> | `88bd6a08a38bc79a3231bba4728303374ed3dd9e` | `2bf4fd8cc61e0862fb98c70dd253400d9fcf863a` |
 | `software/` | <https://github.com/manafishrov/firmware> | `9e282b5084bb8402c37d2adccdd348fd09f855a1` | `dd7acbfb89d6b78fe62cd4eb0d83913d70abee0c` |
+| `app/` | <https://github.com/manafishrov/app> | `5f2f879e11e9326b393bd7a3cef78b4e880dfa34` | `5f2f879e11e9326b393bd7a3cef78b4e880dfa34` |
 
 Changes made here are under the same license. The software image bundles the
 mainboard UF2 built from `firmware/` (release `firmware-v1.0.4-mb.1` of this
 repository, input `mcu-firmware` in `software/flake.nix`); that release carries
-the UF2's third-party notices.
+the UF2's third-party notices. The app keeps upstream's dependencies and their
+licenses (`app/package.json`, `app/src-tauri/Cargo.toml`); its release
+bundles also contain the libraries upstream's build bundles (WebRTC
+WebKitGTK on Linux; FFmpeg and the ONNX Runtime on Linux and Windows).
 
 ## Bosch BMI270 SensorAPI
 

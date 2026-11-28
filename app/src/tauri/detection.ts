@@ -3,6 +3,7 @@ import { Channel, invoke } from '@tauri-apps/api/core';
 import type { ExecutionProviderPreference } from '@/stores/configTypes';
 
 import { encodeBase64 } from '@/lib/base64';
+import { cameraStream } from '@/lib/camera';
 import { isAndroid } from '@/lib/platform';
 
 export type ExecutionProvider =
@@ -91,10 +92,10 @@ export type DetectionOptions = {
 
 // The ROV's go2rtc service serves the camera over RTSP on this port.
 const RTSP_PORT = 8554;
-const RTSP_STREAM = 'cam';
 
-export const detectionStreamUrl = (ipAddress: string): string =>
-  `rtsp://${ipAddress}:${String(RTSP_PORT)}/${RTSP_STREAM}`;
+// Mainboard: detect on the camera the video shows (`cam` or `cam2`), not always `cam`.
+export const detectionStreamUrl = (ipAddress: string, signalingPath: string): string =>
+  `rtsp://${ipAddress}:${String(RTSP_PORT)}/${cameraStream(signalingPath)}`;
 
 export const listDetectionExecutionProviders = (): Promise<ExecutionProviderPreference[]> =>
   invoke<ExecutionProviderPreference[]>('list_detection_execution_providers');

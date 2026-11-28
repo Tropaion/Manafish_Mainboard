@@ -10,6 +10,7 @@ on commits, tags, releases, CI and pre-commit.
 | `hardware/` | KiCad: `mainboard/` (4-layer CM5 + RP2354A board), `magnetic_switch/` | — |
 | `firmware/` | RP2354A MCU firmware: thrusters, IMU, control loop (C11, Pico SDK 2.3.1) | manafishrov/mcu-firmware |
 | `software/` | CM5 software: Python 3.13 import package `rov_firmware` + NixOS SD image | manafishrov/firmware |
+| `app/` | Pilot app: Tauri 2 (Rust in `src-tauri/`), Solid.js frontend in `src/`, bun | manafishrov/app |
 | `docs/wiki/` | arc42 architecture docs, source of the Gitea wiki (flat pages, links by page name) | — |
 
 Update the matching `docs/wiki/` pages in the same commit as a design change.
@@ -26,7 +27,10 @@ discovery and flashing, charger, PoE, hull sensors, battery, ESC power) is
 unit-tested and waits for bring-up. Phase 5 (`tools board-check`, `BRINGUP.md`)
 is done and waits for the boards. `software/` follows upstream v1.2.0 (`dd7acbf`),
 `firmware/` follows `2bf4fd8`; the bundled UF2 predates `2bf4fd8` (no ESC slot
-skipping) until a `firmware-v1.0.4-mb.2` release.
+skipping) until a `firmware-v1.0.4-mb.2` release. `app/` follows upstream app
+1.1.0 (`5f2f879`), ported to the mainboard: camera 1/2 switch, eMMC flashing
+over rpiboot, the RP2354A as the only MCU board, mainboard readings in the
+overlay, releases and updates from this repo. It has not run against a board.
 
 ## Owner rules
 
@@ -49,7 +53,9 @@ skipping) until a `firmware-v1.0.4-mb.2` release.
 ## Quality gates
 
 Run them by hand before every commit; CI (`.github/workflows/firmware-ci.yml`,
-`software-ci.yml`, `software-image.yml`) repeats them after a push. The root
+`software-ci.yml`, `software-image.yml`, `app-ci.yml`) repeats them after a
+push. `firmware-release.yml`, `software-release.yml` and `app-release.yml` run
+on tags. The root
 `.pre-commit-config.yaml` runs ruff, ty and clang-format 19; install it only if
 the owner wants the hook (`software/.venv/bin/pre-commit install`).
 `actionlint` checks workflow edits.
@@ -74,6 +80,22 @@ PICO_CONTROLLER_SOURCE=$PWD/../firmware/src/control/controller.c uv run pytest
   A change under `firmware/src/control/` needs this software gate too.
 - After Nix changes: `nix fmt -- --ci .`, `nix flake check`,
   `nix build --accept-flake-config --dry-run .#sdImage`.
+
+App, from `app/` (bun from `nix shell nixpkgs#bun`), then from `app/src-tauri/`:
+
+```sh
+bun run fmt:check && bun run lint && bun run test && bun run build
+python3 ../scripts/prepare-python-editor.py && python3 ../scripts/prepare-linux-detection.py
+cargo fmt --check && cargo clippy --all-targets --all-features -- -D warnings && cargo test
+```
+
+- Never run plain `bun install`: its `prepare` script runs `lefthook install`
+  and puts git hooks into the monorepo. Use
+  `bun install --frozen-lockfile --ignore-scripts`.
+- The two prepare scripts download a ty binary and the ONNX runtime into
+  git-ignored folders; clippy and the build need them.
+- Upstream CI uses Rust 1.99.0; if the default toolchain fails, use
+  `cargo +1.99.0`.
 
 ## Dev loops
 
@@ -124,23 +146,57 @@ Upstream version strings are never edited.
   TinyUSB and pio-dshot licenses); published, not a draft. The workflow's
   generated notes are only a compare link: once it has published, set the
   confirmed notes with `gh release edit <tag> --notes-file <file>`.
-- Software: `software-v<pyproject version>-mb.N`, e.g.
-  `software-v1.2.0-rc.3-mb.1`. Never write `-mb` into `pyproject.toml`.
+- Software: `software-v<pyproject version>-mb.N`, e.g. `software-v1.2.0-mb.1`
+  or `software-v1.2.0-rc.3-mb.1`. Never write `-mb` into `pyproject.toml`.
+  The tag runs `.github/workflows/software-release.yml`. Assets, with
+  `<v>` = the tag without `software-v`: `cm5-mainboard-<v>.img.zst`,
+  `cm5-mainboard-<v>.sha256`, the manifest `cm5-mainboard-<v>.json` (the app's
+  `FirmwareReleaseManifest`) and a minisign `.minisig` for each. The secret
+  `SOFTWARE_SIGNING_KEY` holds the unencrypted minisign key (`minisign -G -W`);
+  its public key must be `SIGNING_PUBLIC_KEY` in
+  `app/src-tauri/src/constants.rs`, or the app rejects the image. The service
+  still reports the pyproject version, so the app compares images by upstream
+  version only: it cannot tell `-mb.1` from `-mb.2` on a device.
+- App: `app-v<tauri.conf.json version>-mb.N`, e.g. `app-v1.1.0-mb.1`. Never
+  write `-mb` into `tauri.conf.json`, `Cargo.toml` or `package.json`. The tag
+  runs `.github/workflows/app-release.yml`, which builds with
+  `tauri build --config` set to version `X.Y.Z-mb.N` and the env
+  `MANAFISH_RELEASE_VERSION` (read by `version.rs`), so the updater orders
+  `-mb.2` after `-mb.1`. Linux: deb (updater compiled out) and AppImage, with
+  upstream's WebRTC WebKitGTK; Windows: NSIS only (MSI rejects `-mb.N`). It
+  also publishes `latest.json`, signed with the secrets
+  `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (may be
+  empty); the matching public key is `plugins.updater.pubkey` in
+  `app/src-tauri/tauri.conf.json`. The workflow refuses a tag while a public
+  key is still a `TODO_OWNER_…` placeholder.
+- A trailing `-mb.N` alone is a stable release; other pre-release identifiers
+  before it make a prerelease. A stable app release becomes the repo's latest:
+  the updater reads `releases/latest/download/latest.json` and orders versions
+  with the mainboard comparator in `version.rs`. Firmware and software releases
+  are never latest (`make_latest: false`, `--latest=false`). The app lists only
+  `software-v*` images and `app-v*` releases.
+- App and software releases get GitHub's generated notes from the previous tag
+  of the same kind; set the confirmed notes with `gh release edit` as for MCU
+  releases.
 - Push one tag at a time (`git push origin <tag>`), never `git push --tags`.
-- Releases are GitHub release assets in this repo (no S3, no minisign).
+- Releases are GitHub release assets in this repo (no S3). Only `software-v*`
+  releases carry minisign signatures; app updates use the Tauri signer key.
 
 ## Upstream sync
 
 Never fetch upstream tags: both upstreams have `v*` tags that trigger release
 workflows. On a fresh clone add the remotes first:
-`git remote add --no-tags upstream-mcu https://github.com/manafishrov/mcu-firmware.git`
-and `git remote add --no-tags upstream-software https://github.com/manafishrov/firmware.git`.
+`git remote add --no-tags upstream-mcu https://github.com/manafishrov/mcu-firmware.git`,
+`git remote add --no-tags upstream-software https://github.com/manafishrov/firmware.git`
+and `git remote add --no-tags upstream-app https://github.com/manafishrov/app.git`.
 
 ```sh
 git fetch upstream-mcu main
 git subtree pull --prefix=firmware --squash upstream-mcu main -m "Update firmware/ to manafishrov/mcu-firmware <sha>"
 git fetch upstream-software main
 git subtree pull --prefix=software --squash upstream-software main -m "Update software/ to manafishrov/firmware <sha>"
+git fetch upstream-app main
+git subtree pull --prefix=app --squash upstream-app main -m "Update app/ to manafishrov/app <sha>"
 ```
 
 - These paths were removed after the import; if a pull brings them back or
@@ -163,11 +219,22 @@ git subtree pull --prefix=software --squash upstream-software main -m "Update so
   pytest gate (`test_camera_launcher_fallbacks_match_defaults` only keeps the
   camera.nix fallbacks equal to the `Camera()` defaults, which must stay
   1280x960 / 4_500_000).
+- `app/.github` stays: GitHub runs only the root `.github/workflows`, and the
+  root app workflows reuse its scripts. Keep the app's local patches on
+  conflict: every `Mainboard:` comment (`grep -rn "Mainboard:" app/src
+  app/src-tauri/src app/src-tauri/build.rs`) and the edits that cannot hold
+  one: in `app/src-tauri/tauri.conf.json` the `identifier`, `homepage`,
+  metainfo file names, updater `pubkey` and `endpoints` (`productName` stays
+  upstream's "Manafish"); the metainfo rename to `io.github.tropaion.manafish-mainboard.metainfo.xml` (also
+  in `app/scripts/validate-release-version.py` and its test); the mainboard
+  strings in `app/messages/en-gb.json`. Never edit upstream's `version`
+  fields.
 - `software/nix/board.nix` overrides upstream's `sensors.nix`/`system.nix` with
   `mkForce` (SPI0 off: GPIO8/11 are the RP2354A's SWD lines; I2C at 400 kHz;
   `core_freq_min` off; `enable_uart` 0). `software/tests/test_board_nix.py`
   checks these lines and the list of upstream overlays; if a pull changes
   `sensors.nix`, check its pins against the netlist and grep `config-generated`
   (wiki 7.2) for `spi`, `i2c_arm_baudrate=400000` and `enable_uart=0`.
-- Then run both quality gates. Read removed upstream files with
-  `git show upstream-mcu/main:<path>` or `git show upstream-software/main:<path>`.
+- Then run the quality gates of every pulled folder. Read removed upstream
+  files with `git show upstream-mcu/main:<path>`,
+  `git show upstream-software/main:<path>` or `git show upstream-app/main:<path>`.

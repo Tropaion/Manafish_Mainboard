@@ -3,6 +3,8 @@ type PrereleaseIdentifier = number | string;
 type ParsedVersion = {
   numbers: [number, number, number];
   prerelease: PrereleaseIdentifier[];
+  // Mainboard: N of a trailing `-mb.N`, 0 without one.
+  mainboard: number;
 };
 
 const [UNSET]: undefined[] = [];
@@ -12,6 +14,9 @@ const VERSION_PARTS = 3;
 const STRICT_SEMVER_PATTERN =
   /^v?(?<major>0|[1-9]\d*)\.(?<minor>0|[1-9]\d*)\.(?<patch>0|[1-9]\d*)(?:-(?<prerelease>(?:0|[1-9]\d*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*)(?:\.(?:0|[1-9]\d*|[0-9A-Za-z-]*[A-Za-z-][0-9A-Za-z-]*))*))?(?:\+(?<build>[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?$/;
 const RELEASE_CANDIDATE_PATTERN = /^rc\.[1-9]\d*$/;
+// Mainboard: releases end in `-mb.N` (1.1.0-mb.1, 1.2.0-rc.3-mb.1).
+// The suffix alone is not a prerelease; it orders after the upstream version.
+const MAINBOARD_SUFFIX_PATTERN = /^(?:(?<upstream>.+)-)?mb\.(?<mainboard>[1-9]\d*)$/;
 
 export const formatVersionForDisplay = (version: string): string => {
   const trimmed = version.trim();
@@ -99,6 +104,24 @@ const parsePrerelease = (value: string | undefined): PrereleaseIdentifier[] | un
     .map((identifier) => (/^\d+$/.test(identifier) ? Number(identifier) : identifier));
 };
 
+// Mainboard: split a trailing `-mb.N` off the prerelease part.
+const splitMainboard = (
+  prerelease: string | undefined,
+): { upstream: string | undefined; mainboard: number } => {
+  const match = MAINBOARD_SUFFIX_PATTERN.exec(prerelease ?? '');
+  if (!match || !match.groups) {
+    return { upstream: prerelease, mainboard: 0 };
+  }
+  return { upstream: match.groups['upstream'], mainboard: Number(match.groups['mainboard']) };
+};
+
+// Mainboard: the upstream version of a mainboard release (1.2.0-rc.3-mb.1 is 1.2.0-rc.3).
+export const stripMainboardSuffix = (version: string): string => {
+  const [core = '', ...prerelease] = version.split('-');
+  const { upstream } = splitMainboard(prerelease.join('-') || UNSET);
+  return upstream === UNSET ? core : `${core}-${upstream}`;
+};
+
 export const parseVersion = (version: string): ParsedVersion | undefined => {
   const trimmed = version.trim();
   const match = STRICT_SEMVER_PATTERN.exec(trimmed);
@@ -106,13 +129,15 @@ export const parseVersion = (version: string): ParsedVersion | undefined => {
     return;
   }
   const { groups } = match;
-  const prerelease = parsePrerelease(groups['prerelease']);
+  const { upstream, mainboard } = splitMainboard(groups['prerelease']);
+  const prerelease = parsePrerelease(upstream);
   if (!prerelease) {
     return;
   }
   return {
     numbers: [Number(groups['major']), Number(groups['minor']), Number(groups['patch'])],
     prerelease,
+    mainboard,
   };
 };
 
@@ -128,7 +153,11 @@ export const compareVersions = (left: string, right: string): number | undefined
     return numberComparison;
   }
 
-  return comparePrerelease(normalizedLeft.prerelease, normalizedRight.prerelease);
+  // Mainboard: equal upstream versions order by their -mb.N counter.
+  return (
+    comparePrerelease(normalizedLeft.prerelease, normalizedRight.prerelease) ||
+    Math.sign(normalizedLeft.mainboard - normalizedRight.mainboard)
+  );
 };
 
 export const isNewerVersion = (latestVersion: string, currentVersion: string): boolean => {

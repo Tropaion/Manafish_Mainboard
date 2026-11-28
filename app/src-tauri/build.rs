@@ -29,8 +29,9 @@ fn expose_development_version() {
     return;
   }
 
+  // Mainboard: app releases are tagged app-v* in the monorepo.
   let Some(description) = command_stdout(&[
-    "describe", "--tags", "--match", "v[0-9]*", "--long", "--dirty",
+    "describe", "--tags", "--match", "app-v[0-9]*", "--long", "--dirty",
   ]) else {
     return;
   };

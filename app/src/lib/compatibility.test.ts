@@ -6,6 +6,7 @@ import {
   isVerifiedPair,
   leavesLegacyApp,
   leavesLegacyFirmware,
+  releaseVersion,
 } from './compatibility';
 
 vi.mock('@/lib/log', () => ({ logError: vi.fn() }));
@@ -31,18 +32,27 @@ describe('compatibility', () => {
     expect(compatibleApps('v1.2.0')).toEqual(['1.1.0']);
   });
 
-  it('flags app updates that leave the legacy release', () => {
-    expect(leavesLegacyApp('1.0.17', '1.1.0')).toBe(true);
-    expect(leavesLegacyApp('1.0.17', '1.0.18')).toBe(false);
-    expect(leavesLegacyApp('1.1.0', '1.1.1')).toBe(false);
+  // Mainboard: no legacy mainboard ROVs exist, so nothing leaves a legacy release.
+  it('never flags app updates as leaving the legacy release', () => {
+    expect(leavesLegacyApp('1.0.17', '1.1.0')).toBe(false);
+    expect(leavesLegacyApp('1.1.0-mb.1', '1.1.0-mb.2')).toBe(false);
     expect(leavesLegacyApp('N/A', '1.1.0')).toBe(false);
   });
 
-  it('flags firmware flashes that leave the legacy release', () => {
-    expect(leavesLegacyFirmware('1.0.18', 'N/A', 'v1.2.0')).toBe(true);
-    expect(leavesLegacyFirmware('1.1.0', '1.1.6', 'v1.2.0')).toBe(true);
-    expect(leavesLegacyFirmware('1.1.0', '1.2.0', 'v1.2.1')).toBe(false);
-    expect(leavesLegacyFirmware('1.1.0', 'N/A', 'v1.2.1')).toBe(true);
-    expect(leavesLegacyFirmware('1.0.18', 'N/A', 'v1.1.6')).toBe(false);
+  it('never flags firmware flashes as leaving the legacy release', () => {
+    expect(leavesLegacyFirmware('1.0.18', 'N/A', 'v1.2.0')).toBe(false);
+    expect(leavesLegacyFirmware('1.1.0-mb.1', 'N/A', '1.2.0-mb.1')).toBe(false);
+    expect(leavesLegacyFirmware('1.1.0', '1.1.6', 'v1.2.0')).toBe(false);
+  });
+
+  it('looks mainboard releases up by their upstream version', () => {
+    expect(releaseVersion('1.1.0-mb.1')).toBe('1.1.0');
+    expect(releaseVersion('v1.2.0-rc.3-mb.12+4.gabc1234')).toBe('1.2.0-rc.3');
+    expect(releaseVersion('1.2.0')).toBe('1.2.0');
+    expect(isVerifiedPair('1.1.0-mb.1', '1.2.0')).toBe(true);
+    expect(isVerifiedPair('1.1.0-mb.2', '1.2.0-mb.1')).toBe(true);
+    expect(isVerifiedPair('1.1.0-mb.1', '1.2.0-rc.3-mb.1')).toBe(false);
+    expect(compatibilityKey('1.1.0-mb.1', '1.2.0-mb.3')).toBe('1.1.0@1.2.0');
+    expect(compatibleApps('1.2.0-mb.1')).toEqual(['1.1.0']);
   });
 });

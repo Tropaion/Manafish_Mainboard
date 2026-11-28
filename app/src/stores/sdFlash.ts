@@ -28,6 +28,8 @@ export type FirmwareReleaseManifest = {
 
 export type FirmwareRelease = {
   version: string;
+  // Mainboard: the release tag (software-v<version>) names the manifest URL.
+  tag: string;
   publishedAt: string;
   prerelease: boolean;
   legacy: boolean;
@@ -78,6 +80,8 @@ type PipelineStatus = (typeof PipelineStatus)[keyof typeof PipelineStatus];
 
 export type VersionEntryState = {
   version: string;
+  // Mainboard: the release tag (software-v<version>) names the manifest URL.
+  tag: string;
   publishedAt: string;
   prerelease: boolean;
   legacy: boolean;

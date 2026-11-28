@@ -266,6 +266,11 @@ Details and the IO Board variant: [07 Deployment View](docs/wiki/07-Deployment-V
 | 6 | `lsblk -o NAME,SIZE,MODEL,TRAN,MOUNTPOINTS`: use only the new USB disk. If the desktop mounted it: `sudo umount /dev/sdX1 /dev/sdX2`. Then `zstd -dc <image>.img.zst \| sudo dd of=/dev/sdX bs=4M conv=fsync` | dd completes |
 | 7 | Magnet off, remove the J7 9-10 jumper, magnet on | boots (B4) |
 
+Once a `software-v*` release exists, the app can do step 6: after step 5, open its "Flash
+eMMC" page, pick the release and the new USB disk, and flash. It downloads the signed
+`cm5-mainboard` image and checks it before writing. The `dd` of step 6 stays the way for a
+local `nix build` image.
+
 If rpiboot over J8 fails, flash the EEPROM and the eMMC on the CM5 IO Board and move the
 CM5 over. The EEPROM settings matter here: `POWER_OFF_ON_HALT=1` makes `poweroff` drop
 CM5 3.3 V, the MCU and GP14 (QR-3, B15).

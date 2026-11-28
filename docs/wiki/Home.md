@@ -17,7 +17,7 @@ between them.
 | LTC4162 charger | Charges the 5S battery from PoE | driven by the CM5 over I2C1 |
 | Ag59800 PoE module | 24 V from the Ethernet tether | PSE type read by the CM5 on GPIO6/GPIO12 |
 | magnet switch | Hard on/off of the switched 5 V rail | no software |
-| app | Pilot user interface at the surface | separate repo, out of scope |
+| app | Pilot user interface at the surface; flashes the eMMC over rpiboot | `app/`: Tauri 2 desktop app (Linux, Windows), port of manafishrov/app |
 
 State today: the PCB is designed and ordered; no board has been built or tested.
 `firmware/` builds the `manafish_mainboard` MCU target (Phase 2) and `software/`
@@ -26,7 +26,9 @@ Board (2026-11-14); neither has run on the mainboard yet.
 The Python service is ported to the mainboard (Phase 4, unit-tested with fakes); on the
 board it is **[bring-up]**. The bring-up tooling is ready (Phase 5): `tools board-check` and
 [BRINGUP.md](https://github.com/Tropaion/Manafish_Mainboard/blob/main/BRINGUP.md), the
-procedure and record sheet for steps B0 to B16.
+procedure and record sheet for steps B0 to B16. `app/` holds the pilot app, ported to the
+mainboard (camera 2, eMMC flashing, mainboard readings) and released from this repo; it has
+not run against a board.
 
 ## Overview
 
@@ -100,6 +102,7 @@ Imported upstream bases and the last sync (`git subtree pull --squash`):
 |---|---|---|---|
 | `firmware/` | [manafishrov/mcu-firmware](https://github.com/manafishrov/mcu-firmware) | `88bd6a0` | `2bf4fd8` |
 | `software/` | [manafishrov/firmware](https://github.com/manafishrov/firmware) | `9e282b5` | `dd7acbf` (v1.2.0) |
+| `app/` | [manafishrov/app](https://github.com/manafishrov/app) | `5f2f879` | `5f2f879` (1.1.0) |
 
 Naming trap: upstream's repo called "firmware" lives in `software/`.
 

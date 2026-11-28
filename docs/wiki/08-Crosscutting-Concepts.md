@@ -258,7 +258,9 @@ Gates per component: root
 |---|---|---|
 | MCU tag | `firmware-vX.Y.Z-mb.N`; X.Y.Z from `MCU_FIRMWARE_VERSION_*` in `firmware/src/version.h`, never bumped; never `-rc` in it | **[done]** rule |
 | MCU asset | `mainboard-vX.Y.Z-mb.N.uf2` plus the third-party notices (`NOTICE.md`, BMI270, Pico SDK, pico_printf, TinyUSB and pio-dshot licenses), published (not draft, `prerelease: false`) by `firmware-release.yml` | workflow **[done]**; first release `firmware-v1.0.4-mb.1` **[done]** |
-| Software tag | `software-v<pyproject version>-mb.N`, e.g. `software-v1.2.0-rc.3-mb.1`; never `-mb` in `pyproject.toml` | **[done]** rule |
+| Software tag | `software-v<pyproject version>-mb.N`, e.g. `software-v1.2.0-rc.3-mb.1`; never `-mb` in `pyproject.toml`. Assets `cm5-mainboard-<v>.img.zst`, `.sha256` and the manifest `.json`, each minisign-signed (`software-release.yml`, 7.7) | **[done]** rule and workflow |
+| App tag | `app-v<tauri.conf.json version>-mb.N`, e.g. `app-v1.1.0-mb.1`; the source keeps upstream's version, CI sets `X.Y.Z-mb.N` with `tauri build --config` (`app-release.yml`, 7.7) | **[done]** rule and workflow |
+| Mainboard order in the app | The app orders `X.Y.Z-mb.N` after `X.Y.Z` and after `-mb.(N-1)`; a trailing `-mb.N` alone is not a prerelease. The ROV reports its pyproject version without `-mb.N`, so the firmware card compares CM5 images by upstream version only and cannot tell `-mb.1` from `-mb.2` on a device | **[done]** |
 | Image | Version = monorepo `shortRev`; the flake fetches the UF2 from this repo's release URL | **[upstream]**, release URL **[done]** (Phase 3) |
 | Push | One tag at a time, never `git push --tags`; no tag without the owner | **[done]** rule |
 | SemVer order | `1.0.4-mb.1 < 1.0.4-rc.3 < 1.0.4`. MCU mismatch checks use version equality **[upstream]**, so a bundled `-mb` image replaces a SemVer-higher upstream build (test); no MCU path refuses a "downgrade". The ESC path picks the highest bundled AM32 version and flashes on request only. Never mix plain and `-mb` UF2s in `~/mcu-firmware` | check **[done]** (Phase 4) |
@@ -291,6 +293,13 @@ change (`conftest.py`, `fixtures/capability-catalog.json`, `test_config.py`,
 guards the Python edits and, since upstream's v1.2.0 `test_camera_launcher_fallbacks_match_defaults`,
 the camera.nix fallbacks; nothing tests the `"$@"` in firmware.nix). `nix/sensors.nix` is
 upstream's file unchanged: the mainboard's 400 kHz I2C and SPI0 off live in board.nix.
+
+`app/` (manafishrov/app, imported at `5f2f879`) follows the same rule **[done]**: new files
+where possible (`camera.ts`, `CameraButton.tsx`, `bindableActions.ts`, `mainboardOverlayDefaults.ts`), and every edit to an
+upstream file carries a `Mainboard:` comment (`grep -rn "Mainboard:" app/`). JSON files cannot
+hold one; CLAUDE.md lists those edits (identity and updater in `tauri.conf.json`, the
+metainfo rename, the strings in `messages/en-gb.json`). `app/.github` stays inert. The app
+gates (frontend and Rust) guard the edits.
 
 ## 8.10 Logging and diagnostics
 

@@ -18,7 +18,12 @@ vi.mock('@/stores/capabilities', () => ({
     get connected(): boolean {
       return transport.connected;
     },
-    catalog: { actions: [{ id: 'dispenser.dispense', customActionId: null }] },
+    catalog: {
+      actions: [
+        { id: 'dispenser.dispense', customActionId: null },
+        { id: 'rov.escPower.on', customActionId: null },
+      ],
+    },
   },
 }));
 vi.mock('@/lib/log', () => ({ logError: vi.fn() }));
@@ -48,6 +53,21 @@ it('sends one press and one release, leaving repeat scheduling to the ROV', () =
   args.pressedKeys.clear();
   handleCustomActionToggles(args);
   expect(transport.invoke).toHaveBeenLastCalledWith('dispenser.dispense', 'release');
+});
+// Mainboard: built-in ESC power bindings take the same path to the ROV as custom actions.
+it('sends a bound mainboard ESC power action to the ROV', () => {
+  const args = setup();
+  args.config.customActions = [
+    {
+      ...binding,
+      id: 'esc-on',
+      actionId: 'rov.escPower.on',
+      keyboard: { key: 'KeyE', minValue: 0, maxValue: 1 },
+    },
+  ];
+  args.pressedKeys.add('KeyE');
+  handleCustomActionToggles(args);
+  expect(transport.invoke).toHaveBeenCalledExactlyOnceWith('rov.escPower.on', 'press');
 });
 it('does not reactivate a held key when reconnecting', () => {
   const args = setup();

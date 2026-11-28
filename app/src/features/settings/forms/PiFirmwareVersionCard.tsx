@@ -3,7 +3,7 @@ import { Link } from '@manafishrov/ui/link';
 import { Show, createMemo, onMount, type Component } from 'solid-js';
 
 import { VersionBadge } from '@/components/VersionBadge';
-import { compatibleFirmware, isVerifiedPair } from '@/lib/compatibility';
+import { compatibleFirmware, isVerifiedPair, releaseVersion } from '@/lib/compatibility';
 import { logError } from '@/lib/log';
 import { isMobile } from '@/lib/platform';
 import { isNewerVersion, newestVersion } from '@/lib/version';
@@ -28,7 +28,11 @@ const newerVersionAvailable = (): string | undefined => {
       .filter((entry) => !entry.prerelease && (anyFirmware || isVerifiedPair(app, entry.version)))
       .map((entry) => entry.version),
   );
-  if (latestStable === UNSET || !isNewerVersion(latestStable, installed)) {
+  // Mainboard: the ROV reports its upstream version (no -mb.N), so compare upstream versions.
+  if (
+    latestStable === UNSET ||
+    !isNewerVersion(releaseVersion(latestStable), releaseVersion(installed))
+  ) {
     return;
   }
   return latestStable;

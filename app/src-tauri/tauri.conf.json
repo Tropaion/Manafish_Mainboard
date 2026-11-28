@@ -2,7 +2,7 @@
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Manafish",
   "version": "1.1.0",
-  "identifier": "com.manafishrov.manafish",
+  "identifier": "io.github.tropaion.manafish-mainboard",
   "build": {
     "beforeDevCommand": "bun run editor:prepare && bun run dev",
     "devUrl": "http://localhost:1420",
@@ -60,7 +60,7 @@
     "active": true,
     "targets": "all",
     "category": "Utility",
-    "homepage": "https://www.manafishrov.com",
+    "homepage": "https://github.com/Tropaion/Manafish_Mainboard",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -81,7 +81,7 @@
           "gstreamer1.0-nice"
         ],
         "files": {
-          "/usr/share/metainfo/com.manafishrov.manafish.metainfo.xml": "com.manafishrov.manafish.metainfo.xml"
+          "/usr/share/metainfo/io.github.tropaion.manafish-mainboard.metainfo.xml": "io.github.tropaion.manafish-mainboard.metainfo.xml"
         }
       },
       "rpm": {
@@ -92,7 +92,7 @@
           "gstreamer1-plugin-openh264"
         ],
         "files": {
-          "/usr/share/metainfo/com.manafishrov.manafish.metainfo.xml": "com.manafishrov.manafish.metainfo.xml"
+          "/usr/share/metainfo/io.github.tropaion.manafish-mainboard.metainfo.xml": "io.github.tropaion.manafish-mainboard.metainfo.xml"
         }
       }
     },
@@ -105,9 +105,9 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IEM3OEFGMzdGMEVFNTU3RjYKUldUMlYrVU9mL09LeDBJbktpRy91ZU9oL1RKMElNWjN6Y3B1RzhkaldsVGo3VjcwRjlubHhMUDkK",
+      "pubkey": "TODO_OWNER_TAURI_UPDATER_PUBKEY",
       "endpoints": [
-        "https://github.com/manafishrov/app/releases/latest/download/latest.json"
+        "https://github.com/Tropaion/Manafish_Mainboard/releases/latest/download/latest.json"
       ]
     }
   }

@@ -5,6 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::constants::{
   ASSETS_MARKER_END, ASSETS_MARKER_START, MAX_PRERELEASES, MAX_STABLE_RELEASES,
+  SOFTWARE_RELEASE_TAG_PREFIX,
 };
 use crate::log_warn;
 use crate::version::parse_release_version;
@@ -21,6 +22,8 @@ struct GitHubRelease {
 #[serde(rename_all = "camelCase")]
 pub struct FirmwareRelease {
   pub version: String,
+  // Mainboard: the release tag, from which the app builds the manifest URL.
+  pub tag: String,
   pub published_at: String,
   pub prerelease: bool,
   pub legacy: bool,
@@ -105,21 +108,25 @@ pub async fn fetch_releases(
 
 /// Convert a single `GitHub` release into a `FirmwareRelease`, dropping drafts
 /// and releases without a publish date.
-fn to_firmware_release(release: GitHubRelease) -> Option<(Version, FirmwareRelease)> {
+/// Mainboard: only software-v* releases are CM5 images; `version` is the tag
+/// without that prefix (e.g. 1.2.0-mb.1).
+fn to_firmware_release(release: GitHubRelease) -> Option<((Version, u64), FirmwareRelease)> {
   if release.draft {
     return None;
   }
-  let parsed = parse_release_version(&release.tag_name)?;
-  let prerelease = !parsed.pre.is_empty();
+  let (parsed, key) = parse_release_version(&release.tag_name, SOFTWARE_RELEASE_TAG_PREFIX)?;
+  let prerelease = !key.0.pre.is_empty();
+  let version = parsed.to_string();
   let release_notes = release
     .body
     .map(|body| strip_artifacts_section(&body))
     .filter(|body| !body.is_empty());
   release.published_at.map(|published_at| {
     (
-      parsed,
+      key,
       FirmwareRelease {
-        version: release.tag_name,
+        version,
+        tag: release.tag_name,
         published_at,
         prerelease,
         legacy: false,
@@ -147,4 +154,66 @@ fn select_releases(all: impl Iterator<Item = GitHubRelease>) -> Vec<FirmwareRele
     stable.into_iter().chain(prerelease).map(|(_, release)| release).collect();
   selected.sort_by(|a, b| b.published_at.cmp(&a.published_at));
   selected
+}
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  fn release(tag: &str, published_at: &str) -> GitHubRelease {
+    GitHubRelease {
+      tag_name: tag.to_string(),
+      published_at: Some(published_at.to_string()),
+      draft: false,
+      body: None,
+    }
+  }
+
+  /// # Panics
+  /// Panics if releases of other components or upstream tags are listed as CM5
+  /// images, or a trailing `-mb.N` alone counts as a prerelease.
+  #[test]
+  fn lists_only_software_releases() {
+    let selected = select_releases(
+      [
+        release("software-v1.2.0-mb.2", "2026-12-03T00:00:00Z"),
+        release("firmware-v1.0.4-mb.2", "2026-12-02T00:00:00Z"),
+        release("app-v1.1.0-mb.1", "2026-12-01T00:00:00Z"),
+        release("software-v1.2.0-rc.3-mb.1", "2026-11-30T00:00:00Z"),
+        release("v1.2.0", "2026-11-29T00:00:00Z"),
+        release("software-v1.2.0-mb.1", "2026-11-28T00:00:00Z"),
+      ]
+      .into_iter(),
+    );
+    let listed: Vec<(&str, &str, bool)> = selected
+      .iter()
+      .map(|release| (release.tag.as_str(), release.version.as_str(), release.prerelease))
+      .collect();
+    assert_eq!(
+      listed,
+      vec![
+        ("software-v1.2.0-mb.2", "1.2.0-mb.2", false),
+        ("software-v1.2.0-rc.3-mb.1", "1.2.0-rc.3-mb.1", true),
+        ("software-v1.2.0-mb.1", "1.2.0-mb.1", false)
+      ]
+    );
+  }
+
+  /// # Panics
+  /// Panics if the newest stable images are not chosen by mainboard ordering.
+  #[test]
+  fn keeps_the_newest_stable_releases() {
+    let selected = select_releases(
+      [
+        release("software-v1.2.0-mb.9", "2026-12-01T00:00:00Z"),
+        release("software-v1.2.0-mb.10", "2026-12-02T00:00:00Z"),
+        release("software-v1.2.0-mb.8", "2026-11-30T00:00:00Z"),
+        release("software-v1.2.0-mb.7", "2026-12-03T00:00:00Z"),
+      ]
+      .into_iter(),
+    );
+    let mut listed: Vec<&str> = selected.iter().map(|release| release.version.as_str()).collect();
+    listed.sort_unstable();
+    assert_eq!(listed, vec!["1.2.0-mb.10", "1.2.0-mb.8", "1.2.0-mb.9"]);
+  }
 }

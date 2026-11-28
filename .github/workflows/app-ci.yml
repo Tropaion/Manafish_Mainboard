@@ -1,0 +1,122 @@
+name: App CI
+
+# Desktop checks for app/ (manafishrov/app subtree), adapted from upstream's
+# app/.github/workflows/ci.yaml without the macOS, Android and iOS jobs.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "app/**"
+      - ".github/workflows/app-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: app
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "24"
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        # --ignore-scripts: the "prepare" script runs lefthook install, which
+        # would install git hooks into the monorepo checkout.
+        run: bun install --frozen-lockfile --ignore-scripts
+
+      - name: Validate embedded release identities
+        # The source versions stay at upstream's; this keeps package files in step.
+        run: |
+          python3 -m unittest discover -s scripts -p '*_test.py'
+          python3 scripts/validate-release-version.py "$(jq -r .version src-tauri/tauri.conf.json)"
+
+      - name: Run formatting check
+        run: bun run fmt:check
+
+      - name: Build
+        run: bun run build
+
+      - name: Run tests
+        run: bun run test
+
+      - name: Run oxlint
+        run: bun run lint
+
+  rust-linux:
+    # Same Ubuntu release as the Linux bundle in app-release.yml.
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: app/src-tauri
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            libudev-dev \
+            pkg-config \
+            patchelf \
+            libsdl2-dev \
+            libavcodec-dev \
+            libavdevice-dev \
+            libavfilter-dev \
+            libavformat-dev \
+            libavutil-dev \
+            libswresample-dev \
+            libswscale-dev
+
+      - name: Set up Rust
+        # Upstream CI's toolchain.
+        run: |
+          rustup toolchain install 1.99.0 --profile minimal -c clippy,rustfmt
+          rustup default 1.99.0
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          workspaces: app/src-tauri
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Prepare Python language server
+        run: python3 ../scripts/prepare-python-editor.py
+
+      - name: Prepare Linux detection runtime
+        run: python3 ../scripts/prepare-linux-detection.py
+
+      - name: Run clippy
+        run: cargo clippy --all-targets --all-features -- -D warnings
+
+      - name: Run tests
+        run: cargo test

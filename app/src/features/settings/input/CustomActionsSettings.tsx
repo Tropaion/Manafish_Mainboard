@@ -14,6 +14,7 @@ import {
   type KeyboardInput,
 } from '@/stores/config';
 
+import { isBindableAction } from './bindableActions';
 import { GamepadBindInput } from './gamepadBindInput';
 import { KeyboardBindInput } from './keyboardBindInput';
 
@@ -25,7 +26,8 @@ type BindableAction = { id: string; name: string; available: boolean };
 
 const availableActions = (): BindableAction[] => {
   const actions = capabilityStore.catalog.actions
-    .filter((action) => action.inputType === 'none' && !action.id.startsWith('rov.'))
+    // Mainboard: was `inputType === 'none' && !id.startsWith('rov.')`; see bindableActions.ts.
+    .filter((action) => isBindableAction(action))
     .map((action) => ({
       id: action.id,
       name: action.name,

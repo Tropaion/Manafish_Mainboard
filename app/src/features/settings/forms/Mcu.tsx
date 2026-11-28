@@ -20,6 +20,7 @@ import {
   formSchema,
   getCompatibleDshotSpeed,
   getDshotSpeedFormValue,
+  mainboardMcuBoard,
   parseDshotSpeed,
   type McuFormValues,
 } from './mcu/schema';
@@ -218,14 +219,20 @@ const flashSelectedBoard = (board: ResolvedMcuConfig['mcuBoard']): Promise<void>
   });
 };
 
+// Mainboard: old configs with "pico" still load and are offered as the RP2354A (pico2).
+const getFirmwareFormValues = (): McuFormValues => ({
+  ...getDefaultFormValues(),
+  mcuBoard: [mainboardMcuBoard(rovConfigStore.mcuBoard)],
+});
+
 export const McuFirmware: Component = () => {
   const boards = createMcuBoards();
   const form = useAppForm(() => ({
     validators: { onChange: formSchema },
-    defaultValues: getDefaultFormValues(),
+    defaultValues: getFirmwareFormValues(),
   }));
   const selectedMcuBoard = form.useSelector(
-    (state) => state.values.mcuBoard[0] ?? rovConfigStore.mcuBoard,
+    (state) => state.values.mcuBoard[0] ?? mainboardMcuBoard(rovConfigStore.mcuBoard),
   );
   const handleMcuBoardChange = (board: McuFormValues['mcuBoard'][number]): void => {
     form.setFieldValue('mcuBoard', [board]);

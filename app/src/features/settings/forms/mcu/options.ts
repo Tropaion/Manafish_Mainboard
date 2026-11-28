@@ -6,12 +6,10 @@ import { DshotSpeed, McuBoard, ThrusterProtocol } from '@/stores/rovConfig';
 export type SelectOption = { value: string; label: string; disabled?: boolean };
 export type SelectCollection = ReturnType<typeof createListCollection<SelectOption>>;
 
+// Mainboard: one board, the on-board RP2354A, which the ROV flashes as a Pico 2.
 export const createMcuBoards = (): SelectCollection =>
   createListCollection<SelectOption>({
-    items: [
-      { value: McuBoard.pico, label: m.general_rov_settings_mcu_board_pico() },
-      { value: McuBoard.pico2, label: m.general_rov_settings_mcu_board_pico2() },
-    ],
+    items: [{ value: McuBoard.pico2, label: m.general_rov_settings_mcu_board_mainboard() }],
   });
 
 export const createThrusterProtocols = (): SelectCollection =>

@@ -94,6 +94,9 @@ jobs:
           draft: false
           # Explicit: upstream's contains(ref_name, '-') would mark every -mb.N tag a prerelease.
           prerelease: false
+          # Stable app-v* releases are the repo's latest: the app's updater reads
+          # releases/latest/download/latest.json.
+          make_latest: false
           generate_release_notes: true
           fail_on_unmatched_files: true
           files: |

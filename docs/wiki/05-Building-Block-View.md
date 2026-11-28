@@ -9,7 +9,7 @@ ordered, not built. Terms: [Glossary](12-Glossary). Flows: [Runtime View](06-Run
 
 ```mermaid
 flowchart LR
-  app["app (out of scope)"]
+  app["app (app/, surface computer)"]
   pse["Tether: Ethernet + PoE PSE"]
   bat["Battery 5S, J6"]
   mag["magnet switch board, J12"]
@@ -83,9 +83,11 @@ Electrical facts the code depends on:
 | rov_firmware service (manafish-firmware) | [software/src/rov_firmware](https://github.com/Tropaion/Manafish_Mainboard/tree/main/software/src/rov_firmware) | CM5 | Python 3.13.15, asyncio, pydantic | **[upstream]** firmware `dd7acbf` (v1.2.0; imported at `9e282b5`); Pi-side BMI270 code removed **[done]** (Phase 3); board code **[done]** (Phase 4, unit-tested; on the board **[bring-up]**) |
 | NixOS image | [software/flake.nix](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/flake.nix), [software/nix/](https://github.com/Tropaion/Manafish_Mainboard/tree/main/software/nix) | built on workstation or CI, runs on CM5 | Nix flake, nixos-raspberrypi, impermanence | `cm5-mainboard` **[done]** (Phase 3, Pi 3 config removed); on the CM5 IO Board **[done]** (spike, 2026-11-14) |
 | ESC firmware | AM32 binary, release asset of manafishrov/esc-firmware | ESCs | flashed through the MCU | **[upstream]** bundled in the image |
-| CI and releases | `.github/` | GitHub Actions | YAML workflows, actionlint, pre-commit | CI **[done]** (Phase 1); `build-mainboard` in CI and the release workflow **[done]** (Phase 2) |
+| Pilot app | [app/](https://github.com/Tropaion/Manafish_Mainboard/tree/main/app) | surface computer (Linux x86_64, Windows x64) | Tauri 2, Rust, Solid.js, bun | **[upstream]** app `5f2f879` (1.1.0); mainboard port **[done]** (5.5); against a board **[bring-up]** |
+| CI and releases | `.github/` | GitHub Actions | YAML workflows, actionlint, pre-commit | CI **[done]** (Phase 1); `build-mainboard` in CI and the release workflow **[done]** (Phase 2); app CI, app and software release workflows **[done]** |
 
-The app is a separate repo. It talks only to the CM5 and is out of scope.
+The app talks only to the CM5. The service contract stays unchanged; the app port uses only
+existing mechanisms (capability catalog, go2rtc streams, release assets).
 
 ## 5.2 Level 2: RP2354A firmware
 
@@ -247,3 +249,18 @@ starts the WebSocket server, the BOOTSEL leftover check (`Board.prepare()`, Phas
 | Dependency sync | `sync-python-deps.sh` | Pins `pyproject.toml` to nixpkgs versions | bmi270 removed **[done]** (Phase 3) |
 
 Where these run and how the image is built: [Deployment View](07-Deployment-View).
+
+## 5.5 Level 2: app port
+
+Upstream's app (`app/`, manafishrov/app) with mainboard changes. Each changed upstream line
+carries a `Mainboard:` comment where the file allows one; CLAUDE.md lists the JSON edits.
+
+| Module | Files | Mainboard change | Status |
+|---|---|---|---|
+| Camera switch | `src/lib/camera.ts`, `src/features/header/CameraButton.tsx` | Header button switches the WebRTC signalling path between `cam` (camera 1) and `cam2` (camera 2) | **[done]**; `cam2` on the board **[bring-up]** (B8) |
+| Photos and detection | `src/tauri/photo.ts`, `src/features/overlay/PhotoIndicator.tsx`, `src/tauri/detection.ts` | Photos only from camera 1 (the shutter dims on camera 2); object detection reads the RTSP stream of the shown camera | **[done]** |
+| MCU settings | `src/features/settings/forms/mcu/` | One board, "RP2354A mainboard" (sent as `pico2`); a stored `pico` loads as it | **[done]** |
+| Overlay and controls | `src/stores/mainboardOverlayDefaults.ts` (one line in `overlayDefaults.ts`), `src/features/settings/input/bindableActions.ts` | Default widgets for the `rov.*` readings and the ESC power actions; keys may bind `rov.escPower.on` / `rov.escPower.off` | **[done]** |
+| eMMC flashing | `src/tauri/sdFlash.ts`, `src-tauri/src/firmware/releases.rs`, `messages/en-gb.json` | Lists only `software-v*` releases of this repo, checks their minisign signatures, writes the image to the rpiboot disk; texts say eMMC and J7/rpiboot | **[done]**; on a board **[bring-up]** (B3) |
+| Versions and updates | `src/lib/version.ts`, `src-tauri/src/version.rs`, `src-tauri/src/lib.rs`, `src-tauri/src/commands/app_update.rs` | Orders `X.Y.Z-mb.N` after `X.Y.Z`; the updater plugin's default comparator uses that order against upstream's endpoint (the repo's latest release, a stable `app-v*` one); the release list shows only `app-v*` releases. The ROV reports its upstream version, so the firmware card compares upstream versions only | **[done]** |
+| Identity | `src-tauri/tauri.conf.json`, metainfo | Product "Manafish" (upstream's), identifier `io.github.tropaion.manafish-mainboard`, updater endpoint and key of this repo | **[done]**; public keys from the owner pending |

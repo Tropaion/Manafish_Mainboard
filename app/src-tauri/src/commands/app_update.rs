@@ -5,7 +5,9 @@ use tauri::{AppHandle, command};
 use tauri_plugin_updater::UpdaterExt;
 use url::Url;
 
-use crate::constants::{APP_REPO_NAME, APP_REPO_OWNER, MAX_PRERELEASES, MAX_STABLE_RELEASES};
+use crate::constants::{
+  APP_RELEASE_TAG_PREFIX, APP_REPO_NAME, APP_REPO_OWNER, MAX_PRERELEASES, MAX_STABLE_RELEASES,
+};
 use crate::firmware::releases::fetch_github_json;
 use crate::log_warn;
 use crate::version::parse_release_version;
@@ -50,9 +52,12 @@ fn latest_json_url_for_tag(tag: &str) -> Result<Url, String> {
     "https://github.com/{APP_REPO_OWNER}/{APP_REPO_NAME}/releases/download/"
   ))
   .map_err(|e| e.to_string())?;
+  // Mainboard: pop the empty segment of the trailing slash, which otherwise
+  // gives `download//<tag>`.
   url
     .path_segments_mut()
     .map_err(|()| "Invalid base URL".to_string())?
+    .pop_if_empty()
     .push(tag)
     .push("latest.json");
   Ok(url)
@@ -81,18 +86,20 @@ pub async fn fetch_app_releases(legacy_tag: Option<String>) -> Result<Vec<AppRel
   Ok(selected)
 }
 
-fn to_app_release(release: GitHubRelease) -> Option<(Version, AppRelease)> {
+/// Mainboard: only app-v* releases are app releases; `version` is the tag
+/// without that prefix (e.g. 1.1.0-mb.1).
+fn to_app_release(release: GitHubRelease) -> Option<((Version, u64), AppRelease)> {
   if release.draft {
     return None;
   }
-  let parsed = parse_release_version(&release.tag_name)?;
+  let (parsed, key) = parse_release_version(&release.tag_name, APP_RELEASE_TAG_PREFIX)?;
   let version = parsed.to_string();
-  let prerelease = !parsed.pre.is_empty();
+  let prerelease = !key.0.pre.is_empty();
   let release_notes =
     release.body.map(|body| body.trim().to_string()).filter(|body| !body.is_empty());
   release.published_at.map(|published_at| {
     (
-      parsed,
+      key,
       AppRelease {
         version,
         tag: release.tag_name,
@@ -138,8 +145,9 @@ pub async fn install_app_release(
   tag: String,
   on_progress: Channel<InstallProgress>,
 ) -> Result<(), String> {
-  let expected = parse_release_version(&tag)
-    .ok_or_else(|| format!("Release tag {tag} is not a supported SemVer version"))?;
+  let expected = parse_release_version(&tag, APP_RELEASE_TAG_PREFIX)
+    .ok_or_else(|| format!("Release tag {tag} is not a supported SemVer version"))?
+    .0;
   let endpoint = latest_json_url_for_tag(&tag)?;
 
   let comparator_expected = expected.clone();
@@ -182,16 +190,65 @@ pub async fn install_app_release(
 mod tests {
   use super::*;
 
+  fn release(tag: &str, published_at: &str) -> GitHubRelease {
+    GitHubRelease {
+      tag_name: tag.to_string(),
+      published_at: Some(published_at.to_string()),
+      draft: false,
+      body: None,
+    }
+  }
+
   /// # Panics
   /// Panics if release tags and updater manifests do not require exact identity.
   #[test]
   fn release_versions_require_canonical_rc_identity() {
-    assert!(parse_release_version("v1.2.3").is_some());
-    assert!(parse_release_version("v1.2.3-rc.2").is_some());
-    assert!(parse_release_version("v1.2.3-beta.2").is_some());
-    assert!(parse_release_version("v1.2.3-rc2").is_none());
-    assert!(parse_release_version("v1.2.3-rc-2").is_none());
-    assert!(parse_release_version("v1.2.3-rc.02").is_none());
-    assert!(parse_release_version("v1.2.3-RC.2").is_none());
+    let parse = |tag: &str| parse_release_version(tag, APP_RELEASE_TAG_PREFIX);
+    assert!(parse("app-v1.2.3-mb.1").is_some());
+    assert!(parse("app-v1.2.3-rc.2-mb.1").is_some());
+    assert!(parse("app-v1.2.3-beta.2-mb.1").is_some());
+    assert!(parse("app-v1.2.3-rc2-mb.1").is_none());
+    assert!(parse("app-v1.2.3-rc-2-mb.1").is_none());
+    assert!(parse("app-v1.2.3-rc.02-mb.1").is_none());
+    assert!(parse("app-v1.2.3-RC.2-mb.1").is_none());
+    assert!(parse("v1.2.3").is_none());
+    assert!(parse("software-v1.2.0-mb.1").is_none());
+  }
+
+  /// # Panics
+  /// Panics if other releases of the monorepo are listed as app releases.
+  #[test]
+  fn lists_only_app_releases() {
+    let selected = select_releases(
+      [
+        release("app-v1.1.0-mb.2", "2026-12-03T00:00:00Z"),
+        release("software-v1.2.0-mb.1", "2026-12-02T00:00:00Z"),
+        release("firmware-v1.0.4-mb.1", "2026-12-01T00:00:00Z"),
+        release("app-v1.2.0-rc.1-mb.1", "2026-11-30T00:00:00Z"),
+        release("v1.1.0", "2026-11-29T00:00:00Z"),
+      ]
+      .into_iter(),
+    );
+    let listed: Vec<(&str, &str, bool)> = selected
+      .iter()
+      .map(|release| (release.tag.as_str(), release.version.as_str(), release.prerelease))
+      .collect();
+    assert_eq!(
+      listed,
+      vec![
+        ("app-v1.1.0-mb.2", "1.1.0-mb.2", false),
+        ("app-v1.2.0-rc.1-mb.1", "1.2.0-rc.1-mb.1", true)
+      ]
+    );
+  }
+
+  /// # Panics
+  /// Panics if the manifest URL of a release tag is malformed.
+  #[test]
+  fn latest_json_url_names_the_release_tag() {
+    assert_eq!(
+      latest_json_url_for_tag("app-v1.1.0-mb.2").unwrap().as_str(),
+      "https://github.com/Tropaion/Manafish_Mainboard/releases/download/app-v1.1.0-mb.2/latest.json"
+    );
   }
 }
