@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.manafishrov.manafish</id>
+
+  <name>Manafish</name>
+  <summary>Control your Manafish ROV</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+
+  <developer id="com.manafishrov">
+    <name>Manafish</name>
+  </developer>
+
+  <description>
+    <p>
+      Manafish is the desktop control application for the Manafish remotely
+      operated underwater vehicle (ROV). It provides a live video feed,
+      gamepad and keyboard piloting, telemetry, and configuration tools so
+      you can operate the vehicle in real time.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Live low-latency video from the ROV camera</li>
+      <li>Gamepad and keyboard piloting controls</li>
+      <li>Real-time telemetry and sensor readouts</li>
+      <li>Vehicle configuration and firmware update tooling</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">com.manafishrov.manafish.desktop</launchable>
+
+  <categories>
+    <category>Utility</category>
+  </categories>
+
+  <url type="homepage">https://www.manafishrov.com</url>
+  <url type="bugtracker">https://github.com/manafishrov/app/issues</url>
+  <url type="vcs-browser">https://github.com/manafishrov/app</url>
+
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/manafishrov/app/main/.github/screenshots/main.png</image>
+      <caption>Piloting view with live video and telemetry</caption>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="1.1.0" date="2026-11-22" />
+    <release version="1.1.0-rc.14" date="2026-11-22" type="development" />
+    <release version="1.1.0-rc.13" date="2026-11-22" type="development" />
+    <release version="1.1.0-rc.12" date="2026-11-22" type="development" />
+    <release version="1.1.0-rc.11" date="2026-11-22" type="development" />
+    <release version="1.1.0-rc.10" date="2026-11-22" type="development" />
+    <release version="1.1.0-rc.9" date="2026-11-15" type="development" />
+    <release version="1.1.0-rc.8" date="2026-11-15" type="development" />
+    <release version="1.1.0-rc.7" date="2026-11-14" type="development" />
+    <release version="1.1.0-rc.6" date="2026-11-08" type="development" />
+    <release version="1.1.0-rc.5" date="2026-10-31" type="development" />
+    <release version="1.1.0-rc.4" date="2026-10-31" type="development" />
+    <release version="1.1.0-rc.3" date="2026-10-04" type="development" />
+    <release version="1.1.0-rc.1" date="2026-09-28" type="development" />
+    <release version="1.0.18" date="2026-10-31" />
+    <release version="1.0.18-rc.1" date="2026-09-15" type="development" />
+    <release version="1.0.17" date="2026-09-13" />
+    <release version="1.0.17-rc.16" date="2026-09-13" type="development" />
+    <release version="1.0.17-rc.15" date="2026-09-07" type="development" />
+    <release version="1.0.17-rc.14" date="2026-09-07" type="development" />
+    <release version="1.0.17-rc.13" date="2026-09-07" type="development" />
+    <release version="1.0.17-rc.12" date="2026-09-06" type="development" />
+    <release version="1.0.17-rc.11" date="2026-08-30" type="development" />
+    <release version="1.0.17-rc.10" date="2026-08-25" type="development" />
+    <release version="1.0.17-rc.9" date="2026-08-22" type="development" />
+    <release version="1.0.13" date="2026-06-07" />
+    <release version="1.0.12" date="2026-06-04" />
+  </releases>
+</component>

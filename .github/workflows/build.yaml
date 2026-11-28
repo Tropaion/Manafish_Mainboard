@@ -1,0 +1,633 @@
+name: Release Build
+
+on:
+  push:
+    tags:
+      - v[0-9]+.[0-9]+.[0-9]+*
+
+permissions:
+  contents: write
+  packages: write
+  id-token: write
+
+jobs:
+  validate-release:
+    name: Validate Release Identity
+    runs-on: ubuntu-26.04
+    outputs:
+      prerelease: ${{ steps.validate.outputs.prerelease }}
+      mobile_config: ${{ steps.validate.outputs.mobile_config }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Validate tag and embedded versions
+        id: validate
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          python3 scripts/validate-release-version.py "$TAG"
+
+          version="${TAG#v}"
+          version_without_build="${version%%+*}"
+          if [[ "$version_without_build" == *-* ]]; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          # App Store Connect and Play take a plain version plus an increasing
+          # build number, so `v1.1.0-rc.5` ships to both as 1.1.0 with this
+          # run's number as the build number.
+          mobile_config="$(jq -cn \
+            --arg version "${version_without_build%%-*}" \
+            --argjson build "$GITHUB_RUN_NUMBER" \
+            '{version: $version, bundle: {android: {versionCode: $build}, iOS: {bundleVersion: ($build | tostring)}}}')"
+          echo "mobile_config=$mobile_config" >> "$GITHUB_OUTPUT"
+
+  create-release:
+    name: Create Draft Release
+    needs: validate-release
+    runs-on: ubuntu-26.04
+    outputs:
+      release_id: ${{ steps.create.outputs.release_id }}
+      prerelease: ${{ needs.validate-release.outputs.prerelease }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      # Create the draft release once up front so the parallel build jobs only
+      # upload assets to it. Creating it inside each build job races and can fail
+      # with a 422 conflict when jobs start at the same time.
+      - name: Create draft release
+        id: create
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          PRERELEASE: ${{ needs.validate-release.outputs.prerelease }}
+        run: |
+          set -euo pipefail
+          tag="$TAG"
+          repo="$REPO"
+          if ! gh release view "$tag" -R "$repo" >/dev/null 2>&1; then
+            args=(--draft --title "$tag" --notes "")
+            if [[ "$PRERELEASE" == "true" ]]; then
+              args+=(--prerelease)
+            fi
+            gh release create "$tag" -R "$repo" "${args[@]}"
+          fi
+          # The `releases/tags/{tag}` API hides drafts, so read the id via the
+          # gh CLI which can see drafts created by this token.
+          release_id="$(gh release view "$tag" -R "$repo" --json databaseId -q '.databaseId')"
+          echo "release_id=$release_id" >> "$GITHUB_OUTPUT"
+
+  # Ensures the WebRTC-enabled WebKitGTK tarballs exist before the Linux
+  # builds bundle them. No-ops in seconds when already published; only the
+  # first release after a webkit version bump pays the ~4h build.
+  webkitgtk:
+    name: WebKitGTK (WebRTC)
+    needs: validate-release
+    uses: ./.github/workflows/build-webkitgtk.yaml
+    permissions:
+      packages: write
+    with:
+      version: 2.48.7
+
+  build-binary:
+    name: Build Binaries
+    needs: [create-release, webkitgtk]
+    runs-on: ${{ matrix.platform }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: macos-latest
+          - platform: ubuntu-24.04
+          - platform: ubuntu-24.04-arm
+          - platform: windows-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Set bun hash
+        shell: bash
+        run: |
+          if [ -f bun.lock ]; then
+            if [[ "$RUNNER_OS" == "macOS" ]]; then
+              HASH=$(shasum -a 256 bun.lock | cut -d' ' -f1)
+            else
+              HASH=$(sha256sum bun.lock | cut -d' ' -f1)
+            fi
+            echo "BUN_HASH=$HASH" >> $GITHUB_ENV
+          else
+            echo "BUN_HASH=no-lock" >> $GITHUB_ENV
+          fi
+
+      - name: Cache bun dependencies
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.bun/install/cache
+          key: ${{ runner.os }}-bun-${{ env.BUN_HASH }}
+          restore-keys: |
+            ${{ runner.os }}-bun-
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@b725eda525362e7cf34af9a7243cac1e3f01a7ec # stable
+        with:
+          toolchain: 1.99.0
+
+      - name: Install macOS dependencies
+        if: matrix.platform == 'macos-latest'
+        run: bash .github/scripts/setup-macos-ffmpeg.sh
+
+      - name: Install Linux dependencies
+        if: matrix.platform == 'ubuntu-24.04' || matrix.platform == 'ubuntu-24.04-arm'
+        run: |
+          sudo apt-get update
+          # The AppImage copies every plugin in this host's gstreamer-1.0
+          # directory (bundleMediaFramework), so list each one WebKit's
+          # WebRTC playback needs, not only what the deb/rpm Depends name.
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libappindicator3-dev \
+            librsvg2-dev \
+            libudev-dev \
+            pkg-config \
+            libavcodec-dev \
+            libavdevice-dev \
+            libavfilter-dev \
+            libavformat-dev \
+            libavutil-dev \
+            libswresample-dev \
+            libswscale-dev \
+            gstreamer1.0-plugins-base \
+            gstreamer1.0-gl \
+            gstreamer1.0-plugins-good \
+            gstreamer1.0-plugins-bad \
+            gstreamer1.0-libav \
+            gstreamer1.0-nice \
+            xdg-utils \
+            patchelf
+          # Runtime deps of the bundled WebKitGTK: the AppImage bundler
+          # (linuxdeploy) resolves every NEEDED of the webkit resource tree
+          # on this host and hard-fails on any it cannot find.
+          sudo apt-get install -y \
+            libwoff1 \
+            libjxl0.7 \
+            libavif16 \
+            libenchant-2-2 \
+            libsecret-1-0 \
+            libhyphen0 \
+            libmanette-0.2-0
+
+      - name: Prepare Linux detection runtime
+        if: matrix.platform == 'ubuntu-24.04' || matrix.platform == 'ubuntu-24.04-arm'
+        run: python3 scripts/prepare-linux-detection.py
+
+      - name: Download WebRTC-enabled WebKitGTK
+        if: matrix.platform == 'ubuntu-24.04' || matrix.platform == 'ubuntu-24.04-arm'
+        shell: bash
+        env:
+          WEBKITGTK_VERSION: ${{ needs.webkitgtk.outputs.version }}
+        run: |
+          set -euo pipefail
+          # Distro WebKitGTK has no WebRTC compiled in, so the packages ship
+          # our own build (published by the webkitgtk job to GitHub Packages)
+          # under <resources>/webkit. The app binary's rpath prefers it.
+          case "$(uname -m)" in
+            x86_64) oras_arch=amd64 ;;
+            aarch64) oras_arch=arm64 ;;
+          esac
+          curl -fsSL "https://github.com/oras-project/oras/releases/download/v1.3.2/oras_1.3.2_linux_${oras_arch}.tar.gz" \
+            | sudo tar -xz -C /usr/local/bin oras
+          echo "${{ secrets.GITHUB_TOKEN }}" \
+            | oras login ghcr.io -u "${{ github.actor }}" --password-stdin
+          oras pull "ghcr.io/${{ github.repository_owner }}/webkitgtk-webrtc:${WEBKITGTK_VERSION}-$(uname -m)"
+          mkdir -p src-tauri/webkit
+          tar -C src-tauri/webkit --strip-components=1 -I zstd \
+            -xf "webkitgtk-${WEBKITGTK_VERSION}-webrtc-$(uname -m).tar.zst"
+          rm "webkitgtk-${WEBKITGTK_VERSION}-webrtc-$(uname -m).tar.zst"
+
+      - name: Bundle FFmpeg and WebKitGTK libraries
+        if: matrix.platform == 'ubuntu-24.04' || matrix.platform == 'ubuntu-24.04-arm'
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Bundle FFmpeg and its full dependency closure so the package works
+          # across distro versions. The denylist holds everything that must
+          # come from the host instead: the GTK/WebKit/GL desktop stack,
+          # libsoup (loads host gio modules), libgst* (must match the host's
+          # gstreamer plugins, pulled in via the deb/rpm Depends; the AppImage
+          # instead ships this host's core and plugins together) and
+          # libssl/libcrypto (host gst plugins like gstdtls link the host
+          # openssl pair; pinning an older bundled libcrypto breaks the
+          # symbol-versioning contract and crashes WebRTC's DTLS path).
+          triplet="$(dpkg-architecture -qDEB_HOST_MULTIARCH)"
+          libdir="/usr/lib/${triplet}"
+          deny='^(ld-linux|libc\.|libm\.|libdl\.|libpthread\.|librt\.|libgcc_s\.|libstdc\+\+|libz\.|libresolv|libselinux|libpcre|libffi|libuuid|libmount|libblkid|libsystemd|libcap|libgcrypt|libgpg-error|libglib-2|libgobject-2|libgio-2|libgmodule-2|libgthread|libgtk-3|libgdk-3|libgdk_pixbuf|libwebkit2gtk|libjavascriptcoregtk|libsoup|libgst|libssl|libcrypto|libcairo|libcairo-gobject|libpango|libpangocairo|libpangoft2|libharfbuzz|libfontconfig|libfreetype|libexpat|libpng|libpixman|libgraphite|libthai|libdatrie|libfribidi|libepoxy|libGL|libOpenGL|libEGL|libGLX|libGLdispatch|libGLU|libgbm|libdrm|libva|libvdpau|libwayland|libX11|libxcb|libXext|libXfixes|libXrender|libXi|libXrandr|libXcursor|libXcomposite|libXdamage|libXinerama|libXxf86vm|libXau|libXdmcp|libxkbcommon|libxshmfence|libxcb-|librsvg|libgmodule|libatk|libatspi|libdbus)'
+
+          copy_soname() {
+            # Name the copy by its real ELF SONAME - the exact name the loader
+            # requests. Guessing from the filename breaks on multi-part majors
+            # like libjxl.so.0.7.
+            local src="$1"
+            local real soname
+            real="$(readlink -f "$src")"
+            soname="$(patchelf --print-soname "$real" 2>/dev/null || true)"
+            [ -n "$soname" ] || soname="$(basename "$real")"
+            cp -Lf "$real" "src-tauri/${soname}"
+          }
+
+          # BFS over the dependency closure; a one-level walk would miss
+          # transitive deps such as libjxl's own libbrotli/libhwy.
+          declare -A seen=()
+          queue=()
+          for f in "${libdir}"/libav*.so.* "${libdir}"/libsw*.so.*; do
+            [ -e "$f" ] || continue
+            queue+=("$f")
+          done
+          # Also seed with the bundled WebKitGTK's third-party deps (icu, webp,
+          # woff2, ...); the webkit files themselves ship as the webkit/ tree.
+          while read -r wk; do
+            while read -r dep; do
+              dbase="$(basename "$dep")"
+              if [ -e "$dep" ] && ! echo "$dbase" | grep -Eq "$deny"; then
+                queue+=("$dep")
+              fi
+            done < <(ldd "$wk" 2>/dev/null | awk '/=> \//{print $3}')
+          done < <(find src-tauri/webkit/lib src-tauri/webkit/libexec -type f \( -name '*.so*' -o -perm -u+x \) 2>/dev/null)
+          while [ "${#queue[@]}" -gt 0 ]; do
+            cur="${queue[0]}"
+            queue=("${queue[@]:1}")
+            base="$(basename "$(readlink -f "$cur")")"
+            if [ -n "${seen[$base]:-}" ]; then
+              continue
+            fi
+            seen[$base]=1
+            copy_soname "$cur"
+            while read -r dep; do
+              dbase="$(basename "$dep")"
+              if [ -e "$dep" ] && ! echo "$dbase" | grep -Eq "$deny"; then
+                queue+=("$dep")
+              fi
+            done < <(ldd "$cur" 2>/dev/null | awk '/=> \//{print $3}')
+          done
+          # $ORIGIN rpath lets the bundled libs find their siblings; the app
+          # binary's DT_RUNPATH does not apply to transitive loads.
+          for f in src-tauri/*.so*; do
+            [ -e "$f" ] || continue
+            patchelf --set-rpath '$ORIGIN' "$f" || true
+          done
+          # Wire the webkit tree to its own libs and the resource root.
+          # Relative $ORIGIN paths cover the installed tree and the AppImage;
+          # the absolute paths are a fallback for helpers that get copied out
+          # by the exec-bit recovery in the app.
+          for f in src-tauri/webkit/lib/*.so*; do
+            [ -f "$f" ] || continue
+            patchelf --set-rpath '$ORIGIN:$ORIGIN/../..' "$f" || true
+          done
+          for f in src-tauri/webkit/libexec/webkit2gtk-4.1/*; do
+            [ -f "$f" ] || continue
+            patchelf --set-rpath '$ORIGIN/../../lib:$ORIGIN/../../..:/usr/lib/Manafish/webkit/lib:/usr/lib/Manafish' "$f" || true
+          done
+          for f in src-tauri/webkit/lib/webkit2gtk-4.1/injected-bundle/*.so*; do
+            [ -f "$f" ] || continue
+            patchelf --set-rpath '$ORIGIN/../..:$ORIGIN/../../../..' "$f" || true
+          done
+          echo '{"bundle": {"resources": ["*.so*", "webkit", "detection-runtime", "../LICENSE"]}}' > src-tauri/tauri.linux.conf.json
+
+      - name: Install Windows dependencies
+        if: matrix.platform == 'windows-latest'
+        shell: powershell
+        run: |
+          $VCINSTALLDIR = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" `
+            -latest -property installationPath
+          Add-Content $env:GITHUB_ENV "LIBCLANG_PATH=$VCINSTALLDIR\VC\Tools\LLVM\x64\bin`n"
+          $url = "https://github.com/GyanD/codexffmpeg/releases/download/7.1/ffmpeg-7.1-full_build-shared.7z"
+          Invoke-WebRequest $url -OutFile ffmpeg-release-full-shared.7z
+          7z x ffmpeg-release-full-shared.7z
+          mkdir ffmpeg
+          mv ffmpeg-*/* ffmpeg/
+          Add-Content $env:GITHUB_ENV "FFMPEG_DIR=${pwd}\ffmpeg`n"
+          copy-item "ffmpeg\bin\*.dll" src-tauri/
+          # ort copies DirectML.dll beside the compiled executable. Stage it
+          # after compilation so the installer includes it with the FFmpeg DLLs.
+          Set-Content src-tauri/tauri.windows.conf.json '{"build": {"beforeBundleCommand": "copy /Y src-tauri\\target\\release\\DirectML.dll src-tauri\\DirectML.dll"}, "bundle": {"resources": ["*.dll", "../LICENSE"]}}'
+
+      - name: Install frontend dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Import Apple Developer certificate
+        if: matrix.platform == 'macos-latest'
+        shell: bash
+        env:
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          certificate_path="$RUNNER_TEMP/apple-certificate.p12"
+          keychain_path="$RUNNER_TEMP/build.keychain-db"
+          keychain_password="$(openssl rand -base64 32)"
+
+          printf '%s' "$APPLE_CERTIFICATE" | openssl base64 -d -A -out "$certificate_path"
+          security create-keychain -p "$keychain_password" "$keychain_path"
+          security set-keychain-settings -lut 21600 "$keychain_path"
+          security unlock-keychain -p "$keychain_password" "$keychain_path"
+          security import "$certificate_path" \
+            -k "$keychain_path" \
+            -P "$APPLE_CERTIFICATE_PASSWORD" \
+            -T /usr/bin/codesign \
+            -T /usr/bin/productsign
+          security list-keychains -d user -s "$keychain_path" $(security list-keychains -d user | tr -d '"')
+          security default-keychain -s "$keychain_path"
+          security set-key-partition-list \
+            -S apple-tool:,apple:,codesign: \
+            -s \
+            -k "$keychain_password" \
+            "$keychain_path"
+          security find-identity -v -p codesigning "$keychain_path"
+
+      - name: Prepare Apple notarization key
+        if: matrix.platform == 'macos-latest'
+        shell: bash
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          set -euo pipefail
+
+          api_key_path="$RUNNER_TEMP/AuthKey_${APPLE_API_KEY}.p8"
+          printf '%s' "$APPLE_API_KEY_P8" > "$api_key_path"
+          chmod 600 "$api_key_path"
+          echo "APPLE_API_KEY_PATH=$api_key_path" >> "$GITHUB_ENV"
+
+      # macOS: direct downloads own their own updates, and must be Developer ID
+      # signed and notarized so Gatekeeper accepts the downloaded app.
+      - name: Build and upload macOS to draft release
+        if: matrix.platform == 'macos-latest'
+        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          VITE_FIRMWARE_UPDATE_MANIFEST_URL: ${{ vars.FIRMWARE_UPDATE_MANIFEST_URL }}
+          CMAKE_POLICY_VERSION_MINIMUM: 3.5
+          APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+        with:
+          releaseId: ${{ needs.create-release.outputs.release_id }}
+
+      # Windows: direct downloads own their own updates. WiX/MSI rejects
+      # canonical SemVer prereleases such as `1.0.17-rc.8`, so prereleases use
+      # NSIS only while stable releases publish both installer formats.
+      - name: Build and upload Windows to draft release
+        if: matrix.platform == 'windows-latest'
+        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          VITE_FIRMWARE_UPDATE_MANIFEST_URL: ${{ vars.FIRMWARE_UPDATE_MANIFEST_URL }}
+          CMAKE_POLICY_VERSION_MINIMUM: 3.5
+        with:
+          releaseId: ${{ needs.create-release.outputs.release_id }}
+          args: ${{ needs.create-release.outputs.prerelease == 'true' && '--bundles nsis' || '--bundles nsis,msi' }}
+
+      # Linux deb/rpm: package-manager owned, so the in-app updater is
+      # compiled out (it can only replace an AppImage in place; touching a
+      # dpkg/rpm-managed binary would desync the package database). RPM
+      # versions cannot contain `-`, so prereleases such as `1.1.0-rc.4` publish
+      # only the deb while stable releases publish both package formats.
+      - name: Build and upload deb/rpm
+        if: matrix.platform == 'ubuntu-24.04' || matrix.platform == 'ubuntu-24.04-arm'
+        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          VITE_FIRMWARE_UPDATE_MANIFEST_URL: ${{ vars.FIRMWARE_UPDATE_MANIFEST_URL }}
+          CMAKE_POLICY_VERSION_MINIMUM: 3.5
+          MANAFISH_UPDATER_DISABLED: '1'
+          VITE_UPDATER_DISABLED: '1'
+          LD_LIBRARY_PATH: ${{ github.workspace }}/src-tauri/webkit/lib
+        with:
+          releaseId: ${{ needs.create-release.outputs.release_id }}
+          args: ${{ needs.create-release.outputs.prerelease == 'true' && '--bundles deb' || '--bundles deb,rpm' }}
+
+      # Linux AppImage: a direct download, so the in-app updater stays on.
+      # LD_LIBRARY_PATH makes the AppImage bundler resolve libwebkit2gtk to
+      # OUR WebRTC build instead of the host one (which AppRun would otherwise
+      # shadow it with, losing WebRTC). linuxdeploy also bundles this host's
+      # libgstreamer, so bundleMediaFramework (tauri.conf.json) ships the
+      # matching plugins and points GStreamer only at them: host plugins of
+      # another version cannot load into the bundled core.
+      - name: Build and upload AppImage
+        if: matrix.platform == 'ubuntu-24.04' || matrix.platform == 'ubuntu-24.04-arm'
+        uses: tauri-apps/tauri-action@1deb371b0cd8bd54025b384f1cd735e725c4060f # v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          VITE_FIRMWARE_UPDATE_MANIFEST_URL: ${{ vars.FIRMWARE_UPDATE_MANIFEST_URL }}
+          CMAKE_POLICY_VERSION_MINIMUM: 3.5
+          LD_LIBRARY_PATH: ${{ github.workspace }}/src-tauri/webkit/lib
+          # Providers are optional dlopen libraries. Their vendor runtimes stay
+          # on the host; do not make AppImage construction require every GPU SDK.
+          LINUXDEPLOY_EXCLUDED_LIBRARIES: 'libcublas*.so*;libcurand.so*;libcudart.so*;libcuda.so*;libcudnn*.so*;libmigraphx*.so*;libamdhip64.so*;libopenvino*.so*'
+        with:
+          releaseId: ${{ needs.create-release.outputs.release_id }}
+          args: --bundles appimage
+
+  # Android: one arm64 build, signed with the release keystore, as a
+  # sideloadable APK on the release and an AAB on Play internal testing. The
+  # Gradle project is generated fresh from the Tauri config; native code lives
+  # in src-tauri/plugins/mobile.
+  build-android:
+    name: Build Android
+    needs: [validate-release, create-release]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        with:
+          toolchain: 1.99.0
+          targets: aarch64-linux-android
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: bun install --frozen-lockfile
+
+      # The runner image ships the Android SDK, an NDK and JDK 17.
+      - name: Configure Android toolchain
+        run: |
+          echo "JAVA_HOME=$JAVA_HOME_17_X64" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_NDK_LATEST_HOME" >> "$GITHUB_ENV"
+
+      - name: Generate Android project
+        run: bun run android:init
+
+      - name: Build APK and AAB
+        env:
+          MOBILE_CONFIG: ${{ needs.validate-release.outputs.mobile_config }}
+        run: bun tauri android build --apk --aab --target aarch64 --config "$MOBILE_CONFIG"
+
+      - name: Sign APK and AAB, upload APK
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+          ANDROID_KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          build_tools="$ANDROID_HOME/build-tools/$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -n 1)"
+          unsigned="$(find src-tauri/gen/android/app/build/outputs/apk -name '*-release-unsigned.apk' | head -n 1)"
+          keystore="$RUNNER_TEMP/release.keystore"
+          aligned="$RUNNER_TEMP/aligned.apk"
+          signed="Manafish_${TAG#v}_android_aarch64.apk"
+          bundle="$(find src-tauri/gen/android/app/build/outputs/bundle -name '*-release.aab' | head -n 1)"
+          signed_bundle="Manafish_${TAG#v}_android_aarch64.aab"
+
+          printf '%s' "$ANDROID_KEYSTORE" | base64 --decode > "$keystore"
+          "$build_tools/zipalign" -P 16 -f 4 "$unsigned" "$aligned"
+          "$build_tools/apksigner" sign \
+            --ks "$keystore" \
+            --ks-key-alias "$ANDROID_KEY_ALIAS" \
+            --ks-pass env:ANDROID_KEYSTORE_PASSWORD \
+            --key-pass env:ANDROID_KEY_PASSWORD \
+            --out "$signed" \
+            "$aligned"
+          "$build_tools/apksigner" verify "$signed"
+          gh release upload "$TAG" "$signed" --clobber -R "$GITHUB_REPOSITORY"
+
+          cp "$bundle" "$signed_bundle"
+          jarsigner \
+            -keystore "$keystore" \
+            -storepass:env ANDROID_KEYSTORE_PASSWORD \
+            -keypass:env ANDROID_KEY_PASSWORD \
+            "$signed_bundle" \
+            "$ANDROID_KEY_ALIAS"
+          echo "SIGNED_BUNDLE=$signed_bundle" >> "$GITHUB_ENV"
+
+      # Play only accepts API uploads once a first AAB was uploaded by hand.
+      - name: Keep AAB as a workflow artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: android-aab
+          path: ${{ env.SIGNED_BUNDLE }}
+
+      - name: Upload to Play internal testing
+        uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.GOOGLE_PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.manafishrov.manafish
+          releaseFiles: ${{ env.SIGNED_BUNDLE }}
+          releaseName: ${{ github.ref_name }}
+          tracks: internal
+          status: completed
+
+  # iOS: an App Store Connect IPA, uploaded to TestFlight and attached to the
+  # release. Xcode signs the export with cloud-managed certificates through the
+  # App Store Connect API key. Sideloading tools (AltStore, Sideloadly) re-sign
+  # the attached IPA with the user's own Apple ID.
+  build-ios:
+    name: Build iOS
+    needs: [validate-release, create-release]
+    runs-on: macos-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87 # stable
+        with:
+          toolchain: 1.99.0
+          targets: aarch64-apple-ios
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@6323deb102c322ba6fcbdcafc7e3dddab59af2b6 # v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Generate Xcode project
+        run: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          bun run ios:init
+
+      # Tauri signs with the key at APPLE_API_KEY_PATH; altool finds the same
+      # AuthKey_<id>.p8 through API_PRIVATE_KEYS_DIR.
+      - name: Prepare App Store Connect key
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          set -euo pipefail
+          keys_dir="$RUNNER_TEMP/private_keys"
+          api_key_path="$keys_dir/AuthKey_${APPLE_API_KEY}.p8"
+          mkdir -p "$keys_dir"
+          printf '%s' "$APPLE_API_KEY_P8" > "$api_key_path"
+          chmod 600 "$api_key_path"
+          echo "APPLE_API_KEY_PATH=$api_key_path" >> "$GITHUB_ENV"
+          echo "API_PRIVATE_KEYS_DIR=$keys_dir" >> "$GITHUB_ENV"
+
+      - name: Build IPA
+        env:
+          MOBILE_CONFIG: ${{ needs.validate-release.outputs.mobile_config }}
+          APPLE_DEVELOPMENT_TEAM: ${{ vars.APPLE_DEVELOPMENT_TEAM }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+        run: bun tauri ios build --export-method app-store-connect --target aarch64 --config "$MOBILE_CONFIG"
+
+      - name: Upload IPA
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          ipa="$(find src-tauri/gen/apple/build -name '*.ipa' | head -n 1)"
+          renamed="Manafish_${TAG#v}_ios.ipa"
+          cp "$ipa" "$renamed"
+          gh release upload "$TAG" "$renamed" --clobber -R "$GITHUB_REPOSITORY"
+          echo "IPA=$renamed" >> "$GITHUB_ENV"
+
+      - name: Upload to TestFlight
+        env:
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+        run: |
+          xcrun altool --upload-app --type ios --file "$IPA" \
+            --apiKey "$APPLE_API_KEY" --apiIssuer "$APPLE_API_ISSUER"
