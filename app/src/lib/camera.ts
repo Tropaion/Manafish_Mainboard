@@ -1,11 +1,11 @@
 /**
  * Mainboard: the CM5 image streams camera 1 (MIPI0) as go2rtc stream `cam` and
  * camera 2 (MIPI1) as `cam2`. The selected camera is the `src` of the existing
- * WebRTC signalling path, so the video, object detection and the photo control
- * follow one stored setting.
+ * WebRTC signalling path, so the video, object detection and photos follow one
+ * stored setting.
  */
 
-export const PHOTO_CAMERA_STREAM = 'cam';
+export const FIRST_CAMERA_STREAM = 'cam';
 export const SECOND_CAMERA_STREAM = 'cam2';
 
 const splitPath = (path: string): [string, URLSearchParams] => {
@@ -15,13 +15,15 @@ const splitPath = (path: string): [string, URLSearchParams] => {
 
 /** The go2rtc stream a signalling path selects; go2rtc serves RTSP under the same name. */
 export const cameraStream = (path: string): string =>
-  splitPath(path)[1].get('src') ?? PHOTO_CAMERA_STREAM;
-
-/** The ROV only takes photos with camera 1. */
-export const isPhotoCamera = (path: string): boolean => cameraStream(path) === PHOTO_CAMERA_STREAM;
+  splitPath(path)[1].get('src') ?? FIRST_CAMERA_STREAM;
 
 export const isSecondCamera = (path: string): boolean =>
   cameraStream(path) === SECOND_CAMERA_STREAM;
+
+export const SECOND_CAMERA = 2;
+
+/** The camera number the header shows and photos are taken with: 2 for `cam2`, else 1. */
+export const cameraNumber = (path: string): number => (isSecondCamera(path) ? SECOND_CAMERA : 1);
 
 export const withCameraStream = (path: string, stream: string): string => {
   const [base, query] = splitPath(path);
@@ -31,4 +33,4 @@ export const withCameraStream = (path: string, stream: string): string => {
 
 /** Camera 2 from camera 1 and back; any other stream switches to camera 2. */
 export const toggledCameraPath = (path: string): string =>
-  withCameraStream(path, isSecondCamera(path) ? PHOTO_CAMERA_STREAM : SECOND_CAMERA_STREAM);
+  withCameraStream(path, isSecondCamera(path) ? FIRST_CAMERA_STREAM : SECOND_CAMERA_STREAM);

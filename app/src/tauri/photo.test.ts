@@ -15,7 +15,6 @@ vi.mock('@/paraglide/messages', () => ({
   toasts_photo_capture_failed: (): string => 'Could not take photo',
   toasts_photo_needs_video: (): string => 'Open the video first',
   toasts_photo_needs_firmware_update: (): string => 'Update the ROV firmware',
-  toasts_photo_needs_camera_1: (): string => 'Switch to camera 1',
 }));
 vi.mock('@/stores/config', () => ({ configStore: mocks.config }));
 vi.mock('@/stores/capabilities', () => ({
@@ -25,6 +24,7 @@ vi.mock('@/stores/recording', () => ({ recordingStore: mocks.recording }));
 vi.mock('@/tauri/capabilities', () => ({ invokeAction: mocks.invokeAction }));
 vi.mock('@/tauri/core', () => ({ invokeCommand: mocks.invokeCommand }));
 
+import { SECOND_CAMERA } from '@/lib/camera';
 import { photoStore, setPhotoStore } from '@/stores/photo';
 import { takePhoto } from '@/tauri/photo';
 
@@ -47,23 +47,21 @@ describe('taking a photo', () => {
     expect(photoStore.flashCount).toBe(1);
     expect(photoStore.isCapturing).toBe(true);
     return photo.then(() => {
-      expect(mocks.invokeAction).toHaveBeenCalledWith('rov.photo.capture');
+      expect(mocks.invokeAction).toHaveBeenCalledWith('rov.photo.capture', 'press', 1);
       expect(mocks.invokeCommand).toHaveBeenCalledWith('receive_photos', {}, { warnOnly: true });
       expect(photoStore.isCapturing).toBe(false);
       expect(mocks.toast).not.toHaveBeenCalled();
     });
   });
 
-  // Mainboard: photos come from camera 1 only.
-  it('refuses to capture camera 1 while camera 2 is shown', () => {
+  // Mainboard: the ROV takes the photo with the camera the video shows.
+  it('takes the photo with camera 2 while camera 2 is shown', () => {
     mocks.config.webrtcSignalingApiPath = '/api/webrtc?src=cam2';
 
     return takePhoto().then(() => {
-      expect(mocks.invokeAction).not.toHaveBeenCalled();
-      expect(photoStore.flashCount).toBe(0);
-      expect(mocks.toast).toHaveBeenCalledWith(
-        expect.objectContaining({ description: 'Switch to camera 1', type: 'error' }),
-      );
+      expect(mocks.invokeAction).toHaveBeenCalledWith('rov.photo.capture', 'press', SECOND_CAMERA);
+      expect(photoStore.flashCount).toBe(1);
+      expect(mocks.toast).not.toHaveBeenCalled();
     });
   });
 

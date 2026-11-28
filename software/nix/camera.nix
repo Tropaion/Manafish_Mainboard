@@ -10,7 +10,6 @@
   # The firmware sends photo requests here (see rov_firmware/photo.py).
   # systemd creates the directory for go2rtc, which starts the camera.
   photoSocketDirectory = "manafish-camera";
-  photoSocket = "/run/${photoSocketDirectory}/photo.sock";
 
   # rpicam-vid's streaming plus full-resolution photos on request, built
   # against the same rpicam-apps library the stock apps use.
@@ -213,11 +212,10 @@
     # Drop libcamera's start-up INFO lines so rpicam-vid's own error fits.
     export LIBCAMERA_LOG_LEVELS='*:WARN'
 
-    # rov_firmware/photo.py asks one socket for photos, and camerad replaces
-    # any socket file at its path, so only the first camera takes photos.
-    if [ "$CAMERA" = 0 ]; then
-      set -- --photo-socket "${photoSocket}" "$@"
-    fi
+    # Mainboard: one photo socket per camera, because camerad replaces any
+    # socket file at its path. Numbered like rov_firmware/photo.py: photo-1.sock
+    # is camera 1 (index 0, stream cam), photo-2.sock camera 2 (stream cam2).
+    set -- --photo-socket "/run/${photoSocketDirectory}/photo-$((CAMERA + 1)).sock" "$@"
     exec ${lib.getExe camerad} "$@" -o -
   '';
 

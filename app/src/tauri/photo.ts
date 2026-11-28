@@ -1,6 +1,6 @@
 import { toast } from '@manafishrov/ui/toaster';
 
-import { isPhotoCamera } from '@/lib/camera';
+import { cameraNumber } from '@/lib/camera';
 import { logWarn } from '@/lib/log';
 import * as m from '@/paraglide/messages';
 import { capabilityStore } from '@/stores/capabilities';
@@ -24,24 +24,16 @@ const showCaptureError = (description: string): void => {
   toast.create({ title: m.toasts_photo_capture_failed(), description, type: 'error' });
 };
 
-// Mainboard: the ROV only takes photos with camera 1; never capture it unseen.
-const refusesSecondCamera = (): boolean => {
-  if (isPhotoCamera(configStore.webrtcSignalingApiPath)) {
-    return false;
-  }
-  showCaptureError(m.toasts_photo_needs_camera_1());
-  return true;
-};
-
 /*
  * Asks the ROV for a full-resolution photo. The video freezes while the camera
  * switches mode, so a white flash marks the freeze as the shutter. Once the ROV
  * has the frame, the photo receiver downloads the JPEG and RAW in the
  * background and reports progress with its own toast.
+ *
+ * Mainboard: the photo comes from the camera the video shows (1 or 2).
  */
 export const takePhoto = (): Promise<void> => {
-  // Mainboard: refusesSecondCamera() added.
-  if (photoStore.isCapturing || refusesSecondCamera()) {
+  if (photoStore.isCapturing) {
     return Promise.resolve();
   }
   if (!recordingStore.webrtcConnected) {
@@ -53,7 +45,8 @@ export const takePhoto = (): Promise<void> => {
     return Promise.resolve();
   }
   setPhotoStore({ isCapturing: true, flashCount: photoStore.flashCount + 1 });
-  return invokeAction(PHOTO_ACTION)
+  // Mainboard: the shown camera's number added.
+  return invokeAction(PHOTO_ACTION, 'press', cameraNumber(configStore.webrtcSignalingApiPath))
     .then(() => invokeCommand<null>('receive_photos', {}, { warnOnly: true }))
     .then(ignoreResult)
     .catch((error: unknown) => {

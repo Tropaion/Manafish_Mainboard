@@ -9,7 +9,7 @@ import {
 import { createMemo, type JSXElement } from 'solid-js';
 import SwitchVideoIcon from '~icons/material-symbols/switch-video';
 
-import { isSecondCamera, toggledCameraPath } from '@/lib/camera';
+import { cameraNumber, isSecondCamera, toggledCameraPath } from '@/lib/camera';
 import { logError } from '@/lib/log';
 import * as m from '@/paraglide/messages';
 import { configStore, setConfig } from '@/stores/config';
@@ -57,7 +57,7 @@ const CameraButton = (): JSXElement => {
             onClick={switchCamera}
           >
             <SwitchVideoIcon />
-            <span class='tabular-nums'>{secondCamera() ? '2' : '1'}</span>
+            <span class='tabular-nums'>{cameraNumber(configStore.webrtcSignalingApiPath)}</span>
           </Button>
         )}
       />

@@ -34,7 +34,12 @@ def test_upstream_header_overlays_are_the_checked_ones():
     assert "spi1" not in sensors
 
 
-def test_only_camera_zero_serves_photos():
+def test_each_camera_serves_photos_on_its_own_socket():
+    """camerad replaces any socket file at its path, so the two camera
+    processes need one socket each; photo.photo_socket() asks the same paths."""
     launcher = (NIX / "camera.nix").read_text()
 
-    assert re.search(r'if \[ "\$CAMERA" = 0 \]; then\s*set -- --photo-socket', launcher)
+    assert re.search(
+        r'\n\s*set -- --photo-socket "/run/\$\{photoSocketDirectory\}/photo-\$\(\(CAMERA \+ 1\)\)\.sock" "\$@"\n',
+        launcher,
+    )

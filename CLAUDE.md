@@ -31,6 +31,8 @@ skipping) until a `firmware-v1.0.4-mb.2` release. `app/` follows upstream app
 1.1.0 (`5f2f879`), ported to the mainboard: camera 1/2 switch, eMMC flashing
 over rpiboot, the RP2354A as the only MCU board, mainboard readings in the
 overlay, releases and updates from this repo. It has not run against a board.
+Not yet on a device: photos from both cameras (a socket per camera), the
+`rov.deviceInfo.imageVersion` report and `software/scripts/update-rov.sh`.
 
 ## Owner rules
 
@@ -106,7 +108,12 @@ cargo fmt --check && cargo clippy --all-targets --all-features -- -D warnings &&
   then restart the service (device `sudo`, so Claude runs it):
   `ssh pi@10.10.10.10 'echo manafish | sudo -S -p "" systemctl restart manafish-firmware'`,
   and follow it with `ssh pi@10.10.10.10 'journalctl -fu manafish-firmware'`.
-  New Python dependencies need an image rebuild.
+  New Python dependencies need an image rebuild, and so does a change that
+  needs a matching Nix change.
+- NixOS over the tether, without reflashing: run (don't source)
+  `software/scripts/update-rov.sh` from a committed tree; `--rev REV` deploys
+  another commit, `--rollback` returns to the previous generation. It asks before switching, then for the device sudo password
+  (`manafish`). A service restart resets the MCU and switches ESC power off.
 
 ## Nix gotchas
 
@@ -154,9 +161,13 @@ Upstream version strings are never edited.
   `FirmwareReleaseManifest`) and a minisign `.minisig` for each. The secret
   `SOFTWARE_SIGNING_KEY` holds the unencrypted minisign key (`minisign -G -W`);
   its public key must be `SIGNING_PUBLIC_KEY` in
-  `app/src-tauri/src/constants.rs`, or the app rejects the image. The service
-  still reports the pyproject version, so the app compares images by upstream
-  version only: it cannot tell `-mb.1` from `-mb.2` on a device.
+  `app/src-tauri/src/constants.rs`, or the app rejects the image. Before
+  tagging, set `software/src/rov_firmware/mainboard_release` to N in the
+  commit you tag (a new pyproject version starts again at 1);
+  `software/scripts/check-release-tag.sh <tag>` (the workflow runs it)
+  refuses a mismatch. The ROV reports `<pyproject>-mb.<N>` as
+  `rov.deviceInfo.imageVersion` and the app compares it in full;
+  `firmwareVersion` stays upstream's.
 - App: `app-v<tauri.conf.json version>-mb.N`, e.g. `app-v1.1.0-mb.1`. Never
   write `-mb` into `tauri.conf.json`, `Cargo.toml` or `package.json`. The tag
   runs `.github/workflows/app-release.yml`, which builds with
@@ -213,8 +224,14 @@ git subtree pull --prefix=app --squash upstream-app main -m "Update app/ to mana
   `software/pyproject.toml`, `software/uv.lock`, `software/src/tools/__init__.py`
   and `software/src/tools/test_packages_available.py`; `"$@"` in the tools
   wrapper of `software/nix/firmware.nix` (no test guards it); the 1280x960 /
-  4500000 fallbacks and the `--photo-socket` guard for camera index 0 in
-  `software/nix/camera.nix`. The other Phase 4 edits to upstream files under
+  4500000 fallbacks and the per-camera
+  `--photo-socket ".../photo-$((CAMERA + 1)).sock"` line in
+  `software/nix/camera.nix` (`test_board_nix.py` guards it); the
+  `image_version` field in `software/src/rov_firmware/models/system.py`, the
+  camera argument in `photo.py` and `custom_actions/sdk.py`, the `mallopt` line
+  in `software/camera/manafish_camerad.cpp`, and the `imageVersion` sample in
+  `software/tests/conftest.py` and `software/tests/fixtures/capability-catalog.json`.
+  The other Phase 4 edits to upstream files under
   `software/src` and `software/tests` are listed in wiki 8.9 and guarded by the
   pytest gate (`test_camera_launcher_fallbacks_match_defaults` only keeps the
   camera.nix fallbacks equal to the `Camera()` defaults, which must stay
@@ -227,14 +244,19 @@ git subtree pull --prefix=app --squash upstream-app main -m "Update app/ to mana
   metainfo file names, updater `pubkey` and `endpoints` (`productName` stays
   upstream's "Manafish"); the metainfo rename to `io.github.tropaion.manafish-mainboard.metainfo.xml` (also
   in `app/scripts/validate-release-version.py` and its test); the mainboard
-  strings in `app/messages/en-gb.json`. Never edit upstream's `version`
-  fields.
+  strings in `app/messages/en-gb.json`; the `imageVersion` sample in
+  `app/src/stores/fixtures/capabilityCatalog.json`. Never edit upstream's
+  `version` fields.
 - `software/nix/board.nix` overrides upstream's `sensors.nix`/`system.nix` with
   `mkForce` (SPI0 off: GPIO8/11 are the RP2354A's SWD lines; I2C at 400 kHz;
   `core_freq_min` off; `enable_uart` 0). `software/tests/test_board_nix.py`
   checks these lines and the list of upstream overlays; if a pull changes
   `sensors.nix`, check its pins against the netlist and grep `config-generated`
   (wiki 7.2) for `spi`, `i2c_arm_baudrate=400000` and `enable_uart=0`.
+- If a `software/` pull changes the pyproject version, set
+  `software/src/rov_firmware/mainboard_release` to 1 in the merge commit;
+  otherwise images built from `main` report a release that doesn't exist and
+  the app hides the real one.
 - Then run the quality gates of every pulled folder. Read removed upstream
   files with `git show upstream-mcu/main:<path>`,
   `git show upstream-software/main:<path>` or `git show upstream-app/main:<path>`.

@@ -39,7 +39,9 @@ def rov_state(monkeypatch, tmp_path):
     state.rov_config = RovConfig()
     state.system_health = SystemHealth()
     state.system_status = SystemStatus()
-    state.device_info = DeviceInfo()
+    # Mainboard: a fixed image release keeps capability-catalog.json independent
+    # of pyproject.toml and the mainboard_release counter.
+    state.device_info = DeviceInfo(image_version="0.0.0-mb.1")
     state.esc_firmware_update = EscFirmwareUpdate()
     state.imu = ImuData()
     state.pressure = PressureData()

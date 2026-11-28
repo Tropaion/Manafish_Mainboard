@@ -444,6 +444,14 @@ jobs:
           path: dist
           merge-multiple: true
 
+      # An artifact uploaded from several folders (bundle/deb, bundle/appimage)
+      # keeps them as subfolders.
+      - name: Flatten the bundles
+        working-directory: dist
+        run: |
+          find . -mindepth 2 -type f -exec mv -t . {} +
+          find . -mindepth 1 -type d -empty -delete
+
       # By hand, not with tauri-action: that would build and publish per
       # runner, but one release collects the bundles of both runners.
       - name: Write the updater manifest

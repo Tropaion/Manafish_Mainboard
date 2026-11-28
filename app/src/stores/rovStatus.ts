@@ -22,6 +22,8 @@ type DeviceInfo = {
   mcuFirmwareVersionStatus: 'querying' | 'reported' | 'notReported';
   escFirmwareVersions: EscFirmwareVersions;
   escFirmwareVersionStatus: 'discovering' | 'reported' | 'notReported';
+  // Mainboard: the exact image release (1.2.0-mb.1); older images leave it out.
+  imageVersion?: string | null | undefined;
 };
 
 type EscFirmwareUpdate = {

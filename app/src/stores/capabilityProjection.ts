@@ -70,6 +70,8 @@ const statusSchema = z.object({
       nullableString,
     ]),
     escFirmwareVersionStatus: z.enum(['discovering', 'reported', 'notReported']),
+    // Mainboard: absent on images before the exact image release was reported.
+    imageVersion: nullableString.optional(),
   }),
   escFirmwareUpdate: z.object({
     active: z.boolean(),

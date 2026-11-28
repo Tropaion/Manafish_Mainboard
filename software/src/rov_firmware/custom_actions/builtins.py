@@ -68,6 +68,8 @@ ACTION_DEFINITIONS = [
     ("attitude.set", "Set desired attitude", "numberArray"),
     ("thrusterTest.start", "Start thruster test", "number"),
     ("thrusterTest.cancel", "Cancel thruster test", "number"),
+    # Mainboard: still inputType "none", so overlay buttons and key bindings
+    # keep working; the app adds an optional camera number (1 or 2).
     ("photo.capture", "Take photo", "none"),
     # Mainboard ESC power switch. Two no-input actions, because upstream's app
     # offers overlay buttons only for inputType "none" and binds no keys to
@@ -157,7 +159,9 @@ async def _invoke_special(state: RovState, identifier: str, value: object) -> No
         await handle_cancel_thruster_test(state, ThrusterTest(cast(int, value)))
     elif identifier == "rov.photo.capture":
         # Resolves once the frame is taken; the app then downloads the files.
-        await capture_photo()
+        # Mainboard: no value (upstream's request) means camera 1;
+        # capture_photo refuses anything but 1 or 2.
+        await capture_photo(1 if value is None else cast(int, value))
     elif identifier in {"rov.escPower.on", "rov.escPower.off"}:
         await _set_esc_power(state, on=identifier == "rov.escPower.on")
 

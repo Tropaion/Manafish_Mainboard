@@ -32,6 +32,7 @@
 #include <vector>
 
 #include <fcntl.h>
+#include <malloc.h>
 #include <sys/resource.h>
 #include <sys/socket.h>
 #include <sys/un.h>
@@ -494,6 +495,10 @@ static std::optional<std::string> take_option(int &argc, char *argv[], std::stri
 
 int main(int argc, char *argv[])
 {
+	// Mainboard: a fixed mmap threshold stops glibc from raising it after the
+	// first freed photo, so the ~40 MB photo copies stay mmapped and go back to
+	// the OS when freed instead of staying in the heap while both cameras stream.
+	mallopt(M_MMAP_THRESHOLD, 1 << 20);
 	try
 	{
 		std::string photo_socket = take_option(argc, argv, "--photo-socket").value_or("");

@@ -41,37 +41,8 @@ jobs:
         id: version
         env:
           TAG: ${{ github.ref_name }}
-        run: |
-          set -euo pipefail
-          declared_version="$(sed -nE 's/^version = "([^"]+)"$/\1/p' pyproject.toml | head -n 1)"
-          if [[ "$declared_version" == *-mb* ]]; then
-            echo "::error::software/pyproject.toml must keep upstream's version, not $declared_version"
-            exit 1
-          fi
-          # Upstream's SemVer and release-candidate checks on the base version.
-          if [[ ! "$declared_version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z]+([.-][0-9A-Za-z]+)*)?$ ]]; then
-            echo "::error::software/pyproject.toml version is not SemVer: $declared_version"
-            exit 1
-          fi
-          if [[ "${declared_version,,}" == *-rc* ]] && [[ ! "$declared_version" =~ -rc\.[1-9][0-9]*$ ]]; then
-            echo "::error::Release candidates must use X.Y.Z-rc.N: $declared_version"
-            exit 1
-          fi
-          if [[ ! "$TAG" =~ ^software-v(.+)-mb\.([1-9][0-9]*)$ ]] || [[ "${BASH_REMATCH[1]}" != "$declared_version" ]]; then
-            echo "::error::Release tag must be software-v${declared_version}-mb.N: $TAG"
-            exit 1
-          fi
-          # A trailing -mb.N alone is a stable release; other pre-release
-          # identifiers (1.2.0-rc.3-mb.1) make it a prerelease.
-          if [[ "$declared_version" == *-* ]]; then
-            prerelease=true
-          else
-            prerelease=false
-          fi
-          {
-            echo "version=${TAG#software-v}"
-            echo "prerelease=$prerelease"
-          } >> "$GITHUB_OUTPUT"
+        # The checks live in a script so tests/test_image_version.py runs them.
+        run: scripts/check-release-tag.sh "$TAG" >> "$GITHUB_OUTPUT"
 
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@9383ce2bf08796b65508822f5982f49151badc4e # main

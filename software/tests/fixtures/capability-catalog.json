@@ -738,7 +738,8 @@
           null,
           null
         ],
-        "escFirmwareVersionStatus": "discovering"
+        "escFirmwareVersionStatus": "discovering",
+        "imageVersion": "0.0.0-mb.1"
       },
       "sequence": 23,
       "timestamp": 0,

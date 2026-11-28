@@ -361,7 +361,10 @@ a 22-to-15 cable.
 | 5 | Scope CM5_3.3V with both streaming | record the droop | |
 | 6 | While `cam` plays: take a photo from the app (custom action `rov.photo.capture`) | the photo appears in the app (downloaded from `:9001`, then gone from `~/.local/share/manafish/photo_outbox`); record how long the stream freezes | |
 | 7 | Play `rtsp://10.10.10.10:8554/cam` and `rtsp://10.10.10.10:8554/cam2` (for example `nix shell nixpkgs#ffmpeg -c ffplay ...` on the workstation) | both play | |
-| 8 | Take a photo while only `cam2` plays | fails with "The camera is not streaming; open the video first": only camera index 0 takes photos (`--photo-socket`, [08](docs/wiki/08-Crosscutting-Concepts.md), 8.11) | |
+| 8 | Show camera 2 in the app (only `cam2` plays) and take a photo | the photo arrives at full resolution from camera 2 (`photo-2.sock`, [08](docs/wiki/08-Crosscutting-Concepts.md), 8.11); record how long `cam2` freezes | |
+| 9 | Show camera 1 and press the shutter again right after a photo | refused: "The previous photo is still in progress"; the next press after the save works | |
+| 10 | After five photos: `ps -o rss,cmd -C manafish-camerad` | record the RSS per camerad; it does not grow from photo to photo | |
+| 11 | `grep -i cma /proc/meminfo` with both streams open (one in the app, the other at `http://10.10.10.10:1984`), then take a photo from each camera | record CmaFree; both photos arrive and neither stream drops | |
 
 Camera order and encoder load: [08](docs/wiki/08-Crosscutting-Concepts.md), 8.11.
 
@@ -520,6 +523,7 @@ Still open on the CM5 IO Board. Flashing it: [07](docs/wiki/07-Deployment-View.m
 |---|---|---|
 | EEPROM update rehearsal | The EEPROM steps of [07](docs/wiki/07-Deployment-View.md) 7.3, with the IO Board's jumpers: J2 pins 1-2 fitted (`nRPIBOOT`), J2 pins 3-4 (`EEPROM_nWP`) open, USB-C J11 to the workstation. Then remove the jumper and boot the image | `vcgencmd bootloader_config` shows the three settings. Record `vcgencmd bootloader_version` before (2026/05/11 on the owner's unit) and after. Optional: `systemctl poweroff`, then the header's 3.3 V pin reads 0 V |
 | GPIO24/25 scope (QR-5) | Wire 4.7 kΩ from GPIO24 (header pin 18) to 3V3 and 10 kΩ from GPIO25 (pin 22) to 3V3. Scope both through power-up and boot, 10 cold boots | Never low before the service starts. The service's first-boot flash drives both lines low up to 3 times per run (`MCU_FIRST_BOOT_FLASH_ATTEMPTS`), each after 5 more failed lookups, because no MCU answers on the IO Board (6.2); each attempt logs "MCU not found after 5 attempts" and marks that intended pulse. With the pull-ups wired, `gpio.mcu_lines` PASSes |
+| Tether update | Commit, then `software/scripts/update-rov.sh` from the repo root on the workstation (direct cable). Then `software/scripts/update-rov.sh --rollback`, and power-cycle after each | Each switch completes and the board boots that generation after the power cycle; `config.json` kept; the app's firmware card shows `v<pyproject>-mb.<N>` from `mainboard_release` (also on a fresh image) |
 | Pico 2 rehearsal (optional, plan open question 6) | Buy a Pico 2 (about €5). Wire GPIO24 → 330 Ω → RUN and GPIO25 → 1 kΩ → QSPI_SS (not a header pin; find its pad in the Pico 2 datasheet), GND to GND, its USB to the IO Board. Keep the QR-5 pull-ups | The service flashes the bundled UF2 through hardware BOOTSEL; then `usb.mcu` PASS ("Manafish Mainboard", `/dev/manafish-mcu`); `tools mcu-reset` and `tools mcu-recover` work; `mainboard_bringup.py info` shows "ESC power"; `esc on`/`off`/`watch` show the B11 timing on Pico 2 GP14. `control_smoke.py` stops with "IMU is not healthy" (no BMI270) |
 
 ## 6. Record sheet
@@ -596,7 +600,10 @@ Copy this section once per board.
 | B8 | CM5_3.3V droop | record | | mV | | |
 | B8 | Photo from `cam`, stream freeze | arrives / record | | s | | |
 | B8 | RTSP `cam` and `cam2` on :8554 | both play | | | | |
-| B8 | Photo with only `cam2` playing | error | | | | |
+| B8 | Photo from `cam2` alone, stream freeze | arrives / record | | s | | |
+| B8 | Second press while saving | refused | | | | |
+| B8 | camerad RSS after 5 photos | record, no growth | | MB | | |
+| B8 | CmaFree, both streams; photo from each | record / both arrive | | kB | | |
 | B9 | iperf3 without PoE, each way | record | | Mbit/s | | |
 | B9 | Boots from PoE (Type 4) | yes | | | | |
 | B9 | Type 4: GPIO6 / GPIO12 | low / low | | | | |

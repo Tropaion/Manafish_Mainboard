@@ -2,6 +2,7 @@ import asyncio
 import json
 from pathlib import Path
 import time
+from typing import Any, cast
 import urllib.error
 import urllib.request
 
@@ -27,6 +28,8 @@ class FakeCamera:
         self.replies = replies
         self.save_delay = save_delay
         self.requests = []
+        # Mainboard: which camera's socket each request went to.
+        self.cameras = []
         self.server = None
 
     async def handle(self, reader, writer):
@@ -50,8 +53,9 @@ class FakeCamera:
         self.server.close()
         await self.server.wait_closed()
 
-    def connect(self):
+    def connect(self, camera):
         assert self.server is not None
+        self.cameras.append(camera)
         port = self.server.sockets[0].getsockname()[1]
         return asyncio.open_connection("127.0.0.1", port)
 
@@ -122,14 +126,93 @@ def test_save_failure_is_reported_in_the_outbox(monkeypatch):
     assert photo._outbox.status() == ([], {photo_id: "Failed to write photo"})
 
 
+def test_interrupted_save_does_not_block_the_next_photo(monkeypatch):
+    camera = FakeCamera(save_delay=5)
+
+    async def scenario():
+        photo_id = await photo.capture_photo()
+        await asyncio.sleep(0.05)  # let the watcher start waiting for the save
+        for task in list(photo._outbox._tasks):
+            task.cancel()
+        await settle()
+        return photo_id
+
+    photo_id = run_with_camera(monkeypatch, camera, scenario)
+
+    assert photo._outbox.status() == (
+        [],
+        {photo_id: "Saving the photo was interrupted"},
+    )
+    assert photo._outbox.reserve(photo.outbox_directory())
+
+
 def test_missing_stream_is_reported(monkeypatch):
-    async def no_camera():
-        raise FileNotFoundError(photo.PHOTO_SOCKET)
+    async def no_camera(camera):
+        raise FileNotFoundError(photo.photo_socket(camera))
 
     monkeypatch.setattr(photo, "_open_camera", no_camera)
 
     with pytest.raises(photo.PhotoError, match="not streaming"):
         asyncio.run(photo.capture_photo())
+    # Mainboard: the failed capture frees the outbox for the next photo.
+    assert photo._outbox.reserve(photo.outbox_directory())
+
+
+# Mainboard: one photo socket per camera, matching camera.nix.
+def test_each_camera_has_its_own_photo_socket():
+    assert photo.photo_socket(1) == Path("/run/manafish-camera/photo-1.sock")
+    assert photo.photo_socket(2) == Path("/run/manafish-camera/photo-2.sock")
+
+
+def test_capture_asks_the_selected_camera(monkeypatch):
+    camera = FakeCamera()
+
+    async def scenario():
+        await photo.capture_photo(2)
+        await settle()
+        await photo.capture_photo()
+        await settle()
+        # A custom action's number input arrives as a float.
+        await photo.capture_photo(cast(Any, 2.0))
+        await settle()
+
+    run_with_camera(monkeypatch, camera, scenario)
+
+    assert camera.cameras == [2, 1, 2]
+    assert all(type(number) is int for number in camera.cameras)
+
+
+def test_unknown_camera_is_refused(monkeypatch):
+    camera = FakeCamera()
+
+    for value in (3, 0, 2.5):
+        with pytest.raises(photo.PhotoError, match="no camera"):
+            run_with_camera(
+                monkeypatch, camera, lambda v=value: photo.capture_photo(cast(Any, v))
+            )
+    assert camera.requests == []
+
+
+def test_one_photo_at_a_time_across_cameras(monkeypatch):
+    """Two full-resolution photos must never be in memory at once."""
+    camera = FakeCamera(save_delay=0.2)
+
+    async def scenario():
+        first = asyncio.create_task(photo.capture_photo(1))
+        async with asyncio.timeout(2):
+            while not photo._outbox._capturing:
+                await asyncio.sleep(0)
+        with pytest.raises(photo.PhotoError, match="still in progress"):
+            await photo.capture_photo(2)
+        await first
+        with pytest.raises(photo.PhotoError, match="still in progress"):
+            await photo.capture_photo(2)
+        await settle()
+        return await photo.capture_photo(2)
+
+    run_with_camera(monkeypatch, camera, scenario)
+
+    assert camera.cameras == [1, 2]
 
 
 def test_full_sd_card_is_refused_before_contacting_the_camera(monkeypatch):
@@ -220,8 +303,8 @@ def test_downloads_are_paced(transfer):
 def test_builtin_action_takes_a_photo(monkeypatch, rov_state):
     calls = []
 
-    async def capture():
-        calls.append(True)
+    async def capture(camera):
+        calls.append(camera)
         return "photo_1"
 
     monkeypatch.setattr(builtins, "capture_photo", capture)
@@ -229,19 +312,37 @@ def test_builtin_action_takes_a_photo(monkeypatch, rov_state):
 
     asyncio.run(builtins.invoke(rov_state, "rov.photo.capture", None))
 
-    assert calls == [True]
+    assert calls == [1]
+
+
+# Mainboard: the app adds the shown camera; upstream's request means camera 1.
+def test_builtin_action_takes_the_requested_camera(monkeypatch, rov_state):
+    calls = []
+
+    async def capture(camera):
+        calls.append(camera)
+        return "photo_1"
+
+    monkeypatch.setattr(builtins, "capture_photo", capture)
+    action = {action.id: action for action in builtins.actions()}["rov.photo.capture"]
+    assert action.input_type == "none"
+
+    asyncio.run(builtins.invoke(rov_state, "rov.photo.capture", 2))
+    asyncio.run(builtins.invoke(rov_state, "rov.photo.capture", 1.0))
+    assert calls == [2, 1.0]
 
 
 def test_custom_actions_can_take_photos(monkeypatch, rov_state, tmp_path):
     calls = []
 
-    async def capture():
-        calls.append(True)
+    async def capture(camera):
+        calls.append(camera)
         return "photo_1"
 
     monkeypatch.setattr("rov_firmware.custom_actions.sdk.capture_photo", capture)
     context = Context(rov_state, lambda *_: None, CsvStore(tmp_path / "csv"), "camera")
 
     asyncio.run(context.take_photo())
+    asyncio.run(context.take_photo(camera=2))
 
-    assert calls == [True]
+    assert calls == [1, 2]

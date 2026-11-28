@@ -121,16 +121,19 @@ class Context:
         )
         await asyncio.sleep(0)
 
-    async def take_photo(self) -> None:
+    async def take_photo(self, camera: int = 1) -> None:
         """Take a full-resolution 4056x3040 photo (JPEG + RAW .dng) with the video camera.
 
         Returns once the frame is taken; the video freezes for the mode switch,
         about 1.5 seconds. The app downloads the photo into its photo folder.
         Raises PhotoError when the video is not open, a photo is already being
         taken, or the camera fails.
+
+        Mainboard: ``camera`` is 1 or 2; that camera's video must be open, and
+        only one photo is taken or saved at a time.
         """
         self._require_active()
-        await capture_photo()
+        await capture_photo(camera)
 
     async def log(self, message: str) -> None:
         """Send an custom action-labelled message to the app's firmware debug log."""

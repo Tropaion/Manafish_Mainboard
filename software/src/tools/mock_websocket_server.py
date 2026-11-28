@@ -18,6 +18,7 @@ from websockets import ServerConnection
 
 from rov_firmware.custom_actions.api import dispatch
 from rov_firmware.custom_actions.runtime import STATUS_PERIOD, CustomActionRuntime
+from rov_firmware.image_version import IMAGE_VERSION
 from rov_firmware.models.config import CURRENT_FIRMWARE_VERSION, RovConfig
 from rov_firmware.rov_state import RovState
 from tools.mock_esc_firmware import MockEscFirmware
@@ -207,6 +208,8 @@ def _status_readings(current_time: float) -> dict[str, Any]:
             "mcuFirmwareVersionStatus": "reported",
             "escFirmwareVersions": esc_versions,
             "escFirmwareVersionStatus": "reported",
+            # Mainboard: the exact image release (see rov_firmware/image_version.py).
+            "imageVersion": IMAGE_VERSION,
         },
         "escFirmwareUpdate": esc_update,
     }

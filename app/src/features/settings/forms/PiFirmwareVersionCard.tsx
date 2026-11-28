@@ -10,6 +10,7 @@ import { isNewerVersion, newestVersion } from '@/lib/version';
 import * as m from '@/paraglide/messages';
 import { configStore } from '@/stores/config';
 import { rovConfigStore } from '@/stores/rovConfig';
+import { rovStatusStore } from '@/stores/rovStatus';
 import { VersionsStatus, sdFlashStore } from '@/stores/sdFlash';
 import { loadFirmwareVersions } from '@/tauri';
 
@@ -28,10 +29,14 @@ const newerVersionAvailable = (): string | undefined => {
       .filter((entry) => !entry.prerelease && (anyFirmware || isVerifiedPair(app, entry.version)))
       .map((entry) => entry.version),
   );
-  // Mainboard: the ROV reports its upstream version (no -mb.N), so compare upstream versions.
+  // Mainboard: compare the exact image release (1.2.0-mb.1) when the ROV reports it.
+  // Older images report only their upstream version (no -mb.N).
+  const { imageVersion } = rovStatusStore.deviceInfo;
   if (
     latestStable === UNSET ||
-    !isNewerVersion(releaseVersion(latestStable), releaseVersion(installed))
+    !(typeof imageVersion === 'string'
+      ? isNewerVersion(latestStable, imageVersion)
+      : isNewerVersion(releaseVersion(latestStable), releaseVersion(installed)))
   ) {
     return;
   }
@@ -54,7 +59,10 @@ export const PiFirmwareVersionCard: Component = () => {
         <CardDescription>{m.general_rov_settings_firmware_version_description()}</CardDescription>
       </CardHeader>
       <CardContent class='flex flex-col gap-3'>
-        <VersionBadge version={rovConfigStore.firmwareVersion} />
+        {/* Mainboard: the exact image release (1.2.0-mb.1) when the ROV reports it. */}
+        <VersionBadge
+          version={rovStatusStore.deviceInfo.imageVersion ?? rovConfigStore.firmwareVersion}
+        />
         <Show when={latestNewer()}>
           {(version) => (
             <p class='text-sm text-muted-foreground'>

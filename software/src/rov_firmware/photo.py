@@ -6,6 +6,10 @@ single frame and straight back to video, so the live video only freezes for
 the mode switch. The process then saves a JPEG and a RAW .dng in the
 background.
 
+Mainboard: each camera's stream process has its own socket, and only one photo
+is captured or saved at a time, so the CM5 never holds two full-resolution
+photos in memory.
+
 Finished photos wait in an outbox on the SD card only until the app has
 downloaded them: the app lists the outbox over HTTP, downloads each file and
 then deletes the photo. Downloads use their own connection, so they never
@@ -29,7 +33,9 @@ from typing import cast, override
 from .log import log_error, log_info, log_warn
 
 
-PHOTO_SOCKET = Path("/run/manafish-camera/photo.sock")
+# Mainboard: one socket per camera, see photo_socket().
+PHOTO_SOCKET_DIRECTORY = Path("/run/manafish-camera")
+CAMERAS = (1, 2)
 TRANSFER_PORT = 9001
 TRANSFER_BYTES_PER_SECOND = 5_000_000
 TRANSFER_CHUNK_BYTES = 64 * 1024
@@ -52,10 +58,33 @@ class _Outbox:
 
     def __init__(self) -> None:
         self._lock = threading.Lock()
+        # Mainboard: a capture is in progress (one photo at a time, see reserve()).
+        self._capturing = False
         self._saving: set[str] = set()
         self._failed: dict[str, str] = {}
         # Keep save watchers referenced until they finish.
         self._tasks: set[asyncio.Task[None]] = set()
+
+    def reserve(self, directory: Path) -> Path:
+        """Mainboard: claim the next photo name unless a photo is still in progress.
+
+        One photo at a time across both cameras: each capture briefly needs
+        full-resolution camera buffers and each save ~45 MB of RAM.
+
+        Raises:
+            PhotoError: Another photo is still being taken or saved.
+        """
+        with self._lock:
+            if self._capturing or self._saving:
+                msg = "The previous photo is still in progress"
+                raise PhotoError(msg)
+            self._capturing = True
+            return _new_photo_base(directory)
+
+    def release(self) -> None:
+        """Mainboard: end the capture; a started save keeps the outbox busy."""
+        with self._lock:
+            self._capturing = False
 
     def start(self, photo_id: str, task: asyncio.Task[None]) -> None:
         with self._lock:
@@ -102,8 +131,15 @@ def _new_photo_base(directory: Path) -> Path:
     return base
 
 
-async def _open_camera() -> tuple[asyncio.StreamReader, asyncio.StreamWriter]:
-    return await asyncio.open_unix_connection(str(PHOTO_SOCKET))
+def photo_socket(camera: int) -> Path:
+    """Mainboard: camera 1 (go2rtc ``cam``) or 2 (``cam2``), as camera.nix names them."""
+    return PHOTO_SOCKET_DIRECTORY / f"photo-{camera}.sock"
+
+
+async def _open_camera(
+    camera: int,
+) -> tuple[asyncio.StreamReader, asyncio.StreamWriter]:
+    return await asyncio.open_unix_connection(str(photo_socket(camera)))
 
 
 async def _read_reply(reader: asyncio.StreamReader, timeout: float) -> str:
@@ -127,45 +163,66 @@ async def _await_saved(
     photo_id: str, reader: asyncio.StreamReader, writer: asyncio.StreamWriter
 ) -> None:
     """Move a captured photo from saving to ready (or failed) in the outbox."""
-    error = None
+    # Mainboard: an interrupted watcher still finishes the photo (as failed),
+    # because a photo left "saving" blocks the next capture on both cameras.
+    error: str | None = "Saving the photo was interrupted"
     try:
         reply = await _read_reply(reader, SAVE_TIMEOUT)
-        if not reply.startswith("saved "):
-            error = f"Unexpected camera reply: {reply}"
+        error = (
+            None if reply.startswith("saved ") else f"Unexpected camera reply: {reply}"
+        )
     except TimeoutError:
         error = "The camera did not finish saving the photo"
     except PhotoError as failure:
         error = str(failure)
     finally:
-        await _close(writer)
-        _outbox.finish(photo_id, error)
+        try:
+            await _close(writer)
+        finally:
+            _outbox.finish(photo_id, error)
     if error is None:
         log_info(f"Photo {photo_id} is ready for the app")
     else:
         log_error(f"Photo {photo_id} could not be saved: {error}")
 
 
-async def capture_photo() -> str:
+async def capture_photo(camera: int = 1) -> str:
     """Take one full-resolution photo and return its ID once the frame is taken.
 
     The video runs again when this returns; the files are written in the
     background and appear in the outbox shortly after.
 
+    Mainboard: ``camera`` is 1 or 2, as the app's camera switch numbers them;
+    a JSON number such as 2.0 counts.
+
     Raises:
-        PhotoError: The camera is not streaming, is busy, or failed.
+        PhotoError: No such camera, or the camera is not streaming, is busy,
+            or failed.
     """
+    if camera not in CAMERAS:
+        msg = f"There is no camera {camera!r}; use camera 1 or 2"
+        raise PhotoError(msg)
     directory = outbox_directory()
     await asyncio.to_thread(directory.mkdir, parents=True, exist_ok=True)
     free = (await asyncio.to_thread(shutil.disk_usage, directory)).free
     if free < MIN_FREE_BYTES:
         msg = f"Only {free // (1024 * 1024)} MB free on the ROV's SD card"
         raise PhotoError(msg)
-    base = _new_photo_base(directory)
+    base = _outbox.reserve(directory)
     try:
-        reader, writer = await asyncio.wait_for(_open_camera(), CONNECT_TIMEOUT)
+        photo_id = await _request_capture(int(camera), base)
+    finally:
+        _outbox.release()
+    return photo_id
+
+
+async def _request_capture(camera: int, base: Path) -> str:
+    """Ask the camera for the frame and hand the save over to the outbox."""
+    try:
+        reader, writer = await asyncio.wait_for(_open_camera(camera), CONNECT_TIMEOUT)
     except (OSError, TimeoutError) as error:
         # go2rtc only runs the camera while someone watches the video.
-        msg = "The camera is not streaming; open the video first"
+        msg = f"Camera {camera} is not streaming; open its video first"
         raise PhotoError(msg) from error
     try:
         writer.write(f"{base}\n".encode())

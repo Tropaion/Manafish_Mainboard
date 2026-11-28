@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  cameraNumber,
   cameraStream,
-  isPhotoCamera,
   isSecondCamera,
+  SECOND_CAMERA,
   toggledCameraPath,
   withCameraStream,
 } from './camera';
@@ -16,10 +17,12 @@ describe('mainboard camera selection', () => {
     expect(cameraStream('/api/webrtc')).toBe('cam');
   });
 
-  it('only takes photos with camera 1', () => {
-    expect(isPhotoCamera('/api/webrtc?src=cam')).toBe(true);
-    expect(isPhotoCamera('/api/webrtc?src=cam2')).toBe(false);
+  it('numbers the cameras as the header shows them', () => {
+    expect(cameraNumber('/api/webrtc?src=cam')).toBe(1);
+    expect(cameraNumber('/api/webrtc?src=cam2')).toBe(SECOND_CAMERA);
+    expect(cameraNumber('/api/webrtc')).toBe(1);
     expect(isSecondCamera('/api/webrtc?src=cam2')).toBe(true);
+    expect(isSecondCamera('/api/webrtc?src=cam')).toBe(false);
   });
 
   it('switches between camera 1 and camera 2 and keeps other parameters', () => {

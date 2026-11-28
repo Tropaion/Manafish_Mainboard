@@ -5,6 +5,7 @@ from enum import StrEnum
 from pydantic import BaseModel, Field
 
 from ..constants import NUM_MOTORS
+from ..image_version import IMAGE_VERSION
 from .base import CamelCaseModel
 
 
@@ -25,6 +26,9 @@ class DeviceInfo(CamelCaseModel):
         default_factory=lambda: [None] * NUM_MOTORS
     )
     esc_firmware_version_status: str = "discovering"
+    # Mainboard: the exact image release (1.2.0-mb.1), None without a valid
+    # mainboard_release file. firmware_version in the config stays upstream's.
+    image_version: str | None = IMAGE_VERSION
 
 
 class EscFirmwareUpdateStage(StrEnum):
