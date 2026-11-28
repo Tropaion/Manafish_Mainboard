@@ -1,0 +1,143 @@
+import type { GamepadBindings } from '@/stores/config';
+
+import * as m from '@/paraglide/messages';
+
+type SelectItemOption = {
+  value: string;
+  label: string;
+};
+
+type BindingField = {
+  key: keyof GamepadBindings;
+  label: () => string;
+};
+
+type BindingSection = {
+  title: () => string;
+  fields: BindingField[];
+  class?: string;
+};
+
+const BINDING_SECTIONS: BindingSection[] = [
+  {
+    title: () => m.bindings_section_surge(),
+    fields: [
+      { key: 'surgeForward', label: () => m.keyboard_surge_forward() },
+      { key: 'surgeBackward', label: () => m.keyboard_surge_backward() },
+    ],
+  },
+  {
+    title: () => m.bindings_section_sway(),
+    fields: [
+      { key: 'swayRight', label: () => m.keyboard_sway_right() },
+      { key: 'swayLeft', label: () => m.keyboard_sway_left() },
+    ],
+  },
+  {
+    title: () => m.gamepad_heave(),
+    fields: [
+      { key: 'heaveUp', label: () => m.gamepad_heave_up() },
+      { key: 'heaveDown', label: () => m.gamepad_heave_down() },
+    ],
+  },
+  {
+    title: () => m.bindings_section_pitch(),
+    fields: [
+      { key: 'pitchUp', label: () => m.keyboard_pitch_up() },
+      { key: 'pitchDown', label: () => m.keyboard_pitch_down() },
+    ],
+  },
+  {
+    title: () => m.bindings_section_yaw(),
+    fields: [
+      { key: 'yawRight', label: () => m.keyboard_yaw_right() },
+      { key: 'yawLeft', label: () => m.keyboard_yaw_left() },
+    ],
+  },
+  {
+    title: () => m.gamepad_roll(),
+    fields: [
+      { key: 'rollRight', label: () => m.gamepad_roll_right() },
+      { key: 'rollLeft', label: () => m.gamepad_roll_left() },
+    ],
+  },
+  {
+    title: () => m.gamepad_actions(),
+    class: 'sm:row-span-2',
+    fields: [
+      { key: 'action1Positive', label: () => m.gamepad_action_1_positive() },
+      { key: 'action1Negative', label: () => m.gamepad_action_1_negative() },
+      { key: 'action2Positive', label: () => m.gamepad_action_2_positive() },
+      { key: 'action2Negative', label: () => m.gamepad_action_2_negative() },
+    ],
+  },
+  {
+    title: () => m.bindings_section_stabilization(),
+    fields: [
+      { key: 'autoStabilization', label: () => m.bindings_action_auto_stabilization() },
+      { key: 'depthHold', label: () => m.gamepad_depth_hold() },
+      { key: 'desiredDepthEntry', label: () => m.gamepad_desired_depth_entry() },
+      { key: 'desiredDepthIncrease', label: () => m.gamepad_desired_depth_increase() },
+      { key: 'desiredDepthDecrease', label: () => m.gamepad_desired_depth_decrease() },
+    ],
+  },
+  {
+    title: () => m.bindings_section_other(),
+    fields: [
+      { key: 'record', label: () => m.gamepad_record() },
+      { key: 'objectDetection' as const, label: () => m.bindings_action_object_detection() },
+      { key: 'takePhoto', label: () => m.gamepad_take_photo() },
+    ],
+  },
+];
+
+const POLL_INTERVAL_MS = 500;
+
+const ignoreSetConfigResult = (): void => {
+  Number.isNaN(Number.NaN);
+};
+
+const hasSelectedGamepadId = (gamepadId: string | null): gamepadId is string =>
+  gamepadId !== null && gamepadId.length > 0;
+
+const hasValueArray = (details: unknown): details is { value: readonly unknown[] } =>
+  details instanceof Object && 'value' in details && Array.isArray(details.value);
+
+const getSelectedGamepadIdFromDetails = (details: unknown): string | null => {
+  if (!hasValueArray(details) || details.value.length === 0) {
+    return null;
+  }
+
+  const [firstValue] = details.value;
+  return typeof firstValue === 'string' ? firstValue : null;
+};
+
+const toGamepadOptions = (gamepads: Gamepad[]): SelectItemOption[] => {
+  const totalsById = new Map<string, number>();
+  const seenById = new Map<string, number>();
+
+  for (const gamepad of gamepads) {
+    totalsById.set(gamepad.id, (totalsById.get(gamepad.id) ?? 0) + 1);
+  }
+
+  return gamepads.map((gamepad) => {
+    const count = (seenById.get(gamepad.id) ?? 0) + 1;
+    seenById.set(gamepad.id, count);
+    const total = totalsById.get(gamepad.id) ?? 1;
+
+    return {
+      value: gamepad.id,
+      label: total > 1 ? m.gamepad_duplicate_label({ id: gamepad.id, count }) : gamepad.id,
+    };
+  });
+};
+
+export {
+  BINDING_SECTIONS,
+  POLL_INTERVAL_MS,
+  getSelectedGamepadIdFromDetails,
+  hasSelectedGamepadId,
+  ignoreSetConfigResult,
+  toGamepadOptions,
+};
+export type { BindingSection, SelectItemOption };

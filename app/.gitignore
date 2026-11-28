@@ -1,0 +1,17 @@
+# misc
+.DS_Store
+.direnv
+
+# dependencies
+/node_modules
+
+# build
+/dist
+/target
+*.tsbuildinfo
+__pycache__/
+
+/src-tauri/python/
+/src-tauri/binaries/
+
+/src-tauri/detection-runtime/

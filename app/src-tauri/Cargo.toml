@@ -1,0 +1,95 @@
+[package]
+name = "manafish"
+description = "An app for controlling the Manafish ROV"
+version = "1.1.0"
+license = "AGPL-3.0-or-later"
+authors = ["Michael Brusegard"]
+edition = "2024"
+rust-version = "1.99"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+cast_possible_truncation = "allow"
+cast_precision_loss = "allow"
+module_name_repetitions = "allow"
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+missing_errors_doc = "warn"
+missing_panics_doc = "warn"
+float_cmp = "warn"
+mutex_atomic = "warn"
+redundant_clone = "warn"
+wildcard_dependencies = "deny"
+
+[lib]
+name = "manafish_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.3", features = [] }
+
+[dependencies]
+flate2 = "1.1.10"
+base64 = "0.23.0"
+tauri = { version = "2.9.5", features = ["macos-private-api"] }
+tauri-plugin-opener = "2.5.3"
+tauri-plugin-dialog = "2.5.0"
+tauri-plugin-fs = "2.4.5"
+serde = { version = "1.0.228", features = ["derive"] }
+serde_json = "1.0.149"
+semver = "1.0.28"
+url = "2.5.8"
+dirs = "7.0.0"
+sha2 = "0.11.0"
+tokio = { version = "1.49.0", features = ["full"] }
+tokio-tungstenite = "0.30.0"
+tokio-util = { version = "0.7.17", features = ["io", "rt"] }
+futures-util = "0.3.31"
+bytes = "1.10.1"
+percent-encoding = "2.3.2"
+tempfile = "3.21.0"
+chrono = { version = "0.4.45", default-features = false, features = ["clock"] }
+
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["std", "download-binaries", "copy-dylibs", "tls-rustls", "api-31"] }
+reqwest = { version = "0.13.0", default-features = false, features = ["json", "rustls", "stream"] }
+
+# Updates, SD-card flashing, SDL gamepads and FFmpeg remuxing are desktop-only;
+# mobile builds get gamepads and file access from the native mobile plugin.
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+tauri-plugin-updater = "2.9.0"
+minisign-verify = "0.3.0"
+ruzstd = "0.9.0"
+sdl2 = { version = "0.38.0", features = ["bundled", "static-link"] }
+ffmpeg-next = "9.0.0"
+
+[target.'cfg(any(target_os = "android", target_os = "ios"))'.dependencies]
+tauri-plugin-manafish-mobile = { path = "plugins/mobile" }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["coreml"] }
+libc = "0.2.181"
+plist = "1.7.4"
+runas = "1.2.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# A shared core and matching provider libraries are staged by prepare-linux-detection.py.
+# load-dynamic permits multiple providers without ort's single-provider download resolver.
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["load-dynamic", "cuda", "migraphx", "openvino"] }
+libc = "0.2.181"
+nix = { version = "0.31.0", features = ["mount"] }
+gtk = "0.18.2"
+
+[target.'cfg(target_os = "windows")'.dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["directml"] }
+windows = { version = "0.62.2", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Ioctl", "Win32_System_IO"] }
+runas = "1.2.0"
+
+[target.'cfg(target_os = "android")'.dependencies]
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["nnapi"] }
+webpki-root-certs = "1.0.11"
+
+[target.'cfg(target_os = "ios")'.dependencies]
+libc = "0.2.181"
+ort = { version = "=2.0.0-rc.15", default-features = false, features = ["coreml"] }
