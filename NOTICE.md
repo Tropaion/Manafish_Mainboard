@@ -168,7 +168,7 @@ Imported with `git subtree --squash` and adapted for this board:
 | `app/` | <https://github.com/manafishrov/app> | `5f2f879e11e9326b393bd7a3cef78b4e880dfa34` | `5f2f879e11e9326b393bd7a3cef78b4e880dfa34` |
 
 Changes made here are under the same license. The software image bundles the
-mainboard UF2 built from `firmware/` (release `firmware-v1.0.4-mb.1` of this
+mainboard UF2 built from `firmware/` (release `firmware-v1.0.4-mb.2` of this
 repository, input `mcu-firmware` in `software/flake.nix`); that release carries
 the UF2's third-party notices. The app keeps upstream's dependencies and their
 licenses (`app/package.json`, `app/src-tauri/Cargo.toml`); its release

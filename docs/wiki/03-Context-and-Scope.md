@@ -89,7 +89,7 @@ flowchart LR
 | E10 | Battery | J6 XT60 (pin 2 = BAT_IN), 5S | Through the LTC4162 charger; also feeds the ESC power switch. | hardware |
 | E11 | Magnet switch | J12, MAG_ON to load switch IC15 | Cuts the switched 5 V rail. Not readable by the CM5. | hardware; toggling **[bring-up]** B2 |
 | E12 | Depth sensor | MS5837-30BA module on J1, I2C1 0x76 | Read by the rov_firmware service at 15 Hz and forwarded to the MCU (PRESSURE 0x11). | **[upstream]** |
-| E13 | GitHub release assets | HTTPS | The software flake fetches the MCU UF2 at build time: `mainboard-vX.Y.Z-mb.N.uf2` from this repo, now `firmware-v1.0.4-mb.1` **[done]** (Phase 3). The app lists `software-v*` images and updates itself from `app-v*` releases ([Deployment View](07-Deployment-View), 7.7). | see details |
+| E13 | GitHub release assets | HTTPS | The software flake fetches the MCU UF2 at build time: `mainboard-vX.Y.Z-mb.N.uf2` from this repo, now `firmware-v1.0.4-mb.2` **[done]** (Phase 3). The app lists `software-v*` images and updates itself from `app-v*` releases ([Deployment View](07-Deployment-View), 7.7). | see details |
 
 ### CM5 to RP2354A (MCU)
 

@@ -37,7 +37,7 @@ flowchart LR
 | Node | Runs | Storage | Status |
 |---|---|---|---|
 | CM5 | NixOS image `cm5-mainboard`: rov_firmware service (manafish-firmware), go2rtc, dnsmasq, sshd, avahi | eMMC, 16 GB or more; any CM5 with eMMC (7.2) | image **[done]** (Phase 3); boot on the CM5 IO Board **[done]** (spike, 2026-11-14); on the board **[bring-up]** (B4) |
-| RP2354A (MCU) | Mainboard UF2 from a `firmware-vX.Y.Z-mb.N` release | 2 MB in-package flash | board target, release workflow and release `firmware-v1.0.4-mb.1` **[done]**; bundled in the image **[done]** (Phase 3); flashed from the CM5 (hardware BOOTSEL, 8.4) **[done]** (Phase 4), on the board **[bring-up]** (B7) |
+| RP2354A (MCU) | Mainboard UF2 from a `firmware-vX.Y.Z-mb.N` release | 2 MB in-package flash | board target, release workflow and releases `firmware-v1.0.4-mb.1` and `-mb.2` **[done]**; bundled in the image **[done]** (Phase 3); flashed from the CM5 (hardware BOOTSEL, 8.4) **[done]** (Phase 4), on the board **[bring-up]** (B7) |
 | ESCs | AM32 2.21.1 (`AM32_SKYSTARS_AM60_V2_F421`, manafishrov/esc-firmware `v2.21.1`), flashed through the MCU | ESC flash | **[upstream]** |
 | Workstation | Nix with flakes and `extra-platforms = aarch64-linux`, qemu-aarch64 binfmt (F flag), uv, `~/usbboot`. rpiboot is not installed: it runs through `nix shell nixpkgs#rpiboot` (7.3). The `rpi-eeprom` submodule of `~/usbboot`, which the EEPROM update needs, is not initialised yet (7.3) | | **[done]** (Phase 0.1) |
 | GitHub Actions | CI and the release builds | 7-day image artifacts, release assets | CI workflows **[done]** (Phase 1); MCU release workflow **[done]** (Phase 2); app CI, app and software release workflows **[done]**, no app or software release yet |
@@ -242,7 +242,7 @@ automount that unmounts after 60 s idle, so a cut rarely finds the FAT partition
 |---|---|---|---|
 | `firmware/` | `manafish-setup` | Copy of the `software/` store path, replaced when the `.nix-source` marker differs | **[upstream]** |
 | `firmware/src/rov_firmware/config.json` | the service | `RovConfig` (mode 0600). Kept across image updates; also read by the camera wrapper and `manafish-network` | **[upstream]** |
-| `mcu-firmware/` | `manafish-setup` | One `mainboard-v<ver>.uf2`, now `mainboard-v1.0.4-mb.1.uf2`. Other `mainboard-v*.uf2` files are deleted. The service looks for `mainboard-v*.uf2` and flashes it at first boot or on a version mismatch (6.2); before Phase 4 it looked for `pico2-v*.uf2` and never flashed by itself | **[done]** (Phase 3); prefix `mainboard` **[done]** (Phase 4) |
+| `mcu-firmware/` | `manafish-setup` | One `mainboard-v<ver>.uf2`, now `mainboard-v1.0.4-mb.2.uf2`. Other `mainboard-v*.uf2` files are deleted. The service looks for `mainboard-v*.uf2` and flashes it at first boot or on a version mismatch (6.2); before Phase 4 it looked for `pico2-v*.uf2` and never flashed by itself | **[done]** (Phase 3); prefix `mainboard` **[done]** (Phase 4) |
 | `esc-firmware/esc-v<ver>.bin` | `manafish-setup` | AM32 binary | **[upstream]** |
 | `.local/share/manafish/update/` | the service | Staging of a tether update: `closure.zst`, `closure.zst.minisig`, `request.json` (version and store path) and `request-id` (the attempt, for a service restart). Deleted on every failure and after an install (7.7) | **[done]** |
 
@@ -297,7 +297,7 @@ sequenceDiagram
 |---|---|---|
 | MCU tag | `firmware-vX.Y.Z-mb.N`; X.Y.Z from the `MCU_FIRMWARE_VERSION_*` macros in `firmware/src/version.h` (now 1.0.4; the first release is `firmware-v1.0.4-mb.1`). Never `-rc`: `version.py` and the flake reject `X.Y.Z-rc.N-mb.N` | scheme in CLAUDE.md **[done]** (owner-approved) |
 | Release workflow | `firmware-release.yml` on `firmware-v*`: version check against `version.h`, no `-rc`, `-DMANAFISH_RELEASE_VERSION=X.Y.Z-mb.N`, memory check, assets `mainboard-vX.Y.Z-mb.N.uf2` with the third-party notices (`NOTICE.md`, BMI270, Pico SDK, pico_printf, TinyUSB and pio-dshot licenses), published, `prerelease: false` (ADR-24), `make_latest: false` (the latest release is the newest stable app release) | **[done]** |
-| Flake input | One `mcu-firmware` input: `https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.1/mainboard-v1.0.4-mb.1.uf2`. The pico/pico2 inputs from manafishrov are gone | **[done]** (Phase 3) |
+| Flake input | One `mcu-firmware` input: `https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.2/mainboard-v1.0.4-mb.2.uf2`. The pico/pico2 inputs from manafishrov are gone | **[done]** (Phase 3) |
 | Version from the lock | `releaseVersionFromLock` accepts `/download/v…/` (AM32) and `/download/firmware-v…/`: `.*/download/(firmware-)?(v[^/]+)/.*` with `elemAt matched 1` (`head` would return the first group). It reads the tracked `flake.lock` | **[done]** (Phase 3) |
 | New MCU tag into the image | Change the `mcu-firmware` URL in `software/flake.nix`, run `nix flake lock` from `software/`, `git add software/flake.nix software/flake.lock`. The next image bundles `mainboard-vX.Y.Z-mb.N.uf2` | **[done]** (CLAUDE.md) |
 | Software tag | `software-v<pyproject version>-mb.N`, for example `software-v1.2.0-mb.1` or `software-v1.2.0-rc.3-mb.1`; never write `-mb` into `pyproject.toml`. A trailing `-mb.N` alone is stable; `-rc.3-mb.1` is a prerelease | scheme in CLAUDE.md **[done]** |

@@ -36,7 +36,7 @@
       flake = false;
     };
     mcu-firmware = {
-      url = "https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.1/mainboard-v1.0.4-mb.1.uf2";
+      url = "https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.2/mainboard-v1.0.4-mb.2.uf2";
       flake = false;
     };
     esc-firmware = {

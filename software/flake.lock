@@ -88,13 +88,13 @@
     "mcu-firmware": {
       "flake": false,
       "locked": {
-        "narHash": "sha256-B+88u6TlOOfl1yrR4bRDF6uwOECTZItFBmk2fBO1ho8=",
+        "narHash": "sha256-C0ZhE8uaETZgUz5Oe0z5Kn44UBV6S24bbalpZ18HR8w=",
         "type": "file",
-        "url": "https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.1/mainboard-v1.0.4-mb.1.uf2"
+        "url": "https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.2/mainboard-v1.0.4-mb.2.uf2"
       },
       "original": {
         "type": "file",
-        "url": "https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.1/mainboard-v1.0.4-mb.1.uf2"
+        "url": "https://github.com/Tropaion/Manafish_Mainboard/releases/download/firmware-v1.0.4-mb.2/mainboard-v1.0.4-mb.2.uf2"
       }
     },
     "ms5837-src": {

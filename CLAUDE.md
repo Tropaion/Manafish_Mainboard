@@ -21,13 +21,12 @@ import package `rov_firmware` (distribution name `manafish`) and its device path
 `/home/pi/firmware`.
 
 Port status: `software/flake.nix` builds the CM5 image (`cm5-mainboard`) and
-bundles the mainboard UF2 from the `firmware-v1.0.4-mb.1` release. It passed
+bundles the mainboard UF2 from the `firmware-v1.0.4-mb.2` release. It passed
 the spike on the CM5 IO Board (2026-11-14). Phase 4 (CM5 Python: mainboard MCU
 discovery and flashing, charger, PoE, hull sensors, battery, ESC power) is
 unit-tested and waits for bring-up. Phase 5 (`tools board-check`, `BRINGUP.md`)
 is done and waits for the boards. `software/` follows upstream v1.2.0 (`dd7acbf`),
-`firmware/` follows `2bf4fd8`; the bundled UF2 predates `2bf4fd8` (no ESC slot
-skipping) until a `firmware-v1.0.4-mb.2` release. `app/` follows upstream app
+`firmware/` follows `2bf4fd8`, and so does the bundled UF2. `app/` follows upstream app
 1.1.0 (`5f2f879`), ported to the mainboard: camera 1/2 switch, eMMC flashing
 over rpiboot, the RP2354A as the only MCU board, mainboard readings in the
 overlay, releases and updates from this repo. It has not run against a board.
