@@ -127,6 +127,7 @@ describe('mainboard default overlay layout', () => {
       ['poe-type', 'reading', 'rov.poeType'],
       ['hull-temperature', 'reading', 'rov.hullTemperature'],
       ['hull-humidity', 'reading', 'rov.hullHumidity'],
+      ['hull-pressure', 'reading', 'rov.hullPressure'],
       ['soc-temperature', 'reading', 'rov.socTemperature'],
     ]);
   });

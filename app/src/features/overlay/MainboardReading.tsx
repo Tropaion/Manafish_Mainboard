@@ -8,6 +8,7 @@ import HumidityIcon from '~icons/material-symbols/humidity-percentage';
 import CircuitIcon from '~icons/material-symbols/memory';
 import PowerIcon from '~icons/material-symbols/power-settings-new';
 import EthernetIcon from '~icons/material-symbols/settings-ethernet';
+import PressureIcon from '~icons/material-symbols/speed';
 
 import type { OverlayWidget } from '@/stores/overlayTypes';
 
@@ -129,6 +130,7 @@ const SPECS = new Map<string, Spec>([
   ],
   ['rov.hullTemperature', numeric(m.overlay_mainboard_hull_short, ThermometerIcon)],
   ['rov.hullHumidity', numeric(m.overlay_mainboard_humidity_short, HumidityIcon)],
+  ['rov.hullPressure', numeric(m.overlay_mainboard_pressure_short, PressureIcon)],
   ['rov.socTemperature', numeric(m.overlay_mainboard_soc_short, CircuitIcon)],
 ]);
 

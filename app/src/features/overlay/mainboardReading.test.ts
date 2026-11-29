@@ -29,6 +29,7 @@ describe('mainboard readouts', () => {
   it('show numbers with one decimal and their unit, and a dash when missing', () => {
     expect(shown('rov.batteryVoltage', 19.84, 'V')).toBe('19.8V');
     expect(shown('rov.hullHumidity', 26.6, '%')).toBe('26.6%');
+    expect(shown('rov.hullPressure', 978.76, 'hPa')).toBe('978.8hPa');
     expect(shown('rov.socTemperature', null, '°C')).toBe('—');
   });
 
