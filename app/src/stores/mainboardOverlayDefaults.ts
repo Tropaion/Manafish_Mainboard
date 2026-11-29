@@ -1,12 +1,12 @@
 import { OverlayAnchor, OverlayWidgetType, type OverlayWidget } from '@/stores/overlayTypes';
 
 /*
- * Mainboard: default capability widgets for the readings and actions of the
- * mainboard service (software/src/rov_firmware). ESC power sits above the
- * controls on the left; the power and hull readings form a column above the
- * thrusters on the right. Sizes must be supported footprints
- * (overlayWidgetSizes.ts: text 10x2, 13x3, 16x4, 24x2, 48x2; button 8x4, 12x4,
- * 8x8), or normaliseLayout refits and moves them.
+ * Mainboard: default capability widgets for the readings of the mainboard
+ * service (software/src/rov_firmware). They render as compact readouts
+ * (features/overlay/MainboardReading.tsx): ESC power, which toggles when
+ * clicked, alone at the top centre, and two columns at the top right: power
+ * (battery, charger, PoE) and hull (temperature, humidity, SoC temperature). 10x2 is a supported text
+ * footprint (overlayWidgetSizes.ts), the size of the built-in readouts.
  */
 type Placement = [
   column: number,
@@ -38,41 +38,30 @@ const reading = (sourceId: string, label: string): OverlayWidget['options'] => (
   display: 'text',
 });
 
-const action = (sourceId: string, label: string): OverlayWidget['options'] => ({
-  sourceId,
-  sourceKind: 'action',
-  label,
-  display: 'button',
-});
-
 /* oxlint-disable no-magic-numbers -- grid coordinates are the data itself */
-const RIGHT_COLUMN_READINGS: readonly [id: string, sourceId: string, label: string][] = [
-  ['battery-voltage', 'rov.batteryVoltage', 'Battery'],
-  ['poe-type', 'rov.poeType', 'PoE'],
-  ['hull-temperature', 'rov.hullTemperature', 'Hull temp'],
-  ['hull-humidity', 'rov.hullHumidity', 'Hull humidity'],
-  ['soc-temperature', 'rov.socTemperature', 'SoC temp'],
+const COLUMNS: readonly (readonly [id: string, sourceId: string, label: string])[][] = [
+  [
+    ['battery-voltage', 'rov.batteryVoltage', 'Battery voltage'],
+    ['charger-state', 'rov.chargerState', 'Charger state'],
+    ['poe-type', 'rov.poeType', 'PoE'],
+  ],
+  [
+    ['hull-temperature', 'rov.hullTemperature', 'Hull temperature'],
+    ['hull-humidity', 'rov.hullHumidity', 'Hull humidity'],
+    ['soc-temperature', 'rov.socTemperature', 'SoC temperature'],
+  ],
 ];
 
 export const createMainboardOverlayWidgets = (): OverlayWidget[] => [
-  capability('esc-power', [1, 12, 24, 2, OverlayAnchor.left], reading('rov.escPower', 'ESC power')),
-  capability(
-    'esc-power-on',
-    [1, 14, 12, 4, OverlayAnchor.left],
-    action('rov.escPower.on', 'ESC on'),
-  ),
-  capability(
-    'esc-power-off',
-    [1, 18, 12, 4, OverlayAnchor.left],
-    action('rov.escPower.off', 'ESC off'),
-  ),
-  capability(
-    'charger-state',
-    [41, 1, 24, 2, OverlayAnchor.topRight],
-    reading('rov.chargerState', 'Charger state'),
-  ),
-  ...RIGHT_COLUMN_READINGS.map(([id, sourceId, label], index) =>
-    capability(id, [41, 3 + 2 * index, 24, 2, OverlayAnchor.right], reading(sourceId, label)),
+  capability('esc-power', [28, 1, 10, 2, OverlayAnchor.top], reading('rov.escPower', 'ESC power')),
+  ...COLUMNS.flatMap((column, columnIndex) =>
+    column.map(([id, sourceId, label], index) =>
+      capability(
+        id,
+        [45 + 10 * columnIndex, 1 + 2 * index, 10, 2, OverlayAnchor.topRight],
+        reading(sourceId, label),
+      ),
+    ),
   ),
 ];
 /* oxlint-enable no-magic-numbers */

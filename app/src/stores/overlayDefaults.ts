@@ -1,4 +1,4 @@
-// Mainboard: the mainboard service's readings and actions follow the built-in widgets.
+// Mainboard: the mainboard service's readings follow the built-in widgets.
 import { createMainboardOverlayWidgets } from '@/stores/mainboardOverlayDefaults';
 import {
   OVERLAY_GRID_COLUMNS,

@@ -122,10 +122,8 @@ describe('mainboard default overlay layout', () => {
       .map((widget) => [widget.id, widget.options.sourceKind, widget.options.sourceId]);
     expect(sources).toEqual([
       ['esc-power', 'reading', 'rov.escPower'],
-      ['esc-power-on', 'action', 'rov.escPower.on'],
-      ['esc-power-off', 'action', 'rov.escPower.off'],
-      ['charger-state', 'reading', 'rov.chargerState'],
       ['battery-voltage', 'reading', 'rov.batteryVoltage'],
+      ['charger-state', 'reading', 'rov.chargerState'],
       ['poe-type', 'reading', 'rov.poeType'],
       ['hull-temperature', 'reading', 'rov.hullTemperature'],
       ['hull-humidity', 'reading', 'rov.hullHumidity'],

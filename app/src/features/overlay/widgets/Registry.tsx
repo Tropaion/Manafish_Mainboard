@@ -38,6 +38,7 @@ import { AttitudeStyle } from '../attitudeStyle';
 import { BatteryIndicator } from '../BatteryIndicator';
 import { ConnectionStatusIndicator } from '../ConnectionStatusIndicator';
 import { DepthIndicator } from '../DepthIndicator';
+import { MainboardCapabilityWidget } from '../MainboardReading';
 import { PhotoIndicator } from '../PhotoIndicator';
 import { RecordingIndicator } from '../RecordingIndicator';
 import { StabilizationIndicator } from '../StabilizationIndicator';
@@ -45,7 +46,6 @@ import { TemperatureIndicator } from '../TemperatureIndicator';
 import { ThrusterRpmOverlay } from '../ThrusterRpmOverlay';
 import { WorkIndicator } from '../WorkIndicator';
 import { readingDisplays } from './capabilityDisplay';
-import { CapabilityWidget } from './CapabilityWidget';
 import {
   overlayWidgetPlacements,
   sizedPlacement,
@@ -78,7 +78,12 @@ const thrusterEntry = (index: number): RegistryEntry => ({
 
 /* oxlint-disable no-magic-numbers -- telemetry channel indices */
 const entries: Record<OverlayWidgetType, RegistryEntry> = {
-  capability: { label: () => m.capability_widget(), Icon: TuneIcon, Render: CapabilityWidget },
+  // Mainboard: mainboard readings render as compact readouts (MainboardReading.tsx).
+  capability: {
+    label: () => m.capability_widget(),
+    Icon: TuneIcon,
+    Render: MainboardCapabilityWidget,
+  },
   [OverlayWidgetType.connectionStatus]: {
     label: () => m.overlay_widget_connection_status(),
     Icon: WifiIcon,

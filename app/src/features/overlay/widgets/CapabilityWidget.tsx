@@ -145,7 +145,8 @@ const previewValue = (reading: ReadingDescriptor | undefined): unknown => {
   return reading && reading.valueType === 'number' ? DEFAULT_DECAY : '—';
 };
 
-type CapabilityReadingModel = {
+// Mainboard: exported for MainboardReading.tsx.
+export type CapabilityReadingModel = {
   value: () => unknown;
   unit: () => string | null | undefined;
   display: () => string;
@@ -155,7 +156,7 @@ type CapabilityReadingModel = {
   title: () => string;
 };
 
-const useCapabilityReading = (
+export const useCapabilityReading = (
   props: { widget: OverlayWidget },
   preview: () => boolean,
 ): CapabilityReadingModel => {

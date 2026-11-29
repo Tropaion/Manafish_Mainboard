@@ -899,5 +899,20 @@
   "custom_action_scripts_discard_title": "Discard changes?",
   "custom_action_scripts_discard_description": "Your unsaved edits will be lost.",
   "custom_action_scripts_back": "Back to custom actions",
-  "custom_action_scripts_enable_name": "Enable {name}"
+  "custom_action_scripts_enable_name": "Enable {name}",
+  "overlay_mainboard_esc_short": "ESC",
+  "overlay_mainboard_esc_ramping": "Ramp",
+  "overlay_mainboard_esc_stopping": "Stop",
+  "overlay_mainboard_battery_short": "Bat",
+  "overlay_mainboard_charger_short": "Chg",
+  "overlay_mainboard_charger_detecting": "Detect",
+  "overlay_mainboard_charger_precharge": "Pre",
+  "overlay_mainboard_charger_charging": "Charge",
+  "overlay_mainboard_charger_paused": "Temp",
+  "overlay_mainboard_charger_full": "Full",
+  "overlay_mainboard_charger_fault": "Fault",
+  "overlay_mainboard_poe_short": "PoE",
+  "overlay_mainboard_hull_short": "Hull",
+  "overlay_mainboard_humidity_short": "Hum",
+  "overlay_mainboard_soc_short": "SoC"
 }
