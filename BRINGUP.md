@@ -350,7 +350,8 @@ bundled release within 60 s of its start. Load a dev build with `tools mcu-recov
 ### B8 Cameras
 
 Preconditions: board unpowered while plugging; camera 1 on J5, camera 2 on J11, each with
-a 22-to-15 cable.
+a 22-to-15 cable. A v1.0 board has J5/J11 mirrored (wiki 11.1): rework the connectors first,
+and never turn a cable over (that shorts 3.3 V to GND).
 
 | # | Action | Pass | board-check |
 |---|---|---|---|

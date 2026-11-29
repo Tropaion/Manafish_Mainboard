@@ -1832,7 +1832,7 @@
 	(footprint "Capacitor_SMD:C_0603_1608Metric"
 		(layer "F.Cu")
 		(uuid "1af4d818-aa45-450e-8134-f76dcdabfa50")
-		(at 147.5 53.6 90)
+		(at 147.5 53.15 90)
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor")
 		(property "Reference" "C44"
@@ -18220,11 +18220,11 @@
 	(footprint "Molex:Molex_501951-2230_1x22-1MP_P0.50mm_Vertical_RPi-CSI"
 		(layer "F.Cu")
 		(uuid "624096bf-8755-49c5-b76e-1c55e167f2af")
-		(at 138.6 53.795 180)
+		(at 138.6 53.345)
 		(descr "Molex Easy-On 501951-2230, 22 pos 0.5 mm vertical FPC, flip lock (vendor model, SamacSys). Pads renumbered n = Molex circuit 23-n so a standard Raspberry Pi 22-pin camera cable lands pin 1 (GND) on pad 1, the same reversal Raspberry Pi uses on the CM5 IO board FH12 footprint.")
 		(tags "Connector")
 		(property "Reference" "J5"
-			(at 7.854323 -2.04 180)
+			(at 7.854323 -2.04 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "97bbdbed-4312-4376-82e0-4e4eef3f310e")
@@ -18236,7 +18236,7 @@
 			)
 		)
 		(property "Value" "Conn_01x22_Female"
-			(at 0 0.225 180)
+			(at 0 0.225 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "9abb2a6e-1029-430c-a0d1-0c4dda81f889")
@@ -18248,7 +18248,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/501/501951/5019512230_sd.pdf"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "3123922e-bfe3-429d-9931-6bdba81de480")
@@ -18259,7 +18259,7 @@
 			)
 		)
 		(property "Description" "CONN FPC 22P 0.5mm vertical top entry, flip lock, SMD (Easy-On 501951)"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "e9342905-1eec-499d-9622-c3f7a462287d")
@@ -18270,7 +18270,7 @@
 			)
 		)
 		(property "Manufacturer" "Molex"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18283,7 +18283,7 @@
 			)
 		)
 		(property "MPN" "501951-2230"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18296,7 +18296,7 @@
 			)
 		)
 		(property "Mouser PN" "538-501951-2230"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18309,7 +18309,7 @@
 			)
 		)
 		(property "Mouser" "https://mou.sr/4yP59iO"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18322,7 +18322,7 @@
 			)
 		)
 		(property "LCSC Part #" "C6819364"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18335,7 +18335,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C6819364.html"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -18362,14 +18362,14 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 5.775 -2.75)
-			(end 5.775 -2.75)
+			(start -6.9 -2.25)
+			(end 6.9 -2.25)
 			(stroke
-				(width 0.2)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "5e11a96a-7237-462b-bbfa-46ff34492939")
+			(uuid "38d084df-3627-4ab6-89a3-a467ff3afa3c")
 		)
 		(fp_line
 			(start 5.775 -2.95)
@@ -18382,25 +18382,14 @@
 			(uuid "b7e1629c-00ed-44e1-9c3f-99be3c9b7e40")
 		)
 		(fp_line
-			(start -6.9 -2.25)
-			(end 6.9 -2.25)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "38d084df-3627-4ab6-89a3-a467ff3afa3c")
-		)
-		(fp_arc
 			(start 5.775 -2.75)
-			(mid 5.675 -2.85)
-			(end 5.775 -2.95)
+			(end 5.775 -2.75)
 			(stroke
 				(width 0.2)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "d1073d4b-0c6f-4d60-87a7-bf30448cf34f")
+			(uuid "5e11a96a-7237-462b-bbfa-46ff34492939")
 		)
 		(fp_arc
 			(start 5.775 -2.95)
@@ -18413,35 +18402,16 @@
 			(layer "F.SilkS")
 			(uuid "3b42d867-7732-49c0-85a1-1c97d89baa9f")
 		)
-		(fp_line
-			(start 7.9 3.7)
-			(end -7.9 3.7)
+		(fp_arc
+			(start 5.775 -2.75)
+			(mid 5.675 -2.85)
+			(end 5.775 -2.95)
 			(stroke
-				(width 0.1)
+				(width 0.2)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "d28a631d-f1ad-4b3f-8e3a-5958d7b4cf52")
-		)
-		(fp_line
-			(start 7.9 -3.25)
-			(end 7.9 3.7)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "2b2644b9-c101-4f18-a57e-75ac921e0681")
-		)
-		(fp_line
-			(start -7.9 3.7)
-			(end -7.9 -3.25)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "ea9b724f-4ee1-44c7-b63c-39347511139c")
+			(layer "F.SilkS")
+			(uuid "d1073d4b-0c6f-4d60-87a7-bf30448cf34f")
 		)
 		(fp_line
 			(start -7.9 -3.25)
@@ -18454,24 +18424,44 @@
 			(uuid "3d70109f-6eec-430e-89f1-31b9b8a04028")
 		)
 		(fp_line
-			(start 6.9 1.85)
-			(end -6.9 1.85)
+			(start -7.9 3.7)
+			(end -7.9 -3.25)
 			(stroke
-				(width 0.2)
+				(width 0.1)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "be466880-90af-4741-902d-c25d4d75b597")
+			(layer "F.CrtYd")
+			(uuid "ea9b724f-4ee1-44c7-b63c-39347511139c")
 		)
 		(fp_line
-			(start 6.9 -2.25)
-			(end 6.9 1.85)
+			(start 7.9 -3.25)
+			(end 7.9 3.7)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "2b2644b9-c101-4f18-a57e-75ac921e0681")
+		)
+		(fp_line
+			(start 7.9 3.7)
+			(end -7.9 3.7)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "d28a631d-f1ad-4b3f-8e3a-5958d7b4cf52")
+		)
+		(fp_line
+			(start -6.9 -2.25)
+			(end 6.9 -2.25)
 			(stroke
 				(width 0.2)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "95d594fc-513c-4836-9276-d5ebe5819b95")
+			(uuid "01a6a1a3-7338-4045-9adb-b2f17fffbe9e")
 		)
 		(fp_line
 			(start -6.9 1.85)
@@ -18484,17 +18474,27 @@
 			(uuid "d360cf18-af0e-4826-a032-de436d2f81a3")
 		)
 		(fp_line
-			(start -6.9 -2.25)
-			(end 6.9 -2.25)
+			(start 6.9 -2.25)
+			(end 6.9 1.85)
 			(stroke
 				(width 0.2)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "01a6a1a3-7338-4045-9adb-b2f17fffbe9e")
+			(uuid "95d594fc-513c-4836-9276-d5ebe5819b95")
+		)
+		(fp_line
+			(start 6.9 1.85)
+			(end -6.9 1.85)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "be466880-90af-4741-902d-c25d4d75b597")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0.225 180)
+			(at 0 0.225 0)
 			(layer "F.Fab")
 			(uuid "13d45558-adc8-474b-9a23-a5de73fbdd04")
 			(effects
@@ -18505,10 +18505,10 @@
 			)
 		)
 		(pad "1" smd rect
-			(at 5.25 -1.45 180)
+			(at 5.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
+			(net "/RP2354A/+3.3V")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(teardrops
@@ -18525,10 +18525,10 @@
 			(uuid "99bc3dcc-bde0-4493-8665-b155b83a3f58")
 		)
 		(pad "2" smd rect
-			(at 4.75 1.45 180)
+			(at 4.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_D0_N")
+			(net "/Camera Serial Interface/SDA0")
 			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(teardrops
@@ -18545,10 +18545,10 @@
 			(uuid "300e4b2d-7719-4e63-9609-0c98b68c9c00")
 		)
 		(pad "3" smd rect
-			(at 4.25 -1.45 180)
+			(at 4.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_D0_P")
+			(net "/Camera Serial Interface/SCL0")
 			(pinfunction "Pin_3_3")
 			(pintype "passive")
 			(teardrops
@@ -18565,7 +18565,7 @@
 			(uuid "f18c32ee-f382-4885-a960-70dc8f9669e9")
 		)
 		(pad "4" smd rect
-			(at 3.75 1.45 180)
+			(at 3.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -18585,10 +18585,10 @@
 			(uuid "9ef9b77d-e24a-4723-8db5-0fe167d4fbb5")
 		)
 		(pad "5" smd rect
-			(at 3.25 -1.45 180)
+			(at 3.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_D1_N")
+			(net "/Camera Serial Interface/CAM0_GPIO1")
 			(pinfunction "Pin_5_5")
 			(pintype "passive")
 			(teardrops
@@ -18605,10 +18605,10 @@
 			(uuid "33f953b5-2360-4a2a-a549-b21e6039f6ff")
 		)
 		(pad "6" smd rect
-			(at 2.75 1.45 180)
+			(at 2.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_D1_P")
+			(net "/Camera Serial Interface/CAM0_GPIO0")
 			(pinfunction "Pin_6_6")
 			(pintype "passive")
 			(teardrops
@@ -18625,7 +18625,7 @@
 			(uuid "09fcd50b-05e1-4ce6-9ad9-c425934fe659")
 		)
 		(pad "7" smd rect
-			(at 2.25 -1.45 180)
+			(at 2.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -18645,10 +18645,10 @@
 			(uuid "8a5652c3-ca8f-41a9-90b5-e0ca56094228")
 		)
 		(pad "8" smd rect
-			(at 1.75 1.45 180)
+			(at 1.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_C_N")
+			(net "/Camera Serial Interface/DPHY0_D3_P")
 			(pinfunction "Pin_8_8")
 			(pintype "passive")
 			(teardrops
@@ -18665,10 +18665,10 @@
 			(uuid "064eeec0-47e9-4d07-8a71-e1781d682875")
 		)
 		(pad "9" smd rect
-			(at 1.25 -1.45 180)
+			(at 1.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_C_P")
+			(net "/Camera Serial Interface/DPHY0_D3_N")
 			(pinfunction "Pin_9_9")
 			(pintype "passive")
 			(teardrops
@@ -18685,7 +18685,7 @@
 			(uuid "d66efc94-ad6a-4343-b11e-071621969da5")
 		)
 		(pad "10" smd rect
-			(at 0.75 1.45 180)
+			(at 0.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -18705,10 +18705,10 @@
 			(uuid "ebb21513-7d60-45fd-93b9-b0bee8cc74ae")
 		)
 		(pad "11" smd rect
-			(at 0.25 -1.45 180)
+			(at 0.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_D2_N")
+			(net "/Camera Serial Interface/DPHY0_D2_P")
 			(pinfunction "Pin_11_11")
 			(pintype "passive")
 			(teardrops
@@ -18725,10 +18725,10 @@
 			(uuid "32555759-1c31-40b0-99ac-1d9e5b21f254")
 		)
 		(pad "12" smd rect
-			(at -0.25 1.45 180)
+			(at -0.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_D2_P")
+			(net "/Camera Serial Interface/DPHY0_D2_N")
 			(pinfunction "Pin_12_12")
 			(pintype "passive")
 			(teardrops
@@ -18745,7 +18745,7 @@
 			(uuid "47b69c6b-d4fc-4995-9371-3ed5e2f418a3")
 		)
 		(pad "13" smd rect
-			(at -0.75 -1.45 180)
+			(at -0.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -18765,10 +18765,10 @@
 			(uuid "72ea0bb5-c340-4d9f-a07a-4449d949556f")
 		)
 		(pad "14" smd rect
-			(at -1.25 1.45 180)
+			(at -1.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_D3_N")
+			(net "/Camera Serial Interface/DPHY0_C_P")
 			(pinfunction "Pin_14_14")
 			(pintype "passive")
 			(teardrops
@@ -18785,10 +18785,10 @@
 			(uuid "1c5ff7f6-1066-42bb-a6d0-cc8c0f484886")
 		)
 		(pad "15" smd rect
-			(at -1.75 -1.45 180)
+			(at -1.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY0_D3_P")
+			(net "/Camera Serial Interface/DPHY0_C_N")
 			(pinfunction "Pin_15_15")
 			(pintype "passive")
 			(teardrops
@@ -18805,7 +18805,7 @@
 			(uuid "a1ce7e2a-e0d2-45a0-9a02-b92b27cfafb2")
 		)
 		(pad "16" smd rect
-			(at -2.25 1.45 180)
+			(at -2.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -18825,10 +18825,10 @@
 			(uuid "a6e60453-cbcb-4930-a282-3529da7c5570")
 		)
 		(pad "17" smd rect
-			(at -2.75 -1.45 180)
+			(at -2.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/CAM0_GPIO0")
+			(net "/Camera Serial Interface/DPHY0_D1_P")
 			(pinfunction "Pin_17_17")
 			(pintype "passive")
 			(teardrops
@@ -18845,10 +18845,10 @@
 			(uuid "e740b17c-ccb0-4dec-aa86-af00b0ccc56c")
 		)
 		(pad "18" smd rect
-			(at -3.25 1.45 180)
+			(at -3.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/CAM0_GPIO1")
+			(net "/Camera Serial Interface/DPHY0_D1_N")
 			(pinfunction "Pin_18_18")
 			(pintype "passive")
 			(teardrops
@@ -18865,7 +18865,7 @@
 			(uuid "ef9abd89-0a3d-44f4-8e9c-1021451ecd4c")
 		)
 		(pad "19" smd rect
-			(at -3.75 -1.45 180)
+			(at -3.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -18885,10 +18885,10 @@
 			(uuid "c2e1dfe7-cc80-484f-9a1d-7fa6c648de88")
 		)
 		(pad "20" smd rect
-			(at -4.25 1.45 180)
+			(at -4.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/SCL0")
+			(net "/Camera Serial Interface/DPHY0_D0_P")
 			(pinfunction "Pin_20_20")
 			(pintype "passive")
 			(teardrops
@@ -18905,10 +18905,10 @@
 			(uuid "00d81db4-0d2b-48c2-8bb6-90ebf3e868e2")
 		)
 		(pad "21" smd rect
-			(at -4.75 -1.45 180)
+			(at -4.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/SDA0")
+			(net "/Camera Serial Interface/DPHY0_D0_N")
 			(pinfunction "Pin_21_21")
 			(pintype "passive")
 			(teardrops
@@ -18925,10 +18925,10 @@
 			(uuid "524a845e-3e43-477d-bc48-40686af32c1c")
 		)
 		(pad "22" smd rect
-			(at -5.25 1.45 180)
+			(at -5.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/RP2354A/+3.3V")
+			(net "GND")
 			(pinfunction "Pin_22_22")
 			(pintype "passive")
 			(teardrops
@@ -18945,7 +18945,7 @@
 			(uuid "5f6511a0-830d-44f1-b88d-9f6abf67b5a7")
 		)
 		(pad "MP" smd rect
-			(at -6.25 -1.35 180)
+			(at -6.25 -1.35)
 			(size 0.8 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(teardrops
@@ -18962,7 +18962,7 @@
 			(uuid "8f18bb65-048f-4301-a4d8-90922dbb4729")
 		)
 		(pad "MP" smd rect
-			(at -6.25 1.35 180)
+			(at -6.25 1.35)
 			(size 0.8 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(teardrops
@@ -18979,7 +18979,7 @@
 			(uuid "5a9d3881-99b5-4255-9124-b241c76cdb6a")
 		)
 		(pad "MP" smd rect
-			(at 6.25 -1.35 180)
+			(at 6.25 -1.35)
 			(size 0.8 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(teardrops
@@ -18996,7 +18996,7 @@
 			(uuid "632c30a6-b19e-4fe7-a7bd-4b32f0b4f216")
 		)
 		(pad "MP" smd rect
-			(at 6.25 1.35 180)
+			(at 6.25 1.35)
 			(size 0.8 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(teardrops
@@ -49799,11 +49799,11 @@
 	(footprint "Molex:Molex_501951-2230_1x22-1MP_P0.50mm_Vertical_RPi-CSI"
 		(layer "F.Cu")
 		(uuid "ff48bf8e-32b6-42d6-b007-ce806909e9ba")
-		(at 156.4 53.795 180)
+		(at 156.4 53.345)
 		(descr "Molex Easy-On 501951-2230, 22 pos 0.5 mm vertical FPC, flip lock (vendor model, SamacSys). Pads renumbered n = Molex circuit 23-n so a standard Raspberry Pi 22-pin camera cable lands pin 1 (GND) on pad 1, the same reversal Raspberry Pi uses on the CM5 IO board FH12 footprint.")
 		(tags "Connector")
 		(property "Reference" "J11"
-			(at 8.05 -1.955 180)
+			(at 8.05 -1.955 0)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "04a41ea3-d7d5-4b21-95ba-584e9ea38936")
@@ -49815,7 +49815,7 @@
 			)
 		)
 		(property "Value" "Conn_01x22_Female"
-			(at 0 0.225 180)
+			(at 0 0.225 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "55a0ae1a-900b-45c3-831a-da77ce3b02c0")
@@ -49827,7 +49827,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/501/501951/5019512230_sd.pdf"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "7d71ea01-296e-40ed-aba6-193536d1c97d")
@@ -49838,7 +49838,7 @@
 			)
 		)
 		(property "Description" "CONN FPC 22P 0.5mm vertical top entry, flip lock, SMD (Easy-On 501951)"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "fca1b6cb-0ffc-40a7-bad2-247bd2f5e129")
@@ -49849,7 +49849,7 @@
 			)
 		)
 		(property "Manufacturer" "Molex"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -49862,7 +49862,7 @@
 			)
 		)
 		(property "MPN" "501951-2230"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -49875,7 +49875,7 @@
 			)
 		)
 		(property "Mouser PN" "538-501951-2230"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -49888,7 +49888,7 @@
 			)
 		)
 		(property "Mouser" "https://mou.sr/4yP59iO"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -49901,7 +49901,7 @@
 			)
 		)
 		(property "LCSC Part #" "C6819364"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -49914,7 +49914,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C6819364.html"
-			(at 0 0 180)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
@@ -49941,14 +49941,14 @@
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
-			(start 5.775 -2.75)
-			(end 5.775 -2.75)
+			(start -6.9 -2.25)
+			(end 6.9 -2.25)
 			(stroke
-				(width 0.2)
+				(width 0.15)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "b6aff78a-8ff2-486f-b0c1-1c123d45ed1b")
+			(uuid "9b5333da-4107-452a-a3b6-07d946a5e707")
 		)
 		(fp_line
 			(start 5.775 -2.95)
@@ -49961,25 +49961,14 @@
 			(uuid "ca8ea6fc-819e-4c6b-981d-481c6bcbd2fb")
 		)
 		(fp_line
-			(start -6.9 -2.25)
-			(end 6.9 -2.25)
-			(stroke
-				(width 0.15)
-				(type solid)
-			)
-			(layer "F.SilkS")
-			(uuid "9b5333da-4107-452a-a3b6-07d946a5e707")
-		)
-		(fp_arc
 			(start 5.775 -2.75)
-			(mid 5.675 -2.85)
-			(end 5.775 -2.95)
+			(end 5.775 -2.75)
 			(stroke
 				(width 0.2)
 				(type solid)
 			)
 			(layer "F.SilkS")
-			(uuid "aaefcbf5-2be7-4ba7-969b-0515633aa6a9")
+			(uuid "b6aff78a-8ff2-486f-b0c1-1c123d45ed1b")
 		)
 		(fp_arc
 			(start 5.775 -2.95)
@@ -49992,35 +49981,16 @@
 			(layer "F.SilkS")
 			(uuid "b75de601-e2d6-4a0a-a6ac-1cd869ff800d")
 		)
-		(fp_line
-			(start 7.9 3.7)
-			(end -7.9 3.7)
+		(fp_arc
+			(start 5.775 -2.75)
+			(mid 5.675 -2.85)
+			(end 5.775 -2.95)
 			(stroke
-				(width 0.1)
+				(width 0.2)
 				(type solid)
 			)
-			(layer "F.CrtYd")
-			(uuid "ff5ae26e-b6d1-4e36-ad33-ad8d87f6655c")
-		)
-		(fp_line
-			(start 7.9 -3.25)
-			(end 7.9 3.7)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "a82d2f4c-86dc-4415-9dd4-b573cac0047e")
-		)
-		(fp_line
-			(start -7.9 3.7)
-			(end -7.9 -3.25)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "F.CrtYd")
-			(uuid "a02ea223-1edc-4c35-b9a7-a4ad6cbc5922")
+			(layer "F.SilkS")
+			(uuid "aaefcbf5-2be7-4ba7-969b-0515633aa6a9")
 		)
 		(fp_line
 			(start -7.9 -3.25)
@@ -50033,24 +50003,44 @@
 			(uuid "ac8d332e-3cae-4099-93dc-724c5196167c")
 		)
 		(fp_line
-			(start 6.9 1.85)
-			(end -6.9 1.85)
+			(start -7.9 3.7)
+			(end -7.9 -3.25)
 			(stroke
-				(width 0.2)
+				(width 0.1)
 				(type solid)
 			)
-			(layer "F.Fab")
-			(uuid "8abf75ca-491d-4817-bda6-5c640fe08c59")
+			(layer "F.CrtYd")
+			(uuid "a02ea223-1edc-4c35-b9a7-a4ad6cbc5922")
 		)
 		(fp_line
-			(start 6.9 -2.25)
-			(end 6.9 1.85)
+			(start 7.9 -3.25)
+			(end 7.9 3.7)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "a82d2f4c-86dc-4415-9dd4-b573cac0047e")
+		)
+		(fp_line
+			(start 7.9 3.7)
+			(end -7.9 3.7)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "F.CrtYd")
+			(uuid "ff5ae26e-b6d1-4e36-ad33-ad8d87f6655c")
+		)
+		(fp_line
+			(start -6.9 -2.25)
+			(end 6.9 -2.25)
 			(stroke
 				(width 0.2)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "dbe42f31-b54a-4f7b-a9f7-5222a37aeb1a")
+			(uuid "69ec37c7-8c5e-401d-a74c-523e57915972")
 		)
 		(fp_line
 			(start -6.9 1.85)
@@ -50063,17 +50053,27 @@
 			(uuid "5fbc440d-7fb6-4610-8241-bbca89a0e801")
 		)
 		(fp_line
-			(start -6.9 -2.25)
-			(end 6.9 -2.25)
+			(start 6.9 -2.25)
+			(end 6.9 1.85)
 			(stroke
 				(width 0.2)
 				(type solid)
 			)
 			(layer "F.Fab")
-			(uuid "69ec37c7-8c5e-401d-a74c-523e57915972")
+			(uuid "dbe42f31-b54a-4f7b-a9f7-5222a37aeb1a")
+		)
+		(fp_line
+			(start 6.9 1.85)
+			(end -6.9 1.85)
+			(stroke
+				(width 0.2)
+				(type solid)
+			)
+			(layer "F.Fab")
+			(uuid "8abf75ca-491d-4817-bda6-5c640fe08c59")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0.225 180)
+			(at 0 0.225 0)
 			(layer "F.Fab")
 			(uuid "f678dfc7-5188-4a3e-a3c3-ddabcd017dab")
 			(effects
@@ -50084,10 +50084,10 @@
 			)
 		)
 		(pad "1" smd rect
-			(at 5.25 -1.45 180)
+			(at 5.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "GND")
+			(net "/RP2354A/+3.3V")
 			(pinfunction "Pin_1_1")
 			(pintype "passive")
 			(teardrops
@@ -50104,10 +50104,10 @@
 			(uuid "11ef6894-944a-454c-b53f-17ad77bf036d")
 		)
 		(pad "2" smd rect
-			(at 4.75 1.45 180)
+			(at 4.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_D0_N")
+			(net "/Camera Serial Interface/SDA1")
 			(pinfunction "Pin_2_2")
 			(pintype "passive")
 			(teardrops
@@ -50124,10 +50124,10 @@
 			(uuid "f61ccbac-f90f-431e-9352-e0cb2d31b808")
 		)
 		(pad "3" smd rect
-			(at 4.25 -1.45 180)
+			(at 4.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_D0_P")
+			(net "/Camera Serial Interface/SCL1")
 			(pinfunction "Pin_3_3")
 			(pintype "passive")
 			(teardrops
@@ -50144,7 +50144,7 @@
 			(uuid "f90793bd-9f09-4b2a-9343-3702efe55da1")
 		)
 		(pad "4" smd rect
-			(at 3.75 1.45 180)
+			(at 3.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -50164,10 +50164,10 @@
 			(uuid "cb1901e6-8f7b-48a6-8e25-7b45ad227627")
 		)
 		(pad "5" smd rect
-			(at 3.25 -1.45 180)
+			(at 3.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_D1_N")
+			(net "/Camera Serial Interface/CAM1_GPIO1")
 			(pinfunction "Pin_5_5")
 			(pintype "passive")
 			(teardrops
@@ -50184,10 +50184,10 @@
 			(uuid "57d3a50d-60ed-4627-83d5-9f56445ff91d")
 		)
 		(pad "6" smd rect
-			(at 2.75 1.45 180)
+			(at 2.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_D1_P")
+			(net "/Camera Serial Interface/CAM1_GPIO0")
 			(pinfunction "Pin_6_6")
 			(pintype "passive")
 			(teardrops
@@ -50204,7 +50204,7 @@
 			(uuid "c25f34cd-cb41-4272-8b04-b98ecd15ad67")
 		)
 		(pad "7" smd rect
-			(at 2.25 -1.45 180)
+			(at 2.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -50224,10 +50224,10 @@
 			(uuid "ea78c8e7-6fae-4538-b8ea-53fc09bdb7f8")
 		)
 		(pad "8" smd rect
-			(at 1.75 1.45 180)
+			(at 1.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_C_N")
+			(net "/Camera Serial Interface/DPHY1_D3_P")
 			(pinfunction "Pin_8_8")
 			(pintype "passive")
 			(teardrops
@@ -50244,10 +50244,10 @@
 			(uuid "0198a07d-3923-4100-8ba3-645aab432636")
 		)
 		(pad "9" smd rect
-			(at 1.25 -1.45 180)
+			(at 1.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_C_P")
+			(net "/Camera Serial Interface/DPHY1_D3_N")
 			(pinfunction "Pin_9_9")
 			(pintype "passive")
 			(teardrops
@@ -50264,7 +50264,7 @@
 			(uuid "cfdb357e-81b0-48a2-835a-9f1873866dcc")
 		)
 		(pad "10" smd rect
-			(at 0.75 1.45 180)
+			(at 0.75 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -50284,10 +50284,10 @@
 			(uuid "31c741e0-0298-41a6-bc13-c64470423c83")
 		)
 		(pad "11" smd rect
-			(at 0.25 -1.45 180)
+			(at 0.25 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_D2_N")
+			(net "/Camera Serial Interface/DPHY1_D2_P")
 			(pinfunction "Pin_11_11")
 			(pintype "passive")
 			(teardrops
@@ -50304,10 +50304,10 @@
 			(uuid "cdbcd663-fc72-4679-9344-0f32a74a21e7")
 		)
 		(pad "12" smd rect
-			(at -0.25 1.45 180)
+			(at -0.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_D2_P")
+			(net "/Camera Serial Interface/DPHY1_D2_N")
 			(pinfunction "Pin_12_12")
 			(pintype "passive")
 			(teardrops
@@ -50324,7 +50324,7 @@
 			(uuid "8a11a832-0c83-416b-b620-4c623a97aa03")
 		)
 		(pad "13" smd rect
-			(at -0.75 -1.45 180)
+			(at -0.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -50344,10 +50344,10 @@
 			(uuid "50cf55a4-05f5-4ecf-8a3b-fcfcb78751e2")
 		)
 		(pad "14" smd rect
-			(at -1.25 1.45 180)
+			(at -1.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_D3_N")
+			(net "/Camera Serial Interface/DPHY1_C_P")
 			(pinfunction "Pin_14_14")
 			(pintype "passive")
 			(teardrops
@@ -50364,10 +50364,10 @@
 			(uuid "9937fbd0-a835-4515-98eb-692e3d528751")
 		)
 		(pad "15" smd rect
-			(at -1.75 -1.45 180)
+			(at -1.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/DPHY1_D3_P")
+			(net "/Camera Serial Interface/DPHY1_C_N")
 			(pinfunction "Pin_15_15")
 			(pintype "passive")
 			(teardrops
@@ -50384,7 +50384,7 @@
 			(uuid "d1eeb1d7-c1e3-458f-8952-805017568171")
 		)
 		(pad "16" smd rect
-			(at -2.25 1.45 180)
+			(at -2.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -50404,10 +50404,10 @@
 			(uuid "d2d52f0c-5bc1-4c0d-9b80-bb04724b2a96")
 		)
 		(pad "17" smd rect
-			(at -2.75 -1.45 180)
+			(at -2.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/CAM1_GPIO0")
+			(net "/Camera Serial Interface/DPHY1_D1_P")
 			(pinfunction "Pin_17_17")
 			(pintype "passive")
 			(teardrops
@@ -50424,10 +50424,10 @@
 			(uuid "8a631d50-ec73-4616-a9f0-1faf3d535aad")
 		)
 		(pad "18" smd rect
-			(at -3.25 1.45 180)
+			(at -3.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/CAM1_GPIO1")
+			(net "/Camera Serial Interface/DPHY1_D1_N")
 			(pinfunction "Pin_18_18")
 			(pintype "passive")
 			(teardrops
@@ -50444,7 +50444,7 @@
 			(uuid "4732280f-4f90-4e13-b29e-c1305035509a")
 		)
 		(pad "19" smd rect
-			(at -3.75 -1.45 180)
+			(at -3.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "GND")
@@ -50464,10 +50464,10 @@
 			(uuid "6a89ead7-1fa3-41a0-afef-27162d544105")
 		)
 		(pad "20" smd rect
-			(at -4.25 1.45 180)
+			(at -4.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/SCL1")
+			(net "/Camera Serial Interface/DPHY1_D0_P")
 			(pinfunction "Pin_20_20")
 			(pintype "passive")
 			(teardrops
@@ -50484,10 +50484,10 @@
 			(uuid "b85d0f22-f559-4480-a40e-2e551cb88248")
 		)
 		(pad "21" smd rect
-			(at -4.75 -1.45 180)
+			(at -4.75 -1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/Camera Serial Interface/SDA1")
+			(net "/Camera Serial Interface/DPHY1_D0_N")
 			(pinfunction "Pin_21_21")
 			(pintype "passive")
 			(teardrops
@@ -50504,10 +50504,10 @@
 			(uuid "7d10ba9d-aef9-4f00-b39e-07d75445a24b")
 		)
 		(pad "22" smd rect
-			(at -5.25 1.45 180)
+			(at -5.25 1.45)
 			(size 0.6 1.2)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "/RP2354A/+3.3V")
+			(net "GND")
 			(pinfunction "Pin_22_22")
 			(pintype "passive")
 			(teardrops
@@ -50524,7 +50524,7 @@
 			(uuid "e1ed0b88-e433-4109-b235-1681c047e34c")
 		)
 		(pad "MP" smd rect
-			(at -6.25 -1.35 180)
+			(at -6.25 -1.35)
 			(size 0.8 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(teardrops
@@ -50541,7 +50541,7 @@
 			(uuid "1416b502-e625-4afe-9d75-efe457bbe427")
 		)
 		(pad "MP" smd rect
-			(at -6.25 1.35 180)
+			(at -6.25 1.35)
 			(size 0.8 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(teardrops
@@ -50558,7 +50558,7 @@
 			(uuid "7266792a-56e7-4332-9f59-4df3d58183c4")
 		)
 		(pad "MP" smd rect
-			(at 6.25 -1.35 180)
+			(at 6.25 -1.35)
 			(size 0.8 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(teardrops
@@ -50575,7 +50575,7 @@
 			(uuid "1c7ad70a-a23c-4961-9518-e7cadb69c4bb")
 		)
 		(pad "MP" smd rect
-			(at 6.25 1.35 180)
+			(at 6.25 1.35)
 			(size 0.8 1.4)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(teardrops
@@ -52310,7 +52310,7 @@
 			(justify mirror)
 		)
 	)
-	(gr_text "v1.0 11/2026"
+	(gr_text "v1.1 11/2026"
 		(at 134 91.75 0)
 		(layer "B.SilkS")
 		(uuid "fd7bea08-6f84-4879-b5e4-5d59a8a8109d")
@@ -52670,8 +52670,8 @@
 		(uuid "14874249-75e5-4d65-9767-ac9ef4fe485a")
 	)
 	(segment
-		(start 144.44 53.85)
-		(end 146.95 53.85)
+		(start 144.44 53.4)
+		(end 146.95 53.4)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/RP2354A/+3.3V")
@@ -52894,8 +52894,8 @@
 		(uuid "4d8bb21c-cff5-41ec-88ff-db70dcf50105")
 	)
 	(segment
-		(start 147.475 54.375)
-		(end 147.5 54.375)
+		(start 147.475 53.925)
+		(end 147.5 53.925)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/RP2354A/+3.3V")
@@ -53030,16 +53030,16 @@
 		(uuid "7309e4fb-8bc5-4df4-be0f-da7a9ebaf6be")
 	)
 	(segment
-		(start 161.65 53.26)
-		(end 162.19 53.8)
+		(start 161.65 52.81)
+		(end 162.19 53.35)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/RP2354A/+3.3V")
 		(uuid "77522f95-f5d1-4aad-ae3d-416ad4b286f0")
 	)
 	(segment
-		(start 162.19 53.8)
-		(end 163.475 53.8)
+		(start 162.19 53.35)
+		(end 163.475 53.35)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/RP2354A/+3.3V")
@@ -53054,8 +53054,8 @@
 		(uuid "7ed041ac-eb67-49d8-bcf0-5e07d6481b23")
 	)
 	(segment
-		(start 143.85 53.26)
-		(end 144.44 53.85)
+		(start 143.85 52.81)
+		(end 144.44 53.4)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/RP2354A/+3.3V")
@@ -53118,8 +53118,8 @@
 		(uuid "99e83f00-32a2-4433-8f1a-2c50a5e564a0")
 	)
 	(segment
-		(start 161.65 52.345)
-		(end 161.65 53.26)
+		(start 161.65 51.895)
+		(end 161.65 52.81)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/RP2354A/+3.3V")
@@ -53318,7 +53318,7 @@
 		(uuid "f2909bb0-1ced-4f90-b193-c8e1844d6dd5")
 	)
 	(segment
-		(start 163.475 53.8)
+		(start 163.475 53.35)
 		(end 165.575 55.9)
 		(width 0.5)
 		(layer "F.Cu")
@@ -53326,16 +53326,16 @@
 		(uuid "f4a71161-2856-42e1-a05d-5cb2107b65e5")
 	)
 	(segment
-		(start 143.85 53.26)
-		(end 143.85 52.345)
+		(start 143.85 52.81)
+		(end 143.85 51.895)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/RP2354A/+3.3V")
 		(uuid "fcf69758-e706-4800-9792-6dc15ce42006")
 	)
 	(segment
-		(start 146.95 53.85)
-		(end 147.475 54.375)
+		(start 146.95 53.4)
+		(end 147.475 53.925)
 		(width 0.5)
 		(layer "F.Cu")
 		(net "/RP2354A/+3.3V")
@@ -53408,7 +53408,7 @@
 		(uuid "2384dca2-4c12-4b5a-b260-9051ee8d1d86")
 	)
 	(via
-		(at 161.65 53.26)
+		(at 161.65 52.81)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -53465,7 +53465,7 @@
 		(uuid "4314fe82-138f-4ef0-b1d9-8cb8b3dbbb50")
 	)
 	(via
-		(at 143.85 53.26)
+		(at 143.85 52.81)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -53960,8 +53960,8 @@
 		(uuid "1d4e59b6-e01a-4fad-9237-5a33b92ec606")
 	)
 	(segment
-		(start 136.35 55.245)
-		(end 136.35 56.4)
+		(start 136.35 54.795)
+		(end 136.35 55.95)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "GND")
@@ -54424,8 +54424,8 @@
 		(uuid "b45070c2-bdaa-49ed-be47-406754b5fd75")
 	)
 	(segment
-		(start 139.35 55.245)
-		(end 139.35 56.4)
+		(start 139.35 54.795)
+		(end 139.35 55.95)
 		(width 0.25)
 		(layer "F.Cu")
 		(net "GND")
@@ -54732,7 +54732,7 @@
 		(uuid "01bcf040-5c14-4bfa-b79b-cc159efe85d7")
 	)
 	(via
-		(at 152.65 51.15)
+		(at 152.65 50.7)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -54751,7 +54751,7 @@
 		(uuid "01c9f415-1c09-4ee6-900e-fdece18cd5ff")
 	)
 	(via
-		(at 148 56.6)
+		(at 148 56.15)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -55112,7 +55112,7 @@
 		(uuid "10c35966-c180-4ab3-ab11-73522c65a06b")
 	)
 	(via
-		(at 158.47 54.04)
+		(at 158.47 53.59)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -55131,7 +55131,7 @@
 		(uuid "112b9964-e48a-4ab7-a787-d6ce5a89e605")
 	)
 	(via
-		(at 150.8 56.6)
+		(at 150.8 56.15)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -55321,7 +55321,7 @@
 		(uuid "15e82188-a2d1-47a6-b55d-f29b522319b4")
 	)
 	(via
-		(at 144.6 56.46)
+		(at 144.6 56.01)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -55929,7 +55929,7 @@
 		(uuid "24df098e-bdfb-4bd6-951b-645bcda5a660")
 	)
 	(via
-		(at 140.85 51.15)
+		(at 140.85 50.7)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -55967,7 +55967,7 @@
 		(uuid "25b2bd24-b242-4dc3-b0ec-0f3c39e04ee9")
 	)
 	(via
-		(at 155.65 51.15)
+		(at 155.65 50.7)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -56366,7 +56366,7 @@
 		(uuid "2d9b71c5-c0b8-4df3-9b61-dcdc8ab76cf9")
 	)
 	(via
-		(at 147.5 51.9)
+		(at 147.5 51.45)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -56575,7 +56575,7 @@
 		(uuid "363680be-5a74-4359-98a7-1ed020c67256")
 	)
 	(via
-		(at 150.8 51)
+		(at 150.8 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -56613,7 +56613,7 @@
 		(uuid "36be286a-1b8c-4720-9f77-94a21af0f683")
 	)
 	(via
-		(at 158.65 51.15)
+		(at 158.65 50.7)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -56708,7 +56708,7 @@
 		(uuid "37b22872-bb19-42c9-8f93-a94f56cb418c")
 	)
 	(via
-		(at 137.85 51.15)
+		(at 137.85 50.7)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -56765,7 +56765,7 @@
 		(uuid "38ede6d8-6b7a-4f60-905d-6715480585b2")
 	)
 	(via
-		(at 159.2 51)
+		(at 159.2 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -57031,7 +57031,7 @@
 		(uuid "3f5ea239-0a19-4409-87da-84cb8a196922")
 	)
 	(via
-		(at 142.31 54.18)
+		(at 142.31 53.73)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -58038,7 +58038,7 @@
 		(uuid "60f317e5-1843-4e97-bf6b-1759b53c33b8")
 	)
 	(via
-		(at 133.1 51)
+		(at 133.1 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -58095,7 +58095,7 @@
 		(uuid "61ab6f83-3277-4ace-befc-3f3e9002582e")
 	)
 	(via
-		(at 136.35 56.4)
+		(at 136.35 55.95)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -58190,7 +58190,7 @@
 		(uuid "64cfda2c-d541-4127-bcd2-019db8345a8f")
 	)
 	(via
-		(at 155.7 53.9)
+		(at 155.7 53.45)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -58399,7 +58399,7 @@
 		(uuid "69e43f0b-7099-492f-a250-a53055622520")
 	)
 	(via
-		(at 143.3 51)
+		(at 143.3 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -58589,7 +58589,7 @@
 		(uuid "6e53caae-a9ed-4713-a300-f6d385786537")
 	)
 	(via
-		(at 160 56.3)
+		(at 160 55.85)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -58931,7 +58931,7 @@
 		(uuid "75f4357c-9473-46eb-a2c1-77ae57b302fd")
 	)
 	(via
-		(at 150.85 53.85)
+		(at 150.85 53.4)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -59444,7 +59444,7 @@
 		(uuid "82974e9a-22db-4159-8057-de5ab6eaf37d")
 	)
 	(via
-		(at 164 51)
+		(at 164 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -59691,7 +59691,7 @@
 		(uuid "87719e55-5e91-4f38-8d44-966717168713")
 	)
 	(via
-		(at 139.35 56.4)
+		(at 139.35 55.95)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -60318,7 +60318,7 @@
 		(uuid "a0d3d6d0-aa2f-4fd0-99bb-b40b3cfb67ea")
 	)
 	(via
-		(at 142.4 56.25)
+		(at 142.4 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -61024,7 +61024,7 @@
 		(uuid "ba56faf8-0bee-4003-afde-1ad44d58821e")
 	)
 	(via
-		(at 132.9 56.5)
+		(at 132.9 56.05)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -61955,7 +61955,7 @@
 		(uuid "d09e50c5-233d-4126-aaa4-7aafe9a9eb4c")
 	)
 	(via
-		(at 148.6 53)
+		(at 148.6 52.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -62468,7 +62468,7 @@
 		(uuid "e229bd86-eef4-4d27-a733-661eb8174bfc")
 	)
 	(via
-		(at 131.3 51)
+		(at 131.3 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -62639,7 +62639,7 @@
 		(uuid "e6da5631-2bc5-4735-9e8f-33892ae918e6")
 	)
 	(via
-		(at 147.5 51)
+		(at 147.5 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -62772,7 +62772,7 @@
 		(uuid "ecdff55a-6439-4e34-b103-81a567937440")
 	)
 	(via
-		(at 146 51)
+		(at 146 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -62943,7 +62943,7 @@
 		(uuid "f319c217-248c-491c-978a-0fe1d0c2af5c")
 	)
 	(via
-		(at 149 51)
+		(at 149 50.55)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -63247,7 +63247,7 @@
 		(uuid "fb481548-d05c-4b6b-a641-e3a39362e572")
 	)
 	(via
-		(at 134.85 51.15)
+		(at 134.85 50.7)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -73032,8 +73032,8 @@
 		(uuid "65b30b1d-3d91-47cd-aff8-494465fdc669")
 	)
 	(segment
-		(start 160.65 52.345)
-		(end 160.65 56.85)
+		(start 160.65 51.895)
+		(end 160.65 56.4)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/SCL1")
@@ -73118,7 +73118,7 @@
 		(uuid "3555aa48-43e3-4a0f-8e5a-f5572bff04a2")
 	)
 	(via
-		(at 160.65 56.85)
+		(at 160.65 56.4)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -73304,7 +73304,7 @@
 	)
 	(segment
 		(start 159.5 58)
-		(end 160.65 56.85)
+		(end 160.65 56.4)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/SCL1")
@@ -75581,8 +75581,8 @@
 		(uuid "f5b27680-d018-47dd-be9a-ae77b55add72")
 	)
 	(segment
-		(start 133.85 52.345)
-		(end 133.85 53.355767)
+		(start 133.85 51.895)
+		(end 133.85 52.905767)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_D0_N")
@@ -75597,7 +75597,7 @@
 		(uuid "8928ba44-3734-44bf-851b-69b610604fce")
 	)
 	(via
-		(at 133.85 53.355767)
+		(at 133.85 52.905767)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -75635,7 +75635,7 @@
 		(uuid "a013f17a-86b3-451e-8b1a-8a1b25cb0a77")
 	)
 	(segment
-		(start 133.85 53.355767)
+		(start 133.85 52.905767)
 		(end 133.85 58.1828)
 		(width 0.2)
 		(layer "B.Cu")
@@ -75667,8 +75667,8 @@
 		(uuid "085bf807-6fcb-42c2-8083-5a3cbd40601f")
 	)
 	(segment
-		(start 134.475 55.245)
-		(end 134.475 56.25)
+		(start 134.475 54.795)
+		(end 134.475 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_D0_P")
@@ -75699,7 +75699,7 @@
 		(uuid "a5760c78-4dc4-44e8-9a4d-8c17b15e612b")
 	)
 	(via
-		(at 134.475 56.25)
+		(at 134.475 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -75746,7 +75746,7 @@
 	)
 	(segment
 		(start 134.475 58.2422)
-		(end 134.475 56.25)
+		(end 134.475 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D0_P")
@@ -75801,8 +75801,8 @@
 		(uuid "e2655d0e-daf8-4893-8265-2dd58667ede7")
 	)
 	(segment
-		(start 135.225 55.245)
-		(end 135.225 56.25)
+		(start 135.225 54.795)
+		(end 135.225 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_D1_N")
@@ -75828,7 +75828,7 @@
 		(uuid "1e458e21-9c56-4f77-9687-d8d583dc522c")
 	)
 	(via
-		(at 135.225 56.25)
+		(at 135.225 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -75864,7 +75864,7 @@
 	)
 	(segment
 		(start 135.225 58.3578)
-		(end 135.225 56.25)
+		(end 135.225 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D1_N")
@@ -75879,8 +75879,8 @@
 		(uuid "dd35d8a0-890f-417c-ac7f-24ab68f88b36")
 	)
 	(segment
-		(start 135.85 52.345)
-		(end 135.85 53.367507)
+		(start 135.85 51.895)
+		(end 135.85 52.917507)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_D1_P")
@@ -75895,7 +75895,7 @@
 		(uuid "81cec461-b9c8-40f5-b9e8-2da05623a927")
 	)
 	(via
-		(at 135.85 53.367507)
+		(at 135.85 52.917507)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -75941,8 +75941,8 @@
 		(uuid "025bd57e-bb69-4f5d-9510-076a60ff8fca")
 	)
 	(segment
-		(start 135.85 53.367507)
-		(end 135.825 53.392507)
+		(start 135.85 52.917507)
+		(end 135.825 52.942507)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D1_P")
@@ -75957,7 +75957,7 @@
 		(uuid "8e3c804e-f59e-44ba-b81a-af28ea5329e9")
 	)
 	(segment
-		(start 135.825 53.392507)
+		(start 135.825 52.942507)
 		(end 135.825 58.3922)
 		(width 0.2)
 		(layer "B.Cu")
@@ -75965,8 +75965,8 @@
 		(uuid "f8c218e2-94db-4d74-939d-20921be4f693")
 	)
 	(segment
-		(start 136.85 52.345)
-		(end 136.85 53.379248)
+		(start 136.85 51.895)
+		(end 136.85 52.929248)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_C_N")
@@ -76000,7 +76000,7 @@
 		(uuid "0c653bda-4440-4212-b4aa-067178092876")
 	)
 	(via
-		(at 136.85 53.379248)
+		(at 136.85 52.929248)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -76027,8 +76027,8 @@
 		(uuid "335be866-0ac9-4403-ba75-39d325ea88ca")
 	)
 	(segment
-		(start 136.85 53.379248)
-		(end 136.875 53.404248)
+		(start 136.85 52.929248)
+		(end 136.875 52.954248)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_C_N")
@@ -76043,7 +76043,7 @@
 		(uuid "a00f45de-9589-42fb-943b-10ec80c3228e")
 	)
 	(segment
-		(start 136.875 53.404248)
+		(start 136.875 52.954248)
 		(end 136.875 58.8078)
 		(width 0.2)
 		(layer "B.Cu")
@@ -76083,15 +76083,15 @@
 		(uuid "a680e10d-7e35-404b-bc5a-b473455035d2")
 	)
 	(segment
-		(start 137.475 55.245)
-		(end 137.475 56.25)
+		(start 137.475 54.795)
+		(end 137.475 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_C_P")
 		(uuid "caaddc70-c35c-419e-a08d-1ff0d33a3159")
 	)
 	(via
-		(at 137.475 56.25)
+		(at 137.475 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -76138,7 +76138,7 @@
 	)
 	(segment
 		(start 137.475 58.8422)
-		(end 137.475 56.25)
+		(end 137.475 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_C_P")
@@ -76177,8 +76177,8 @@
 		(uuid "08c69ccf-acf5-4bfd-a46a-f13e822a8262")
 	)
 	(segment
-		(start 138.225 55.245)
-		(end 138.225 56.25)
+		(start 138.225 54.795)
+		(end 138.225 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_D2_N")
@@ -76201,7 +76201,7 @@
 		(uuid "733fee6d-8c7f-4370-bcb8-3d4ba8b1e184")
 	)
 	(via
-		(at 138.225 56.25)
+		(at 138.225 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -76264,15 +76264,15 @@
 	)
 	(segment
 		(start 138.225 58.9578)
-		(end 138.225 56.25)
+		(end 138.225 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D2_N")
 		(uuid "d855e4dd-f47d-4d77-86c3-94d07f11b540")
 	)
 	(segment
-		(start 138.85 52.345)
-		(end 138.85 53.363594)
+		(start 138.85 51.895)
+		(end 138.85 52.913594)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_D2_P")
@@ -76295,7 +76295,7 @@
 		(uuid "8acca6f5-65f7-4537-8536-0649c757aa84")
 	)
 	(via
-		(at 138.85 53.363594)
+		(at 138.85 52.913594)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -76333,8 +76333,8 @@
 		(uuid "8a24d695-db43-45c6-be63-37454f712acf")
 	)
 	(segment
-		(start 138.825 53.388594)
-		(end 138.85 53.363594)
+		(start 138.825 52.938594)
+		(end 138.85 52.913594)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D2_P")
@@ -76350,7 +76350,7 @@
 	)
 	(segment
 		(start 138.825 58.9922)
-		(end 138.825 53.388594)
+		(end 138.825 52.938594)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D2_P")
@@ -76373,8 +76373,8 @@
 		(uuid "4e0a0576-d5c8-428f-90e1-706b05083fe8")
 	)
 	(segment
-		(start 139.85 52.345)
-		(end 139.85 53.379248)
+		(start 139.85 51.895)
+		(end 139.85 52.929248)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_D3_N")
@@ -76400,7 +76400,7 @@
 		(uuid "574f2520-c072-42da-a6c8-ae1791b6fbb8")
 	)
 	(via
-		(at 139.85 53.379248)
+		(at 139.85 52.929248)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -76436,15 +76436,15 @@
 	)
 	(segment
 		(start 139.875 59.4078)
-		(end 139.875 53.404248)
+		(end 139.875 52.954248)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D3_N")
 		(uuid "e9150e8b-714a-4f17-99fa-46ce0a914ed8")
 	)
 	(segment
-		(start 139.875 53.404248)
-		(end 139.85 53.379248)
+		(start 139.875 52.954248)
+		(end 139.85 52.929248)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D3_N")
@@ -76475,8 +76475,8 @@
 		(uuid "a37ea6a4-97f0-4427-8ca5-0af0c8d4bb81")
 	)
 	(segment
-		(start 140.475 55.245)
-		(end 140.475 56.25)
+		(start 140.475 54.795)
+		(end 140.475 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY0_D3_P")
@@ -76510,7 +76510,7 @@
 		(uuid "2b930290-906d-40b3-a6e7-a9117f32cfe6")
 	)
 	(via
-		(at 140.475 56.25)
+		(at 140.475 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -76538,7 +76538,7 @@
 	)
 	(segment
 		(start 140.475 59.4422)
-		(end 140.475 56.25)
+		(end 140.475 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY0_D3_P")
@@ -76577,8 +76577,8 @@
 		(uuid "0c30a4b2-cba0-4853-89e9-25940bba5d78")
 	)
 	(segment
-		(start 141.35 56.05)
-		(end 141.35 55.74)
+		(start 141.35 55.6)
+		(end 141.35 55.29)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/CAM0_GPIO0")
@@ -76593,7 +76593,7 @@
 		(uuid "28ee4ab7-c088-4c8d-9e44-7772a242cee4")
 	)
 	(segment
-		(start 141.35 56.05)
+		(start 141.35 55.6)
 		(end 143.25 57.95)
 		(width 0.15)
 		(layer "F.Cu")
@@ -76765,24 +76765,24 @@
 		(uuid "4d26f503-8cbd-4488-a6ca-8de5e954a652")
 	)
 	(segment
-		(start 141.886863 53.016863)
-		(end 141.886863 52.836863)
+		(start 141.886863 52.566863)
+		(end 141.886863 52.386863)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/CAM0_GPIO1")
 		(uuid "5f61a5d4-e278-4b55-b313-129c30824316")
 	)
 	(segment
-		(start 143.12 54.25)
-		(end 141.886863 53.016863)
+		(start 143.12 53.8)
+		(end 141.886863 52.566863)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/CAM0_GPIO1")
 		(uuid "7f976adb-353b-4858-967a-dd571d577616")
 	)
 	(segment
-		(start 143.5 54.25)
-		(end 143.12 54.25)
+		(start 143.5 53.8)
+		(end 143.12 53.8)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/CAM0_GPIO1")
@@ -76816,7 +76816,7 @@
 		(uuid "48f4e87b-437c-4a3d-80a8-e1e0af4e4211")
 	)
 	(via
-		(at 143.5 54.25)
+		(at 143.5 53.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -76836,7 +76836,7 @@
 	)
 	(segment
 		(start 148.9 59.65)
-		(end 143.5 54.25)
+		(end 143.5 53.8)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/CAM0_GPIO1")
@@ -76859,8 +76859,8 @@
 		(uuid "08caa2b3-d813-420e-91de-e0deb5eadaf4")
 	)
 	(segment
-		(start 143.05 53.35)
-		(end 143.05 52.545)
+		(start 143.05 52.9)
+		(end 143.05 52.095)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/SCL0")
@@ -76875,8 +76875,8 @@
 		(uuid "70a7ceae-7fa2-44ef-a658-23cf36db2fd3")
 	)
 	(segment
-		(start 143.05 52.545)
-		(end 143.042929 52.537929)
+		(start 143.05 52.095)
+		(end 143.042929 52.087929)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/SCL0")
@@ -76891,7 +76891,7 @@
 		(uuid "a5365e60-0da3-4ed8-bdfa-8668b099660a")
 	)
 	(via
-		(at 143.05 53.35)
+		(at 143.05 52.9)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -76930,7 +76930,7 @@
 	)
 	(segment
 		(start 143.05 61.35)
-		(end 143.05 53.35)
+		(end 143.05 52.9)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/SCL0")
@@ -76945,8 +76945,8 @@
 		(uuid "855d5885-c789-45e3-ab9c-9bcbe94b4b21")
 	)
 	(segment
-		(start 143.6 55.495)
-		(end 143.543431 55.438431)
+		(start 143.6 55.045)
+		(end 143.543431 54.988431)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/SDA0")
@@ -76969,8 +76969,8 @@
 		(uuid "8c139fad-68c5-4d10-b6a3-7317f6c57fdc")
 	)
 	(segment
-		(start 143.6 56.25)
-		(end 143.6 55.495)
+		(start 143.6 55.8)
+		(end 143.6 55.045)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/SDA0")
@@ -77004,7 +77004,7 @@
 		(uuid "85ab3f8e-ede9-402b-9eb3-3ea2519219d0")
 	)
 	(via
-		(at 143.6 56.25)
+		(at 143.6 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -77040,7 +77040,7 @@
 	)
 	(segment
 		(start 143.6 59.55)
-		(end 143.6 56.25)
+		(end 143.6 55.8)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/SDA0")
@@ -78518,7 +78518,7 @@
 	)
 	(segment
 		(start 136 60.85)
-		(end 131.085 55.935)
+		(end 131.085 55.485)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Rasperry Pi Compute Module 5/USB2_P")
@@ -78557,7 +78557,7 @@
 		(uuid "69c3531d-5b78-4991-8d9c-bb0626953014")
 	)
 	(segment
-		(start 131.085 55.935)
+		(start 131.085 55.485)
 		(end 130.3 55.935)
 		(width 0.2)
 		(layer "F.Cu")
@@ -78692,7 +78692,7 @@
 	)
 	(segment
 		(start 134.6 60.184974)
-		(end 131.250026 56.835)
+		(end 131.250026 56.385)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Rasperry Pi Compute Module 5/USB2_N")
@@ -78739,7 +78739,7 @@
 		(uuid "deaee49b-4911-4e0d-9eb9-73453ac9bb8e")
 	)
 	(segment
-		(start 131.250026 56.835)
+		(start 131.250026 56.385)
 		(end 130.3 56.835)
 		(width 0.2)
 		(layer "F.Cu")
@@ -79711,8 +79711,8 @@
 		(uuid "1511dbd4-f744-486d-a5d8-47bf16957a9b")
 	)
 	(segment
-		(start 161.15 55.245)
-		(end 161.15 56.45)
+		(start 161.15 54.795)
+		(end 161.15 56)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/SDA1")
@@ -79751,7 +79751,7 @@
 		(uuid "a3037863-c657-46a9-8b62-8d2ffefd6bef")
 	)
 	(segment
-		(start 161.15 56.45)
+		(start 161.15 56)
 		(end 161.15 57.3)
 		(width 0.15)
 		(layer "F.Cu")
@@ -81722,8 +81722,8 @@
 		(uuid "295e4b4b-ccce-43ee-93c6-26d5518e1e2d")
 	)
 	(segment
-		(start 159.1 53.25)
-		(end 159.513137 52.836863)
+		(start 159.1 52.8)
+		(end 159.513137 52.386863)
 		(width 0.15)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/CAM1_GPIO1")
@@ -81778,7 +81778,7 @@
 		(uuid "f776c822-1da4-461a-b4f6-1f23e9a8ce50")
 	)
 	(via
-		(at 159.1 53.25)
+		(at 159.1 52.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -81903,7 +81903,7 @@
 	)
 	(segment
 		(start 159.1 64.634314)
-		(end 159.1 53.25)
+		(end 159.1 52.8)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/CAM1_GPIO1")
@@ -81950,7 +81950,7 @@
 		(uuid "b5113b95-c754-435e-b63f-e1b2dded8964")
 	)
 	(segment
-		(start 159.15 55.245)
+		(start 159.15 54.795)
 		(end 159.15 58.65)
 		(width 0.15)
 		(layer "F.Cu")
@@ -81974,8 +81974,8 @@
 		(uuid "05b3019a-0d2d-46c5-be4a-c5b7716dd477")
 	)
 	(segment
-		(start 151.65 52.345)
-		(end 151.65 53.377536)
+		(start 151.65 51.895)
+		(end 151.65 52.927536)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D0_N")
@@ -82017,7 +82017,7 @@
 		(uuid "dad93b46-fc78-4ecd-90fc-1204d9f686e6")
 	)
 	(via
-		(at 151.65 53.377536)
+		(at 151.65 52.927536)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82052,7 +82052,7 @@
 		(uuid "1c263560-2dc6-463c-83f0-7abc4eb736ae")
 	)
 	(segment
-		(start 151.65 53.377536)
+		(start 151.65 52.927536)
 		(end 151.65 60.5172)
 		(width 0.2)
 		(layer "B.Cu")
@@ -82060,8 +82060,8 @@
 		(uuid "c0e41c3c-abee-49b0-aad7-9204858bd642")
 	)
 	(segment
-		(start 152.275 55.245)
-		(end 152.275 56.25)
+		(start 152.275 54.795)
+		(end 152.275 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D0_P")
@@ -82095,7 +82095,7 @@
 		(uuid "5076347c-af89-47a8-a8fb-442ef3ff618c")
 	)
 	(via
-		(at 152.275 56.25)
+		(at 152.275 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82123,7 +82123,7 @@
 	)
 	(segment
 		(start 152.275 60.4578)
-		(end 152.275 56.25)
+		(end 152.275 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY1_D0_P")
@@ -82154,8 +82154,8 @@
 		(uuid "2d4d4e9e-b05c-4050-8d1d-784bc788b971")
 	)
 	(segment
-		(start 153.025 55.245)
-		(end 153.025 56.25)
+		(start 153.025 54.795)
+		(end 153.025 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D1_N")
@@ -82205,7 +82205,7 @@
 		(uuid "64012145-08bf-41fa-bf0b-d7c2fc08c23e")
 	)
 	(via
-		(at 153.025 56.25)
+		(at 153.025 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82249,15 +82249,15 @@
 	)
 	(segment
 		(start 153.025 60.3422)
-		(end 153.025 56.25)
+		(end 153.025 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY1_D1_N")
 		(uuid "7361b871-771a-48c6-83c0-97a39ca036f9")
 	)
 	(segment
-		(start 153.65 52.345)
-		(end 153.65 53.361882)
+		(start 153.65 51.895)
+		(end 153.65 52.911882)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D1_P")
@@ -82272,7 +82272,7 @@
 		(uuid "fedb2aa2-a79b-469a-908e-fcb1c51f62bc")
 	)
 	(via
-		(at 153.65 53.361882)
+		(at 153.65 52.911882)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82318,7 +82318,7 @@
 		(uuid "018ae833-eb14-447b-b5b6-66849eef9759")
 	)
 	(segment
-		(start 153.65 53.361882)
+		(start 153.65 52.911882)
 		(end 153.65 60.2828)
 		(width 0.2)
 		(layer "B.Cu")
@@ -82334,8 +82334,8 @@
 		(uuid "ac083db2-f5f3-4598-bc76-83f37b6c4910")
 	)
 	(segment
-		(start 154.65 52.345)
-		(end 154.65 53.363838)
+		(start 154.65 51.895)
+		(end 154.65 52.913838)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_C_N")
@@ -82369,7 +82369,7 @@
 		(uuid "6716fc09-ca2c-4d71-a2c5-00a6a04cb299")
 	)
 	(via
-		(at 154.65 53.363838)
+		(at 154.65 52.913838)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82396,7 +82396,7 @@
 		(uuid "697cc8d3-a02e-4046-b738-d89afc7c6163")
 	)
 	(segment
-		(start 154.65 53.363838)
+		(start 154.65 52.913838)
 		(end 154.65 59.9172)
 		(width 0.2)
 		(layer "B.Cu")
@@ -82444,8 +82444,8 @@
 		(uuid "63210d3d-26fe-4787-ace0-4bb1849f4df0")
 	)
 	(segment
-		(start 155.275 55.245)
-		(end 155.275 56.25)
+		(start 155.275 54.795)
+		(end 155.275 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_C_P")
@@ -82471,7 +82471,7 @@
 		(uuid "542ca3c8-4c55-4d71-b7b5-f76e6ac535bc")
 	)
 	(via
-		(at 155.275 56.25)
+		(at 155.275 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82491,7 +82491,7 @@
 	)
 	(segment
 		(start 155.275 59.8578)
-		(end 155.275 56.25)
+		(end 155.275 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY1_C_P")
@@ -82546,8 +82546,8 @@
 		(uuid "8498efaf-8322-4e9f-a6e3-8c9384ecdf32")
 	)
 	(segment
-		(start 156.025 55.245)
-		(end 156.025 56.25)
+		(start 156.025 54.795)
+		(end 156.025 55.8)
 		(width 0.21)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D2_N")
@@ -82562,7 +82562,7 @@
 		(uuid "f95f8a06-8eca-4af7-8f3a-789a9044939a")
 	)
 	(via
-		(at 156.025 56.25)
+		(at 156.025 55.8)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82617,7 +82617,7 @@
 	)
 	(segment
 		(start 156.025 59.7422)
-		(end 156.025 56.25)
+		(end 156.025 55.8)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY1_D2_N")
@@ -82640,8 +82640,8 @@
 		(uuid "11c5c426-baae-4a72-89c3-070846536c5d")
 	)
 	(segment
-		(start 157.65 53.2)
-		(end 157.65 52.345)
+		(start 157.65 52.75)
+		(end 157.65 51.895)
 		(width 0.127)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D3_N")
@@ -82656,7 +82656,7 @@
 		(uuid "6387c2b2-c62c-4113-afba-65c052c18278")
 	)
 	(segment
-		(start 157.65 56.7285)
+		(start 157.65 56.2785)
 		(end 156.8885 57.49)
 		(width 0.127)
 		(layer "F.Cu")
@@ -82672,7 +82672,7 @@
 		(uuid "ef85b566-84a0-4cea-ba39-a023eb3ec942")
 	)
 	(via
-		(at 157.65 56.7285)
+		(at 157.65 56.2785)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82692,7 +82692,7 @@
 		(uuid "68b74913-0aea-44fc-a923-2b6184389dc4")
 	)
 	(via
-		(at 157.65 53.2)
+		(at 157.65 52.75)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82712,8 +82712,8 @@
 		(uuid "b919af4f-d4ea-4573-a1be-701ad07d723e")
 	)
 	(segment
-		(start 157.65 56.7285)
-		(end 157.65 53.2)
+		(start 157.65 56.2785)
+		(end 157.65 52.75)
 		(width 0.127)
 		(layer "B.Cu")
 		(net "/Camera Serial Interface/DPHY1_D3_N")
@@ -82728,15 +82728,15 @@
 		(uuid "01c84d0a-a20a-4a97-b26e-f6e7034d5c68")
 	)
 	(segment
-		(start 156.65 52.345)
-		(end 156.65 53.363838)
+		(start 156.65 51.895)
+		(end 156.65 52.913838)
 		(width 0.2)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D2_P")
 		(uuid "9a2e8ba9-1baf-4d4d-b7e7-05dddad8bb9d")
 	)
 	(via
-		(at 156.65 53.363838)
+		(at 156.65 52.913838)
 		(size 0.45)
 		(drill 0.2)
 		(layers "F.Cu" "B.Cu")
@@ -82774,7 +82774,7 @@
 		(uuid "f963331f-10e1-4485-bf82-d7969f3ee13a")
 	)
 	(segment
-		(start 156.65 53.363838)
+		(start 156.65 52.913838)
 		(end 156.65 59.6828)
 		(width 0.2)
 		(layer "B.Cu")
@@ -82799,7 +82799,7 @@
 	)
 	(segment
 		(start 157.21 57.89)
-		(end 158.15 56.95)
+		(end 158.15 56.5)
 		(width 0.127)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D3_P")
@@ -82822,8 +82822,8 @@
 		(uuid "4dc4f965-ecd8-4e4b-a39c-ed9293ba269f")
 	)
 	(segment
-		(start 158.15 55.245)
-		(end 158.05 55.245)
+		(start 158.15 54.795)
+		(end 158.05 54.795)
 		(width 0.127)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D3_P")
@@ -82838,8 +82838,8 @@
 		(uuid "c38b962b-6ed4-4680-8471-c41dd646bd38")
 	)
 	(segment
-		(start 158.15 56.95)
-		(end 158.15 55.245)
+		(start 158.15 56.5)
+		(end 158.15 54.795)
 		(width 0.127)
 		(layer "F.Cu")
 		(net "/Camera Serial Interface/DPHY1_D3_P")
@@ -82985,42 +82985,6 @@
 				(xy 102.550632 56.536806) (xy 102.547292 56.528536) (xy 102.547305 56.526778) (xy 102.548212 56.522355)
 				(xy 102.741092 56.061893) (xy 102.743641 56.058109) (xy 102.74581 56.055958) (xy 102.754048 56.052567)
 				(xy 102.88489 56.052567)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D0_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30232)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 133.955 52.91009) (xy 133.745 52.91009) (xy 133.629323 53.311872) (xy 133.85 53.36109) (xy 134.070677 53.311872)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 133.948345 52.910981) (xy 133.950853 52.91202) (xy 133.956453 52.916886) (xy 133.956683 52.917276)
-				(xy 133.957848 52.919982) (xy 134.066592 53.297685) (xy 134.066975 53.302236) (xy 134.066775 53.304006)
-				(xy 134.062441 53.311842) (xy 134.062439 53.311843) (xy 134.061298 53.312752) (xy 134.056555 53.31502)
-				(xy 133.853807 53.36024) (xy 133.85126 53.360521) (xy 133.84874 53.360521) (xy 133.846193 53.36024)
-				(xy 133.64373 53.315084) (xy 133.639557 53.313243) (xy 133.638098 53.312218) (xy 133.633295 53.304664)
-				(xy 133.633042 53.303213) (xy 133.633325 53.297966) (xy 133.633406 53.297685) (xy 133.74192 52.920784)
-				(xy 133.744009 52.916737) (xy 133.745708 52.914606) (xy 133.751953 52.910568) (xy 133.752253 52.91049)
-				(xy 133.752393 52.910455) (xy 133.755292 52.91009) (xy 133.943867 52.91009)
 			)
 		)
 	)
@@ -83338,41 +83302,6 @@
 				(xy 107.479112 68.382647) (xy 107.478718 68.381946) (xy 107.477514 68.378828) (xy 107.400157 68.040687)
 				(xy 107.400027 68.036127) (xy 107.400595 68.03277) (xy 107.403856 68.026454) (xy 107.496762 67.933548)
 				(xy 107.500557 67.931014) (xy 107.503241 67.929903) (xy 107.510288 67.929299)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/CAM1_GPIO1")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30104)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 159.139835 53.104099) (xy 159.245901 53.210165) (xy 159.829264 52.945) (xy 159.828207 52.521793)
-				(xy 159.35 52.575736)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 159.817464 52.523899) (xy 159.819178 52.524393) (xy 159.826176 52.529974) (xy 159.826782 52.53107)
-				(xy 159.828243 52.536702) (xy 159.829239 52.935119) (xy 159.828359 52.9396) (xy 159.827181 52.942463)
-				(xy 159.821203 52.948662) (xy 159.255399 53.205847) (xy 159.250951 53.206889) (xy 159.247985 53.206989)
-				(xy 159.241292 53.205156) (xy 159.241253 53.205131) (xy 159.239282 53.203546) (xy 159.146924 53.111188)
-				(xy 159.144388 53.107393) (xy 159.143213 53.104557) (xy 159.143152 53.095759) (xy 159.346548 52.58441)
-				(xy 159.349029 52.580582) (xy 159.351286 52.57826) (xy 159.358361 52.574792) (xy 159.81292 52.523516)
 			)
 		)
 	)
@@ -83704,40 +83633,6 @@
 				(xy 121.150447 123.098069) (xy 121.15035 123.097685) (xy 121.15 123.094843) (xy 121.15 121.716032)
 				(xy 121.150888 121.71156) (xy 121.151945 121.709009) (xy 121.156749 121.703446) (xy 121.157087 121.703244)
 				(xy 121.159721 121.702082) (xy 122.141232 121.407629) (xy 122.145774 121.407197)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D3_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30122)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 158.0865 56.145) (xy 158.2135 56.145) (xy 158.45 55.845) (xy 158.15 55.244) (xy 157.85 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 158.158447 55.262949) (xy 158.159123 55.263625) (xy 158.161318 55.266673) (xy 158.445645 55.836277)
-				(xy 158.446848 55.84068) (xy 158.447068 55.843802) (xy 158.444585 55.851867) (xy 158.218455 56.138714)
-				(xy 158.214986 56.141678) (xy 158.211722 56.143507) (xy 158.206003 56.145) (xy 158.094501 56.145)
-				(xy 158.090024 56.144109) (xy 158.086565 56.142676) (xy 158.081857 56.139111) (xy 157.856035 55.852656)
-				(xy 157.853963 55.84859) (xy 157.853113 55.845577) (xy 157.853904 55.837176) (xy 158.138494 55.267049)
-				(xy 158.141281 55.26345) (xy 158.142502 55.262389) (xy 158.150992 55.259551)
 			)
 		)
 	)
@@ -84517,40 +84412,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D2_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30115)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 156.55 53.245) (xy 156.75 53.245) (xy 156.95 52.945) (xy 156.65 52.344) (xy 156.35 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 156.658447 52.362949) (xy 156.659123 52.363625) (xy 156.661318 52.366673) (xy 156.945929 52.936846)
-				(xy 156.947132 52.941249) (xy 156.947364 52.944543) (xy 156.945428 52.951855) (xy 156.754763 53.237853)
-				(xy 156.751542 53.241082) (xy 156.748652 53.243019) (xy 156.742138 53.245) (xy 156.558589 53.245)
-				(xy 156.554111 53.244109) (xy 156.550896 53.242777) (xy 156.545639 53.238458) (xy 156.355054 52.952581)
-				(xy 156.353311 52.948361) (xy 156.35267 52.94512) (xy 156.353679 52.937627) (xy 156.638494 52.367049)
-				(xy 156.641281 52.36345) (xy 156.642502 52.362389) (xy 156.650992 52.359551)
-			)
-		)
-	)
-	(zone
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -84618,40 +84479,6 @@
 				(xy 108.230063 65.541296) (xy 108.241361 65.53) (xy 108.313033 65.458327) (xy 108.313032 65.458326)
 				(xy 108.313401 65.457958) (xy 108.314206 65.45391) (xy 108.317591 65.447739) (xy 108.317661 65.447672)
 				(xy 108.319695 65.446113) (xy 108.615833 65.267059) (xy 108.620117 65.265507) (xy 108.622391 65.265161)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_C_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30116)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 154.55 53.245) (xy 154.75 53.245) (xy 154.95 52.945) (xy 154.65 52.344) (xy 154.35 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 154.658447 52.362949) (xy 154.659123 52.363625) (xy 154.661318 52.366673) (xy 154.945929 52.936846)
-				(xy 154.947132 52.941249) (xy 154.947364 52.944543) (xy 154.945428 52.951855) (xy 154.754763 53.237853)
-				(xy 154.751542 53.241082) (xy 154.748652 53.243019) (xy 154.742138 53.245) (xy 154.558589 53.245)
-				(xy 154.554111 53.244109) (xy 154.550896 53.242777) (xy 154.545639 53.238458) (xy 154.355054 52.952581)
-				(xy 154.353311 52.948361) (xy 154.35267 52.94512) (xy 154.353679 52.937627) (xy 154.638494 52.367049)
-				(xy 154.641281 52.36345) (xy 154.642502 52.362389) (xy 154.650992 52.359551)
 			)
 		)
 	)
@@ -90758,40 +90585,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D1_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30110)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 135.745 53.245) (xy 135.955 53.245) (xy 136.15 52.945) (xy 135.85 52.344) (xy 135.55 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 135.858447 52.362949) (xy 135.859123 52.363625) (xy 135.861318 52.366673) (xy 136.14597 52.936927)
-				(xy 136.147173 52.94133) (xy 136.147407 52.944652) (xy 136.145546 52.95185) (xy 135.959729 53.237724)
-				(xy 135.956543 53.240992) (xy 135.953701 53.242944) (xy 135.947077 53.245) (xy 135.753676 53.245)
-				(xy 135.749199 53.244109) (xy 135.74601 53.242788) (xy 135.740681 53.238356) (xy 135.554914 52.952561)
-				(xy 135.553222 52.948323) (xy 135.552613 52.945043) (xy 135.553649 52.937687) (xy 135.554029 52.936927)
-				(xy 135.838492 52.367051) (xy 135.841283 52.363448) (xy 135.842501 52.36239) (xy 135.850992 52.359551)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC8-INFET)")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -90887,41 +90680,6 @@
 			(layer "F.Cu")
 			(pts
 				(xy 145.7 95.39) (xy 145.6 95.741) (xy 145.5 95.39) (xy 145.525 95.29) (xy 145.675 95.29)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/SCL0")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30168)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 142.975 53.245) (xy 143.125 53.245) (xy 143.15 52.945) (xy 143.05 52.344) (xy 142.75 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 143.053116 52.37505) (xy 143.05312 52.375054) (xy 143.053488 52.375478) (xy 143.056193 52.381227)
-				(xy 143.14964 52.942841) (xy 143.149789 52.944281) (xy 143.149848 52.945719) (xy 143.149818 52.947171)
-				(xy 143.126087 53.231954) (xy 143.124826 53.236343) (xy 143.123881 53.238176) (xy 143.117512 53.243799)
-				(xy 143.116749 53.244078) (xy 143.116188 53.244284) (xy 143.11216 53.245) (xy 142.983177 53.245)
-				(xy 142.9787 53.244109) (xy 142.975322 53.24271) (xy 142.970441 53.238921) (xy 142.755731 52.952641)
-				(xy 142.753757 52.948525) (xy 142.752968 52.945443) (xy 142.753833 52.937319) (xy 143.032866 52.378322)
-				(xy 143.035659 52.374717) (xy 143.036614 52.373888) (xy 143.045106 52.371052)
 			)
 		)
 	)
@@ -91067,42 +90825,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D0_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30233)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 134.58 55.804323) (xy 134.37 55.804323) (xy 134.254323 56.206105) (xy 134.475 56.255323) (xy 134.695677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 134.573345 55.805214) (xy 134.575853 55.806253) (xy 134.581453 55.811119) (xy 134.581683 55.811509)
-				(xy 134.582848 55.814215) (xy 134.691592 56.191918) (xy 134.691975 56.196469) (xy 134.691775 56.198239)
-				(xy 134.687441 56.206075) (xy 134.687439 56.206076) (xy 134.686298 56.206985) (xy 134.681555 56.209253)
-				(xy 134.478807 56.254473) (xy 134.47626 56.254754) (xy 134.47374 56.254754) (xy 134.471193 56.254473)
-				(xy 134.26873 56.209317) (xy 134.264557 56.207476) (xy 134.263098 56.206451) (xy 134.258295 56.198897)
-				(xy 134.258042 56.197446) (xy 134.258325 56.192199) (xy 134.258406 56.191918) (xy 134.36692 55.815017)
-				(xy 134.369009 55.81097) (xy 134.370708 55.808839) (xy 134.376953 55.804801) (xy 134.377253 55.804723)
-				(xy 134.377393 55.804688) (xy 134.380292 55.804323) (xy 134.568867 55.804323)
-			)
-		)
-	)
-	(zone
 		(net "/Power Management/MAG_ON")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -91226,43 +90948,6 @@
 				(xy 150.189283 63.999716) (xy 150.18448 63.992162) (xy 150.18429 63.991072) (xy 150.184918 63.984801)
 				(xy 150.332743 63.606924) (xy 150.335203 63.603082) (xy 150.337286 63.600915) (xy 150.34549 63.597325)
 				(xy 150.345721 63.597323) (xy 150.453187 63.597323)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/CAM1_GPIO1")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30415)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 159.468174 52.987892) (xy 159.362108 52.881826) (xy 158.974997 53.062919) (xy 159.096236 53.253764)
-				(xy 159.287081 53.375003)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 159.366687 52.88685) (xy 159.366776 52.886906) (xy 159.368818 52.888536) (xy 159.460727 52.980445)
-				(xy 159.463264 52.984242) (xy 159.464387 52.986954) (xy 159.465007 52.99393) (xy 159.464986 52.994026)
-				(xy 159.464154 52.996484) (xy 159.293705 53.360839) (xy 159.290998 53.36452) (xy 159.289682 53.365722)
-				(xy 159.281276 53.368772) (xy 159.280796 53.36875) (xy 159.280094 53.368719) (xy 159.274337 53.366907)
-				(xy 159.264785 53.360839) (xy 159.099523 53.255852) (xy 159.097524 53.254249) (xy 159.095749 53.252474)
-				(xy 159.094146 53.250475) (xy 158.983378 53.076113) (xy 158.981732 53.071861) (xy 158.981424 53.070101)
-				(xy 158.983373 53.061365) (xy 158.984054 53.060395) (xy 158.988668 53.056523) (xy 159.352577 52.886283)
-				(xy 159.357007 52.885195) (xy 159.359489 52.885084) (xy 159.359937 52.885065)
 			)
 		)
 	)
@@ -91507,41 +91192,6 @@
 			(pts
 				(xy 137.889099 94.359099) (xy 137.670711 94.470711) (xy 137.7 94.610011) (xy 137.5005 94.610011)
 				(xy 137.5005 94.398792) (xy 137.529289 94.329289) (xy 137.509091 94.242711) (xy 137.770405 94.229595)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_C_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30134)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 137.37 56.145) (xy 137.58 56.145) (xy 137.65 55.845) (xy 137.475 55.244) (xy 137.175 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 137.480864 55.269545) (xy 137.480868 55.269549) (xy 137.481551 55.270336) (xy 137.483948 55.274734)
-				(xy 137.648719 55.840605) (xy 137.649182 55.843555) (xy 137.649262 55.846474) (xy 137.64896 55.849454)
-				(xy 137.582638 56.133694) (xy 137.580753 56.137852) (xy 137.579269 56.139922) (xy 137.572976 56.144354)
-				(xy 137.572294 56.144549) (xy 137.569078 56.145) (xy 137.378676 56.145) (xy 137.374199 56.144109)
-				(xy 137.37101 56.142788) (xy 137.365681 56.138356) (xy 137.179914 55.852561) (xy 137.178222 55.848323)
-				(xy 137.177613 55.845043) (xy 137.178649 55.837687) (xy 137.460614 55.272818) (xy 137.463407 55.269212)
-				(xy 137.464362 55.268383) (xy 137.472854 55.265547)
 			)
 		)
 	)
@@ -93249,75 +92899,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D0_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30111)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 133.745 53.245) (xy 133.955 53.245) (xy 134.15 52.945) (xy 133.85 52.344) (xy 133.55 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 133.858447 52.362949) (xy 133.859123 52.363625) (xy 133.861318 52.366673) (xy 134.14597 52.936927)
-				(xy 134.147173 52.94133) (xy 134.147407 52.944652) (xy 134.145546 52.95185) (xy 133.959729 53.237724)
-				(xy 133.956543 53.240992) (xy 133.953701 53.242944) (xy 133.947077 53.245) (xy 133.753676 53.245)
-				(xy 133.749199 53.244109) (xy 133.74601 53.242788) (xy 133.740681 53.238356) (xy 133.554914 52.952561)
-				(xy 133.553222 52.948323) (xy 133.552613 52.945043) (xy 133.553649 52.937687) (xy 133.554029 52.936927)
-				(xy 133.838492 52.367051) (xy 133.841283 52.363448) (xy 133.842501 52.36239) (xy 133.850992 52.359551)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D2_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30135)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 155.92 56.145) (xy 156.13 56.145) (xy 156.325 55.845) (xy 156.025 55.244) (xy 155.85 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 156.03533 55.268083) (xy 156.036146 55.268737) (xy 156.039297 55.272642) (xy 156.32097 55.836927)
-				(xy 156.322173 55.84133) (xy 156.322407 55.844652) (xy 156.320546 55.85185) (xy 156.134729 56.137724)
-				(xy 156.131543 56.140992) (xy 156.128701 56.142944) (xy 156.122077 56.145) (xy 155.931611 56.145)
-				(xy 155.927133 56.144109) (xy 155.924777 56.143133) (xy 155.919022 56.137996) (xy 155.918678 56.137376)
-				(xy 155.917518 56.134364) (xy 155.90167 56.066446) (xy 155.851037 55.849448) (xy 155.850736 55.846482)
-				(xy 155.850815 55.843556) (xy 155.851277 55.840609) (xy 156.015996 55.27492) (xy 156.018099 55.270877)
-				(xy 156.018889 55.269892) (xy 156.026736 55.265584)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC9-PGOOD)")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -94037,40 +93618,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_C_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30112)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 136.745 53.245) (xy 136.955 53.245) (xy 137.15 52.945) (xy 136.85 52.344) (xy 136.55 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 136.858447 52.362949) (xy 136.859123 52.363625) (xy 136.861318 52.366673) (xy 137.14597 52.936927)
-				(xy 137.147173 52.94133) (xy 137.147407 52.944652) (xy 137.145546 52.95185) (xy 136.959729 53.237724)
-				(xy 136.956543 53.240992) (xy 136.953701 53.242944) (xy 136.947077 53.245) (xy 136.753676 53.245)
-				(xy 136.749199 53.244109) (xy 136.74601 53.242788) (xy 136.740681 53.238356) (xy 136.554914 52.952561)
-				(xy 136.553222 52.948323) (xy 136.552613 52.945043) (xy 136.553649 52.937687) (xy 136.554029 52.936927)
-				(xy 136.838492 52.367051) (xy 136.841283 52.363448) (xy 136.842501 52.36239) (xy 136.850992 52.359551)
-			)
-		)
-	)
-	(zone
 		(net "/Camera Serial Interface/SDA1")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -94139,42 +93686,6 @@
 				(xy 106.573494 70.457964) (xy 106.501077 70.203783) (xy 106.500648 70.201237) (xy 106.500505 70.198705)
 				(xy 106.500644 70.19613) (xy 106.522987 70.062067) (xy 106.524602 70.0578) (xy 106.525842 70.055814)
 				(xy 106.532199 70.050869) (xy 106.533174 70.050557) (xy 106.53674 70.05) (xy 106.662762 70.05)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_C_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30234)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 155.38 55.804323) (xy 155.17 55.804323) (xy 155.054323 56.206105) (xy 155.275 56.255323) (xy 155.495677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 155.373345 55.805214) (xy 155.375853 55.806253) (xy 155.381453 55.811119) (xy 155.381683 55.811509)
-				(xy 155.382848 55.814215) (xy 155.491592 56.191918) (xy 155.491975 56.196469) (xy 155.491775 56.198239)
-				(xy 155.487441 56.206075) (xy 155.487439 56.206076) (xy 155.486298 56.206985) (xy 155.481555 56.209253)
-				(xy 155.278807 56.254473) (xy 155.27626 56.254754) (xy 155.27374 56.254754) (xy 155.271193 56.254473)
-				(xy 155.06873 56.209317) (xy 155.064557 56.207476) (xy 155.063098 56.206451) (xy 155.058295 56.198897)
-				(xy 155.058042 56.197446) (xy 155.058325 56.192199) (xy 155.058406 56.191918) (xy 155.16692 55.815017)
-				(xy 155.169009 55.81097) (xy 155.170708 55.808839) (xy 155.176953 55.804801) (xy 155.177253 55.804723)
-				(xy 155.177393 55.804688) (xy 155.180292 55.804323) (xy 155.368867 55.804323)
 			)
 		)
 	)
@@ -94277,42 +93788,6 @@
 			(layer "F.Cu")
 			(pts
 				(xy 147.420677 60.243895) (xy 147.3 60.645677) (xy 147.1 60.645677) (xy 146.979323 60.243895) (xy 147.2 60.194677)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D1_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30235)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 135.955 52.92183) (xy 135.745 52.92183) (xy 135.629323 53.323612) (xy 135.85 53.37283) (xy 136.070677 53.323612)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 135.948345 52.922721) (xy 135.950853 52.92376) (xy 135.956453 52.928626) (xy 135.956683 52.929016)
-				(xy 135.957848 52.931722) (xy 136.066592 53.309425) (xy 136.066975 53.313976) (xy 136.066775 53.315746)
-				(xy 136.062441 53.323582) (xy 136.062439 53.323583) (xy 136.061298 53.324492) (xy 136.056555 53.32676)
-				(xy 135.853807 53.37198) (xy 135.85126 53.372261) (xy 135.84874 53.372261) (xy 135.846193 53.37198)
-				(xy 135.64373 53.326824) (xy 135.639557 53.324983) (xy 135.638098 53.323958) (xy 135.633295 53.316404)
-				(xy 135.633042 53.314953) (xy 135.633325 53.309706) (xy 135.633406 53.309425) (xy 135.74192 52.932524)
-				(xy 135.744009 52.928477) (xy 135.745708 52.926346) (xy 135.751953 52.922308) (xy 135.752253 52.92223)
-				(xy 135.752393 52.922195) (xy 135.755292 52.92183) (xy 135.943867 52.92183)
 			)
 		)
 	)
@@ -94505,42 +93980,6 @@
 				(xy 154.631321 123.529947) (xy 154.628343 123.526484) (xy 154.626511 123.523238) (xy 154.625 123.517487)
 				(xy 154.625 123.283027) (xy 154.62589 123.278551) (xy 154.627317 123.275104) (xy 154.630913 123.270371)
 				(xy 155.190017 122.832811) (xy 155.194089 122.830755) (xy 155.196202 122.830167)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D0_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30236)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 152.38 55.804323) (xy 152.17 55.804323) (xy 152.054323 56.206105) (xy 152.275 56.255323) (xy 152.495677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 152.373345 55.805214) (xy 152.375853 55.806253) (xy 152.381453 55.811119) (xy 152.381683 55.811509)
-				(xy 152.382848 55.814215) (xy 152.491592 56.191918) (xy 152.491975 56.196469) (xy 152.491775 56.198239)
-				(xy 152.487441 56.206075) (xy 152.487439 56.206076) (xy 152.486298 56.206985) (xy 152.481555 56.209253)
-				(xy 152.278807 56.254473) (xy 152.27626 56.254754) (xy 152.27374 56.254754) (xy 152.271193 56.254473)
-				(xy 152.06873 56.209317) (xy 152.064557 56.207476) (xy 152.063098 56.206451) (xy 152.058295 56.198897)
-				(xy 152.058042 56.197446) (xy 152.058325 56.192199) (xy 152.058406 56.191918) (xy 152.16692 55.815017)
-				(xy 152.169009 55.81097) (xy 152.170708 55.808839) (xy 152.176953 55.804801) (xy 152.177253 55.804723)
-				(xy 152.177393 55.804688) (xy 152.180292 55.804323) (xy 152.368867 55.804323)
 			)
 		)
 	)
@@ -94777,71 +94216,6 @@
 				(xy 116.262365 123.383059) (xy 115.24946 122.410048) (xy 115.246848 122.406304) (xy 115.246134 122.404674)
 				(xy 115.245953 122.395724) (xy 115.246523 122.394266) (xy 115.24931 122.390094) (xy 116.273399 121.406339)
 				(xy 116.27724 121.403883) (xy 116.280305 121.402685) (xy 116.287921 121.402376)
-			)
-		)
-	)
-	(zone
-		(net "GND")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30225)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 139.475 55.954323) (xy 139.225 55.954323) (xy 139.129323 56.356105) (xy 139.35 56.405323) (xy 139.570677 56.356105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 139.570677 56.356105) (xy 139.35 56.405323) (xy 139.129323 56.356105) (xy 139.225 55.954323)
-				(xy 139.475 55.954323)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D1_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30136)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 152.92 56.145) (xy 153.13 56.145) (xy 153.325 55.845) (xy 153.025 55.244) (xy 152.85 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 153.03533 55.268083) (xy 153.036146 55.268737) (xy 153.039297 55.272642) (xy 153.32097 55.836927)
-				(xy 153.322173 55.84133) (xy 153.322407 55.844652) (xy 153.320546 55.85185) (xy 153.134729 56.137724)
-				(xy 153.131543 56.140992) (xy 153.128701 56.142944) (xy 153.122077 56.145) (xy 152.931611 56.145)
-				(xy 152.927133 56.144109) (xy 152.924777 56.143133) (xy 152.919022 56.137996) (xy 152.918678 56.137376)
-				(xy 152.917518 56.134364) (xy 152.90167 56.066446) (xy 152.851037 55.849448) (xy 152.850736 55.846482)
-				(xy 152.850815 55.843556) (xy 152.851277 55.840609) (xy 153.015996 55.27492) (xy 153.018099 55.270877)
-				(xy 153.018889 55.269892) (xy 153.026736 55.265584)
 			)
 		)
 	)
@@ -95570,41 +94944,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_C_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30137)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 155.17 56.145) (xy 155.38 56.145) (xy 155.45 55.845) (xy 155.275 55.244) (xy 154.975 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 155.280864 55.269545) (xy 155.280868 55.269549) (xy 155.281551 55.270336) (xy 155.283948 55.274734)
-				(xy 155.448719 55.840605) (xy 155.449182 55.843555) (xy 155.449262 55.846474) (xy 155.44896 55.849454)
-				(xy 155.382638 56.133694) (xy 155.380753 56.137852) (xy 155.379269 56.139922) (xy 155.372976 56.144354)
-				(xy 155.372294 56.144549) (xy 155.369078 56.145) (xy 155.178676 56.145) (xy 155.174199 56.144109)
-				(xy 155.17101 56.142788) (xy 155.165681 56.138356) (xy 154.979914 55.852561) (xy 154.978222 55.848323)
-				(xy 154.977613 55.845043) (xy 154.978649 55.837687) (xy 155.260614 55.272818) (xy 155.263407 55.269212)
-				(xy 155.264362 55.268383) (xy 155.272854 55.265547)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC4-GPIO8)")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -95959,42 +95298,6 @@
 				(xy 111.683435 80.748929) (xy 111.683191 80.74753) (xy 111.683511 80.742157) (xy 111.796828 80.364883)
 				(xy 111.798964 80.360858) (xy 111.800709 80.35872) (xy 111.806925 80.35477) (xy 111.807311 80.354673)
 				(xy 111.810152 80.354323) (xy 111.988971 80.354323)
-			)
-		)
-	)
-	(zone
-		(net "/Rasperry Pi Compute Module 5/USB2_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30265)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 130.745677 56.935) (xy 130.745677 56.735) (xy 130.343895 56.614323) (xy 130.294677 56.835) (xy 130.343895 57.055677)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 130.357843 56.618511) (xy 130.735117 56.731828) (xy 130.739147 56.733968) (xy 130.741279 56.735708)
-				(xy 130.745222 56.741898) (xy 130.745319 56.742282) (xy 130.745677 56.745151) (xy 130.745677 56.92397)
-				(xy 130.744785 56.92845) (xy 130.743731 56.930993) (xy 130.738925 56.936556) (xy 130.738587 56.936758)
-				(xy 130.735951 56.93792) (xy 130.358172 57.051387) (xy 130.353632 57.051823) (xy 130.351857 57.051644)
-				(xy 130.34397 57.047404) (xy 130.343967 57.047401) (xy 130.343079 57.046313) (xy 130.340724 57.041462)
-				(xy 130.295526 56.838805) (xy 130.295245 56.836258) (xy 130.295245 56.83374) (xy 130.295526 56.831193)
-				(xy 130.315039 56.743701) (xy 130.340651 56.628864) (xy 130.342489 56.624697) (xy 130.343516 56.623235)
-				(xy 130.351068 56.618436) (xy 130.352469 56.618191)
 			)
 		)
 	)
@@ -96660,41 +95963,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D2_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30138)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 138.12 56.145) (xy 138.33 56.145) (xy 138.525 55.845) (xy 138.225 55.244) (xy 138.05 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 138.23533 55.268083) (xy 138.236146 55.268737) (xy 138.239297 55.272642) (xy 138.52097 55.836927)
-				(xy 138.522173 55.84133) (xy 138.522407 55.844652) (xy 138.520546 55.85185) (xy 138.334729 56.137724)
-				(xy 138.331543 56.140992) (xy 138.328701 56.142944) (xy 138.322077 56.145) (xy 138.131611 56.145)
-				(xy 138.127133 56.144109) (xy 138.124777 56.143133) (xy 138.119022 56.137996) (xy 138.118678 56.137376)
-				(xy 138.117518 56.134364) (xy 138.10167 56.066446) (xy 138.051037 55.849448) (xy 138.050736 55.846482)
-				(xy 138.050815 55.843556) (xy 138.051277 55.840609) (xy 138.215996 55.27492) (xy 138.218099 55.270877)
-				(xy 138.218889 55.269892) (xy 138.226736 55.265584)
-			)
-		)
-	)
-	(zone
 		(layer "F.Cu")
 		(uuid "51515086-211f-4310-8c05-dfa62649439f")
 		(name "E L2 east edge F")
@@ -96829,40 +96097,6 @@
 				(xy 145.10113 95.385477) (xy 145.12222 95.301115) (xy 145.124169 95.296991) (xy 145.124211 95.296934)
 				(xy 145.125717 95.294902) (xy 145.132004 95.290589) (xy 145.132615 95.290421) (xy 145.135726 95.29)
 				(xy 145.263538 95.29)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D2_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30113)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 138.745 53.245) (xy 138.955 53.245) (xy 139.15 52.945) (xy 138.85 52.344) (xy 138.55 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 138.858447 52.362949) (xy 138.859123 52.363625) (xy 138.861318 52.366673) (xy 139.14597 52.936927)
-				(xy 139.147173 52.94133) (xy 139.147407 52.944652) (xy 139.145546 52.95185) (xy 138.959729 53.237724)
-				(xy 138.956543 53.240992) (xy 138.953701 53.242944) (xy 138.947077 53.245) (xy 138.753676 53.245)
-				(xy 138.749199 53.244109) (xy 138.74601 53.242788) (xy 138.740681 53.238356) (xy 138.554914 52.952561)
-				(xy 138.553222 52.948323) (xy 138.552613 52.945043) (xy 138.553649 52.937687) (xy 138.554029 52.936927)
-				(xy 138.838492 52.367051) (xy 138.841283 52.363448) (xy 138.842501 52.36239) (xy 138.850992 52.359551)
 			)
 		)
 	)
@@ -97721,42 +96955,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D2_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30237)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 138.955 52.917917) (xy 138.745 52.917917) (xy 138.629323 53.319699) (xy 138.85 53.368917) (xy 139.070677 53.319699)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 138.948345 52.918808) (xy 138.950853 52.919847) (xy 138.956453 52.924713) (xy 138.956683 52.925103)
-				(xy 138.957848 52.927809) (xy 139.066592 53.305512) (xy 139.066975 53.310063) (xy 139.066775 53.311833)
-				(xy 139.062441 53.319669) (xy 139.062439 53.31967) (xy 139.061298 53.320579) (xy 139.056555 53.322847)
-				(xy 138.853807 53.368067) (xy 138.85126 53.368348) (xy 138.84874 53.368348) (xy 138.846193 53.368067)
-				(xy 138.64373 53.322911) (xy 138.639557 53.32107) (xy 138.638098 53.320045) (xy 138.633295 53.312491)
-				(xy 138.633042 53.31104) (xy 138.633325 53.305793) (xy 138.633406 53.305512) (xy 138.74192 52.928611)
-				(xy 138.744009 52.924564) (xy 138.745708 52.922433) (xy 138.751953 52.918395) (xy 138.752253 52.918317)
-				(xy 138.752393 52.918282) (xy 138.755292 52.917917) (xy 138.943867 52.917917)
-			)
-		)
-	)
-	(zone
 		(net "/Camera Serial Interface/CAM0_GPIO0")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -97825,40 +97023,6 @@
 				(xy 111.816684 58.387233) (xy 111.816639 58.382936) (xy 111.882895 58.006282) (xy 111.884545 58.002035)
 				(xy 111.88582 58.000032) (xy 111.89217 57.995159) (xy 111.893107 57.994864) (xy 111.896624 57.994323)
 				(xy 112.172852 57.994323)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/SDA1")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30119)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 161.075 56.145) (xy 161.225 56.145) (xy 161.45 55.845) (xy 161.15 55.244) (xy 160.85 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 161.158447 55.262949) (xy 161.159123 55.263625) (xy 161.161318 55.266673) (xy 161.445732 55.836452)
-				(xy 161.446935 55.840856) (xy 161.447158 55.844027) (xy 161.444847 55.851868) (xy 161.229906 56.138457)
-				(xy 161.226509 56.141503) (xy 161.223364 56.143366) (xy 161.217401 56.145) (xy 161.083177 56.145)
-				(xy 161.0787 56.144109) (xy 161.075322 56.14271) (xy 161.070441 56.138921) (xy 160.855731 55.852641)
-				(xy 160.853757 55.848525) (xy 160.853486 55.847467) (xy 160.852968 55.845443) (xy 160.853833 55.837319)
-				(xy 161.138494 55.267049) (xy 161.141281 55.26345) (xy 161.142502 55.262389) (xy 161.150992 55.259551)
 			)
 		)
 	)
@@ -98037,42 +97201,6 @@
 				(xy 145.496108 91.115994) (xy 145.384651 90.808589) (xy 145.383962 90.804081) (xy 145.384041 90.802304)
 				(xy 145.387831 90.794193) (xy 145.388709 90.793391) (xy 145.394053 90.790609) (xy 145.596193 90.745525)
 				(xy 145.59874 90.745245) (xy 145.60126 90.745245)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D3_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30238)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 139.955 52.933571) (xy 139.745 52.933571) (xy 139.629323 53.335353) (xy 139.85 53.384571) (xy 140.070677 53.335353)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 139.948345 52.934462) (xy 139.950853 52.935501) (xy 139.956453 52.940367) (xy 139.956683 52.940757)
-				(xy 139.957848 52.943463) (xy 140.066592 53.321166) (xy 140.066975 53.325717) (xy 140.066775 53.327487)
-				(xy 140.062441 53.335323) (xy 140.062439 53.335324) (xy 140.061298 53.336233) (xy 140.056555 53.338501)
-				(xy 139.853807 53.383721) (xy 139.85126 53.384002) (xy 139.84874 53.384002) (xy 139.846193 53.383721)
-				(xy 139.64373 53.338565) (xy 139.639557 53.336724) (xy 139.638098 53.335699) (xy 139.633295 53.328145)
-				(xy 139.633042 53.326694) (xy 139.633325 53.321447) (xy 139.633406 53.321166) (xy 139.74192 52.944265)
-				(xy 139.744009 52.940218) (xy 139.745708 52.938087) (xy 139.751953 52.934049) (xy 139.752253 52.933971)
-				(xy 139.752393 52.933936) (xy 139.755292 52.933571) (xy 139.943867 52.933571)
 			)
 		)
 	)
@@ -98401,41 +97529,6 @@
 				(xy 110.168298 84.843947) (xy 110.170608 84.840386) (xy 110.274396 84.730836) (xy 110.278115 84.728204)
 				(xy 110.281903 84.726513) (xy 110.286669 84.725499) (xy 110.330504 84.725499) (xy 110.35458 84.722707)
 				(xy 110.390657 84.706776) (xy 110.394643 84.705803) (xy 110.398551 84.705557)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D3_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30139)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 140.37 56.145) (xy 140.58 56.145) (xy 140.65 55.845) (xy 140.475 55.244) (xy 140.175 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 140.480864 55.269545) (xy 140.480868 55.269549) (xy 140.481551 55.270336) (xy 140.483948 55.274734)
-				(xy 140.648719 55.840605) (xy 140.649182 55.843555) (xy 140.649262 55.846474) (xy 140.64896 55.849454)
-				(xy 140.582638 56.133694) (xy 140.580753 56.137852) (xy 140.579269 56.139922) (xy 140.572976 56.144354)
-				(xy 140.572294 56.144549) (xy 140.569078 56.145) (xy 140.378676 56.145) (xy 140.374199 56.144109)
-				(xy 140.37101 56.142788) (xy 140.365681 56.138356) (xy 140.179914 55.852561) (xy 140.178222 55.848323)
-				(xy 140.177613 55.845043) (xy 140.178649 55.837687) (xy 140.460614 55.272818) (xy 140.463407 55.269212)
-				(xy 140.464362 55.268383) (xy 140.472854 55.265547)
 			)
 		)
 	)
@@ -98779,40 +97872,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D0_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30117)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 151.55 53.245) (xy 151.75 53.245) (xy 151.95 52.945) (xy 151.65 52.344) (xy 151.35 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 151.658447 52.362949) (xy 151.659123 52.363625) (xy 151.661318 52.366673) (xy 151.945929 52.936846)
-				(xy 151.947132 52.941249) (xy 151.947364 52.944543) (xy 151.945428 52.951855) (xy 151.754763 53.237853)
-				(xy 151.751542 53.241082) (xy 151.748652 53.243019) (xy 151.742138 53.245) (xy 151.558589 53.245)
-				(xy 151.554111 53.244109) (xy 151.550896 53.242777) (xy 151.545639 53.238458) (xy 151.355054 52.952581)
-				(xy 151.353311 52.948361) (xy 151.35267 52.94512) (xy 151.353679 52.937627) (xy 151.638494 52.367049)
-				(xy 151.641281 52.36345) (xy 151.642502 52.362389) (xy 151.650992 52.359551)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC4-GPIO21)")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -99140,42 +98199,6 @@
 				(xy 138.351079 122.62364) (xy 138.348129 122.621419) (xy 137.64343 121.889792) (xy 137.640965 121.885946)
 				(xy 137.640268 121.884168) (xy 137.640351 121.875423) (xy 137.640969 121.87393) (xy 137.643349 121.870292)
 				(xy 138.347813 121.138908) (xy 138.351562 121.136303) (xy 138.35366 121.135388) (xy 138.361773 121.134928)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/SDA0")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30362)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 143.675 55.804323) (xy 143.525 55.804323) (xy 143.379323 56.206105) (xy 143.6 56.255323) (xy 143.820677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 143.668945 55.805212) (xy 143.671657 55.806336) (xy 143.677102 55.810944) (xy 143.677157 55.811032)
-				(xy 143.678234 55.813245) (xy 143.815347 56.191406) (xy 143.816036 56.195913) (xy 143.815957 56.197691)
-				(xy 143.812167 56.205804) (xy 143.812163 56.205807) (xy 143.811289 56.206606) (xy 143.805942 56.20939)
-				(xy 143.603807 56.254473) (xy 143.60126 56.254754) (xy 143.59874 56.254754) (xy 143.596193 56.254473)
-				(xy 143.394581 56.209507) (xy 143.390408 56.207666) (xy 143.388949 56.206641) (xy 143.384146 56.199087)
-				(xy 143.383941 56.19791) (xy 143.384468 56.191913) (xy 143.384652 56.191406) (xy 143.521411 55.81422)
-				(xy 143.523774 55.810317) (xy 143.525755 55.80815) (xy 143.531912 55.804609) (xy 143.532011 55.804588)
-				(xy 143.534487 55.804323) (xy 143.66447 55.804323)
 			)
 		)
 	)
@@ -99670,40 +98693,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/CAM1_GPIO0")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30120)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 159.075 56.145) (xy 159.225 56.145) (xy 159.45 55.845) (xy 159.15 55.244) (xy 158.85 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 159.158447 55.262949) (xy 159.159123 55.263625) (xy 159.161318 55.266673) (xy 159.445732 55.836452)
-				(xy 159.446935 55.840856) (xy 159.447158 55.844027) (xy 159.444847 55.851868) (xy 159.229906 56.138457)
-				(xy 159.226509 56.141503) (xy 159.223364 56.143366) (xy 159.217401 56.145) (xy 159.083177 56.145)
-				(xy 159.0787 56.144109) (xy 159.075322 56.14271) (xy 159.070441 56.138921) (xy 158.855731 55.852641)
-				(xy 158.853757 55.848525) (xy 158.853486 55.847467) (xy 158.852968 55.845443) (xy 158.853833 55.837319)
-				(xy 159.138494 55.267049) (xy 159.141281 55.26345) (xy 159.142502 55.262389) (xy 159.150992 55.259551)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC8-CELLS0)")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -99879,42 +98868,6 @@
 				(xy 135.259508 97.642348) (xy 135.257885 97.638101) (xy 135.257161 97.63387) (xy 135.257281 97.629328)
 				(xy 135.297429 97.451392) (xy 135.299282 97.447224) (xy 135.300739 97.44516) (xy 135.307055 97.440665)
 				(xy 135.307258 97.440606) (xy 135.307774 97.440458) (xy 135.311015 97.44) (xy 135.488319 97.44)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D0_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30277)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 151.75 52.931859) (xy 151.55 52.931859) (xy 151.429323 53.333641) (xy 151.65 53.382859) (xy 151.870677 53.333641)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 151.743448 52.932749) (xy 151.745991 52.933803) (xy 151.751556 52.93861) (xy 151.751758 52.938948)
-				(xy 151.75292 52.941584) (xy 151.866387 53.319362) (xy 151.866823 53.323902) (xy 151.866644 53.325677)
-				(xy 151.862404 53.333564) (xy 151.862402 53.333566) (xy 151.861313 53.334455) (xy 151.856461 53.336811)
-				(xy 151.653807 53.382009) (xy 151.65126 53.38229) (xy 151.64874 53.38229) (xy 151.646193 53.382009)
-				(xy 151.44387 53.336885) (xy 151.439697 53.335044) (xy 151.438858 53.334455) (xy 151.438238 53.334019)
-				(xy 151.433435 53.326465) (xy 151.433191 53.325066) (xy 151.433511 53.319693) (xy 151.546828 52.942419)
-				(xy 151.548964 52.938394) (xy 151.550709 52.936256) (xy 151.556925 52.932306) (xy 151.557311 52.932209)
-				(xy 151.560152 52.931859) (xy 151.738971 52.931859)
 			)
 		)
 	)
@@ -100157,42 +99110,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D2_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30239)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 138.33 55.804323) (xy 138.12 55.804323) (xy 138.004323 56.206105) (xy 138.225 56.255323) (xy 138.445677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 138.323345 55.805214) (xy 138.325853 55.806253) (xy 138.331453 55.811119) (xy 138.331683 55.811509)
-				(xy 138.332848 55.814215) (xy 138.441592 56.191918) (xy 138.441975 56.196469) (xy 138.441775 56.198239)
-				(xy 138.437441 56.206075) (xy 138.437439 56.206076) (xy 138.436298 56.206985) (xy 138.431555 56.209253)
-				(xy 138.228807 56.254473) (xy 138.22626 56.254754) (xy 138.22374 56.254754) (xy 138.221193 56.254473)
-				(xy 138.01873 56.209317) (xy 138.014557 56.207476) (xy 138.013098 56.206451) (xy 138.008295 56.198897)
-				(xy 138.008042 56.197446) (xy 138.008325 56.192199) (xy 138.008406 56.191918) (xy 138.11692 55.815017)
-				(xy 138.119009 55.81097) (xy 138.120708 55.808839) (xy 138.126953 55.804801) (xy 138.127253 55.804723)
-				(xy 138.127393 55.804688) (xy 138.130292 55.804323) (xy 138.318867 55.804323)
-			)
-		)
-	)
-	(zone
 		(net "/RP2354A/GPIO26")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -100226,42 +99143,6 @@
 				(xy 101.78561 83.113043) (xy 101.785002 83.106018) (xy 101.785024 83.105919) (xy 101.785844 83.103516)
 				(xy 101.813932 83.043476) (xy 101.956294 82.739155) (xy 101.958993 82.735484) (xy 101.960311 82.734279)
 				(xy 101.968724 82.731226)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D3_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30240)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 140.58 55.804323) (xy 140.37 55.804323) (xy 140.254323 56.206105) (xy 140.475 56.255323) (xy 140.695677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 140.573345 55.805214) (xy 140.575853 55.806253) (xy 140.581453 55.811119) (xy 140.581683 55.811509)
-				(xy 140.582848 55.814215) (xy 140.691592 56.191918) (xy 140.691975 56.196469) (xy 140.691775 56.198239)
-				(xy 140.687441 56.206075) (xy 140.687439 56.206076) (xy 140.686298 56.206985) (xy 140.681555 56.209253)
-				(xy 140.478807 56.254473) (xy 140.47626 56.254754) (xy 140.47374 56.254754) (xy 140.471193 56.254473)
-				(xy 140.26873 56.209317) (xy 140.264557 56.207476) (xy 140.263098 56.206451) (xy 140.258295 56.198897)
-				(xy 140.258042 56.197446) (xy 140.258325 56.192199) (xy 140.258406 56.191918) (xy 140.36692 55.815017)
-				(xy 140.369009 55.81097) (xy 140.370708 55.808839) (xy 140.376953 55.804801) (xy 140.377253 55.804723)
-				(xy 140.377393 55.804688) (xy 140.380292 55.804323) (xy 140.568867 55.804323)
 			)
 		)
 	)
@@ -101043,41 +99924,6 @@
 		)
 	)
 	(zone
-		(net "/RP2354A/+3.3V")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30085)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 161.4 53.245) (xy 161.9 53.245) (xy 161.95 52.945) (xy 161.65 52.344) (xy 161.35 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 161.658447 52.362949) (xy 161.659123 52.363625) (xy 161.661318 52.366673) (xy 161.947474 52.939941)
-				(xy 161.948576 52.943429) (xy 161.949099 52.946912) (xy 161.94907 52.950572) (xy 161.902012 53.232926)
-				(xy 161.900398 53.237195) (xy 161.89916 53.23918) (xy 161.892809 53.244128) (xy 161.891837 53.24444)
-				(xy 161.888261 53.245) (xy 161.412238 53.245) (xy 161.407761 53.244109) (xy 161.405598 53.243213)
-				(xy 161.399676 53.237761) (xy 161.399208 53.236852) (xy 161.398069 53.233419) (xy 161.350928 52.950574)
-				(xy 161.350898 52.94692) (xy 161.351422 52.943425) (xy 161.352522 52.939945) (xy 161.638492 52.367051)
-				(xy 161.641283 52.363448) (xy 161.642501 52.36239) (xy 161.650992 52.359551)
-			)
-		)
-	)
-	(zone
 		(net "/Ethernet/VC2")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -101358,36 +100204,6 @@
 				(xy 145.922398 93.099594) (xy 145.901128 93.014515) (xy 145.900783 93.011496) (xy 145.900831 93.008526)
 				(xy 145.901277 93.005514) (xy 145.901278 93.005512) (xy 145.988111 92.700727) (xy 145.990188 92.696676)
 				(xy 145.990975 92.695682) (xy 145.998795 92.691328)
-			)
-		)
-	)
-	(zone
-		(net "GND")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30226)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 136.475 55.954323) (xy 136.225 55.954323) (xy 136.129323 56.356105) (xy 136.35 56.405323) (xy 136.570677 56.356105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 136.570677 56.356105) (xy 136.35 56.405323) (xy 136.129323 56.356105) (xy 136.225 55.954323)
-				(xy 136.475 55.954323)
 			)
 		)
 	)
@@ -102505,40 +101321,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D3_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30114)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 139.745 53.245) (xy 139.955 53.245) (xy 140.15 52.945) (xy 139.85 52.344) (xy 139.55 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 139.858447 52.362949) (xy 139.859123 52.363625) (xy 139.861318 52.366673) (xy 140.14597 52.936927)
-				(xy 140.147173 52.94133) (xy 140.147407 52.944652) (xy 140.145546 52.95185) (xy 139.959729 53.237724)
-				(xy 139.956543 53.240992) (xy 139.953701 53.242944) (xy 139.947077 53.245) (xy 139.753676 53.245)
-				(xy 139.749199 53.244109) (xy 139.74601 53.242788) (xy 139.740681 53.238356) (xy 139.554914 52.952561)
-				(xy 139.553222 52.948323) (xy 139.552613 52.945043) (xy 139.553649 52.937687) (xy 139.554029 52.936927)
-				(xy 139.838492 52.367051) (xy 139.841283 52.363448) (xy 139.842501 52.36239) (xy 139.850992 52.359551)
-			)
-		)
-	)
-	(zone
 		(net "/Camera Serial Interface/CAM0_GPIO1")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -102856,40 +101638,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D1_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30118)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 153.55 53.245) (xy 153.75 53.245) (xy 153.95 52.945) (xy 153.65 52.344) (xy 153.35 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 153.658447 52.362949) (xy 153.659123 52.363625) (xy 153.661318 52.366673) (xy 153.945929 52.936846)
-				(xy 153.947132 52.941249) (xy 153.947364 52.944543) (xy 153.945428 52.951855) (xy 153.754763 53.237853)
-				(xy 153.751542 53.241082) (xy 153.748652 53.243019) (xy 153.742138 53.245) (xy 153.558589 53.245)
-				(xy 153.554111 53.244109) (xy 153.550896 53.242777) (xy 153.545639 53.238458) (xy 153.355054 52.952581)
-				(xy 153.353311 52.948361) (xy 153.35267 52.94512) (xy 153.353679 52.937627) (xy 153.638494 52.367049)
-				(xy 153.641281 52.36345) (xy 153.642502 52.362389) (xy 153.650992 52.359551)
-			)
-		)
-	)
-	(zone
 		(net "GND")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -103189,39 +101937,6 @@
 				(xy 102.978577 135.207048) (xy 102.934141 135.096756) (xy 102.799104 134.761578) (xy 102.798257 134.757097)
 				(xy 102.798274 134.755313) (xy 102.801777 134.74708) (xy 102.802882 134.745996) (xy 102.807196 134.743314)
 				(xy 103.626914 134.456085) (xy 103.631429 134.455446)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D3_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30455)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 157.7135 52.754323) (xy 157.5865 52.754323) (xy 157.429323 53.156105) (xy 157.65 53.205323)
-				(xy 157.870677 53.156105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 157.713787 52.75775) (xy 157.71641 52.761761) (xy 157.865704 53.143395) (xy 157.865527 53.152348)
-				(xy 157.85907 53.158553) (xy 157.857355 53.159076) (xy 157.652547 53.204754) (xy 157.647453 53.204754)
-				(xy 157.442644 53.159076) (xy 157.435315 53.153931) (xy 157.433772 53.14511) (xy 157.434295 53.143395)
-				(xy 157.58359 52.761761) (xy 157.589795 52.755304) (xy 157.594486 52.754323) (xy 157.705514 52.754323)
 			)
 		)
 	)
@@ -104021,41 +102736,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/CAM0_GPIO1")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30483)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 143.126592 54.150527) (xy 143.020527 54.256592) (xy 143.066967 54.303033) (xy 143.12 54.325)
-				(xy 143.374997 54.437081) (xy 143.505323 54.25) (xy 143.374997 54.062919) (xy 143.12 54.175)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 143.380496 54.070813) (xy 143.500663 54.243312) (xy 143.50258 54.252059) (xy 143.500663 54.256688)
-				(xy 143.380496 54.429186) (xy 143.372955 54.434015) (xy 143.366188 54.433209) (xy 143.324477 54.414875)
-				(xy 143.12 54.325) (xy 143.101717 54.317427) (xy 143.069117 54.303923) (xy 143.065322 54.301387)
-				(xy 143.045601 54.281667) (xy 143.028798 54.264863) (xy 143.025372 54.256592) (xy 143.028798 54.24832)
-				(xy 143.102713 54.174405) (xy 143.110985 54.170979) (xy 143.118611 54.173806) (xy 143.12 54.175)
-				(xy 143.36619 54.066789) (xy 143.375141 54.066598)
-			)
-		)
-	)
-	(zone
 		(net "/Rasperry Pi Compute Module 5/GPIO16")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -104517,38 +103197,6 @@
 		)
 	)
 	(zone
-		(net "/Rasperry Pi Compute Module 5/USB2_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30285)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 130.745677 56.035) (xy 130.745677 55.835) (xy 130.343895 55.714323) (xy 130.294677 55.935) (xy 130.343895 56.155677)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 130.355939 55.71794) (xy 130.737344 55.832497) (xy 130.74428 55.838157) (xy 130.745677 55.843701)
-				(xy 130.745677 56.026298) (xy 130.74225 56.034571) (xy 130.737343 56.037503) (xy 130.355941 56.152058)
-				(xy 130.347031 56.151156) (xy 130.34137 56.144219) (xy 130.341161 56.143421) (xy 130.295245 55.937546)
-				(xy 130.295245 55.932453) (xy 130.341157 55.726596) (xy 130.346301 55.71927) (xy 130.355122 55.717727)
-			)
-		)
-	)
-	(zone
 		(net "/Ethernet/TRD3_N")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -104939,42 +103587,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D1_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30241)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 135.33 55.804323) (xy 135.12 55.804323) (xy 135.004323 56.206105) (xy 135.225 56.255323) (xy 135.445677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 135.323345 55.805214) (xy 135.325853 55.806253) (xy 135.331453 55.811119) (xy 135.331683 55.811509)
-				(xy 135.332848 55.814215) (xy 135.441592 56.191918) (xy 135.441975 56.196469) (xy 135.441775 56.198239)
-				(xy 135.437441 56.206075) (xy 135.437439 56.206076) (xy 135.436298 56.206985) (xy 135.431555 56.209253)
-				(xy 135.228807 56.254473) (xy 135.22626 56.254754) (xy 135.22374 56.254754) (xy 135.221193 56.254473)
-				(xy 135.01873 56.209317) (xy 135.014557 56.207476) (xy 135.013098 56.206451) (xy 135.008295 56.198897)
-				(xy 135.008042 56.197446) (xy 135.008325 56.192199) (xy 135.008406 56.191918) (xy 135.11692 55.815017)
-				(xy 135.119009 55.81097) (xy 135.120708 55.808839) (xy 135.126953 55.804801) (xy 135.127253 55.804723)
-				(xy 135.127393 55.804688) (xy 135.130292 55.804323) (xy 135.318867 55.804323)
-			)
-		)
-	)
-	(zone
 		(net "/Rasperry Pi Compute Module 5/USBOTG")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -105110,77 +103722,6 @@
 				(xy 112.351019 75.247307) (xy 112.349838 75.2429) (xy 112.349651 75.240034) (xy 112.351368 75.233128)
 				(xy 112.351483 75.232943) (xy 112.353157 75.230828) (xy 112.480378 75.103607) (xy 112.484169 75.101074)
 				(xy 112.48694 75.099927)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_C_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30242)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 137.58 55.804323) (xy 137.37 55.804323) (xy 137.254323 56.206105) (xy 137.475 56.255323) (xy 137.695677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 137.573345 55.805214) (xy 137.575853 55.806253) (xy 137.581453 55.811119) (xy 137.581683 55.811509)
-				(xy 137.582848 55.814215) (xy 137.691592 56.191918) (xy 137.691975 56.196469) (xy 137.691775 56.198239)
-				(xy 137.687441 56.206075) (xy 137.687439 56.206076) (xy 137.686298 56.206985) (xy 137.681555 56.209253)
-				(xy 137.478807 56.254473) (xy 137.47626 56.254754) (xy 137.47374 56.254754) (xy 137.471193 56.254473)
-				(xy 137.26873 56.209317) (xy 137.264557 56.207476) (xy 137.263098 56.206451) (xy 137.258295 56.198897)
-				(xy 137.258042 56.197446) (xy 137.258325 56.192199) (xy 137.258406 56.191918) (xy 137.36692 55.815017)
-				(xy 137.369009 55.81097) (xy 137.370708 55.808839) (xy 137.376953 55.804801) (xy 137.377253 55.804723)
-				(xy 137.377393 55.804688) (xy 137.380292 55.804323) (xy 137.568867 55.804323)
-			)
-		)
-	)
-	(zone
-		(net "/RP2354A/+3.3V")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30086)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 143.6 53.245) (xy 144.1 53.245) (xy 144.15 52.945) (xy 143.85 52.344) (xy 143.55 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 143.858447 52.362949) (xy 143.859123 52.363625) (xy 143.861318 52.366673) (xy 144.147474 52.939941)
-				(xy 144.148576 52.943429) (xy 144.149099 52.946912) (xy 144.14907 52.950572) (xy 144.102012 53.232926)
-				(xy 144.100398 53.237195) (xy 144.09916 53.23918) (xy 144.092809 53.244128) (xy 144.091837 53.24444)
-				(xy 144.088261 53.245) (xy 143.612238 53.245) (xy 143.607761 53.244109) (xy 143.605598 53.243213)
-				(xy 143.599676 53.237761) (xy 143.599208 53.236852) (xy 143.598069 53.233419) (xy 143.550928 52.950574)
-				(xy 143.550898 52.94692) (xy 143.551422 52.943425) (xy 143.552522 52.939945) (xy 143.838492 52.367051)
-				(xy 143.841283 52.363448) (xy 143.842501 52.36239) (xy 143.850992 52.359551)
 			)
 		)
 	)
@@ -106276,46 +104817,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/CAM0_GPIO1")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30147)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 141.995147 53.231213) (xy 142.101213 53.125147) (xy 141.961863 53.016863) (xy 142.15 52.945)
-				(xy 141.886863 52.344) (xy 141.586863 52.945) (xy 141.811863 53.016863) (xy 141.83383 53.069896)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 141.894724 52.364622) (xy 141.895464 52.365399) (xy 141.89771 52.368775) (xy 142.144143 52.931623)
-				(xy 142.145123 52.93608) (xy 142.145159 52.937862) (xy 142.1419 52.946202) (xy 142.141898 52.946204)
-				(xy 142.140845 52.9473) (xy 142.136583 52.950124) (xy 141.961863 53.016863) (xy 142.088904 53.115583)
-				(xy 142.091892 53.119032) (xy 142.092773 53.120579) (xy 142.093889 53.129464) (xy 142.093888 53.129468)
-				(xy 142.093571 53.130622) (xy 142.090562 53.135796) (xy 142.005065 53.221294) (xy 142.001273 53.223829)
-				(xy 141.999628 53.224511) (xy 141.990673 53.224513) (xy 141.989021 53.223829) (xy 141.985228 53.221294)
-				(xy 141.83629 53.072356) (xy 141.834834 53.070581) (xy 141.833577 53.068699) (xy 141.832497 53.066678)
-				(xy 141.811864 53.016864) (xy 141.811863 53.016863) (xy 141.811862 53.016861) (xy 141.811861 53.01686)
-				(xy 141.602085 52.949861) (xy 141.59809 52.94765) (xy 141.596729 52.946499) (xy 141.592625 52.938541)
-				(xy 141.592534 52.937448) (xy 141.593724 52.931253) (xy 141.874661 52.368441) (xy 141.877452 52.364838)
-				(xy 141.87858 52.363858) (xy 141.887069 52.36102)
-			)
-		)
-	)
-	(zone
 		(net "/RP2354A/+1.1V")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -106386,77 +104887,6 @@
 				(xy 109.655771 71.490912) (xy 109.654544 71.489618) (xy 109.651343 71.481259) (xy 109.651373 71.480137)
 				(xy 109.653192 71.47418) (xy 109.764152 71.299514) (xy 109.765747 71.297525) (xy 109.767525 71.295747)
 				(xy 109.769514 71.294152) (xy 109.943683 71.183506) (xy 109.947934 71.181861) (xy 109.949696 71.181553)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D3_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30126)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 157.5865 53.2) (xy 157.7135 53.2) (xy 157.95 52.945) (xy 157.65 52.344) (xy 157.35 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 157.658447 52.362949) (xy 157.659123 52.363625) (xy 157.661318 52.366673) (xy 157.945343 52.935672)
-				(xy 157.946546 52.940075) (xy 157.946755 52.943041) (xy 157.945169 52.949795) (xy 157.945149 52.949829)
-				(xy 157.943642 52.951853) (xy 157.718554 53.194549) (xy 157.71486 53.197225) (xy 157.712822 53.19816)
-				(xy 157.711142 53.198932) (xy 157.70626 53.2) (xy 157.593933 53.2) (xy 157.589456 53.199109) (xy 157.585675 53.197543)
-				(xy 157.581576 53.19469) (xy 157.357089 52.952643) (xy 157.354697 52.948756) (xy 157.353661 52.945963)
-				(xy 157.353301 52.938985) (xy 157.353312 52.93894) (xy 157.354169 52.936645) (xy 157.638494 52.367049)
-				(xy 157.641281 52.36345) (xy 157.642502 52.362389) (xy 157.650992 52.359551)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_C_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30290)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 154.75 52.918161) (xy 154.55 52.918161) (xy 154.429323 53.319943) (xy 154.65 53.369161) (xy 154.870677 53.319943)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 154.743448 52.919051) (xy 154.745991 52.920105) (xy 154.751556 52.924912) (xy 154.751758 52.92525)
-				(xy 154.75292 52.927886) (xy 154.866387 53.305664) (xy 154.866823 53.310204) (xy 154.866644 53.311979)
-				(xy 154.862404 53.319866) (xy 154.862402 53.319868) (xy 154.861313 53.320757) (xy 154.856461 53.323113)
-				(xy 154.653807 53.368311) (xy 154.65126 53.368592) (xy 154.64874 53.368592) (xy 154.646193 53.368311)
-				(xy 154.44387 53.323187) (xy 154.439697 53.321346) (xy 154.438858 53.320757) (xy 154.438238 53.320321)
-				(xy 154.433435 53.312767) (xy 154.433191 53.311368) (xy 154.433511 53.305995) (xy 154.546828 52.928721)
-				(xy 154.548964 52.924696) (xy 154.550709 52.922558) (xy 154.556925 52.918608) (xy 154.557311 52.918511)
-				(xy 154.560152 52.918161) (xy 154.738971 52.918161)
 			)
 		)
 	)
@@ -107094,42 +105524,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D2_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30293)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 156.75 52.918161) (xy 156.55 52.918161) (xy 156.429323 53.319943) (xy 156.65 53.369161) (xy 156.870677 53.319943)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 156.743448 52.919051) (xy 156.745991 52.920105) (xy 156.751556 52.924912) (xy 156.751758 52.92525)
-				(xy 156.75292 52.927886) (xy 156.866387 53.305664) (xy 156.866823 53.310204) (xy 156.866644 53.311979)
-				(xy 156.862404 53.319866) (xy 156.862402 53.319868) (xy 156.861313 53.320757) (xy 156.856461 53.323113)
-				(xy 156.653807 53.368311) (xy 156.65126 53.368592) (xy 156.64874 53.368592) (xy 156.646193 53.368311)
-				(xy 156.44387 53.323187) (xy 156.439697 53.321346) (xy 156.438858 53.320757) (xy 156.438238 53.320321)
-				(xy 156.433435 53.312767) (xy 156.433191 53.311368) (xy 156.433511 53.305995) (xy 156.546828 52.928721)
-				(xy 156.548964 52.924696) (xy 156.550709 52.922558) (xy 156.556925 52.918608) (xy 156.557311 52.918511)
-				(xy 156.560152 52.918161) (xy 156.738971 52.918161)
-			)
-		)
-	)
-	(zone
 		(net "/RP2354A/+3.3V")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -107432,41 +105826,6 @@
 			(layer "F.Cu")
 			(pts
 				(xy 150.975 59.987083) (xy 150.8 60.019148) (xy 150.625 59.8) (xy 150.7 59.793148) (xy 150.9 59.793148)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D0_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30140)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 152.17 56.145) (xy 152.38 56.145) (xy 152.45 55.845) (xy 152.275 55.244) (xy 151.975 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 152.280864 55.269545) (xy 152.280868 55.269549) (xy 152.281551 55.270336) (xy 152.283948 55.274734)
-				(xy 152.448719 55.840605) (xy 152.449182 55.843555) (xy 152.449262 55.846474) (xy 152.44896 55.849454)
-				(xy 152.382638 56.133694) (xy 152.380753 56.137852) (xy 152.379269 56.139922) (xy 152.372976 56.144354)
-				(xy 152.372294 56.144549) (xy 152.369078 56.145) (xy 152.178676 56.145) (xy 152.174199 56.144109)
-				(xy 152.17101 56.142788) (xy 152.165681 56.138356) (xy 151.979914 55.852561) (xy 151.978222 55.848323)
-				(xy 151.977613 55.845043) (xy 151.978649 55.837687) (xy 152.260614 55.272818) (xy 152.263407 55.269212)
-				(xy 152.264362 55.268383) (xy 152.272854 55.265547)
 			)
 		)
 	)
@@ -108007,70 +106366,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_C_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30243)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 136.955 52.933571) (xy 136.745 52.933571) (xy 136.629323 53.335353) (xy 136.85 53.384571) (xy 137.070677 53.335353)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 136.954467 52.936998) (xy 136.957437 52.942034) (xy 137.067236 53.323403) (xy 137.066232 53.332301)
-				(xy 137.05923 53.337883) (xy 137.05854 53.338059) (xy 136.852547 53.384002) (xy 136.847453 53.384002)
-				(xy 136.641459 53.338059) (xy 136.63413 53.332914) (xy 136.632587 53.324093) (xy 136.632758 53.323418)
-				(xy 136.742563 52.942033) (xy 136.748145 52.935032) (xy 136.753806 52.933571) (xy 136.946194 52.933571)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D1_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30297)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 153.75 52.916205) (xy 153.55 52.916205) (xy 153.429323 53.317987) (xy 153.65 53.367205) (xy 153.870677 53.317987)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 153.749571 52.919632) (xy 153.752503 52.924539) (xy 153.867058 53.30594) (xy 153.866156 53.31485)
-				(xy 153.859219 53.320511) (xy 153.8584 53.320725) (xy 153.652547 53.366636) (xy 153.647453 53.366636)
-				(xy 153.441599 53.320725) (xy 153.43427 53.31558) (xy 153.432727 53.306759) (xy 153.432941 53.30594)
-				(xy 153.547497 52.924539) (xy 153.553158 52.917602) (xy 153.558702 52.916205) (xy 153.741298 52.916205)
-			)
-		)
-	)
-	(zone
 		(net "/RP2354A/+1.1V")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -108173,41 +106468,6 @@
 				(xy 132.404868 99.058141) (xy 132.399102 99.052982) (xy 132.398742 99.052329) (xy 132.397575 99.049255)
 				(xy 132.357281 98.870671) (xy 132.357161 98.866129) (xy 132.357885 98.861893) (xy 132.359506 98.857653)
 				(xy 132.488856 98.651738) (xy 132.491987 98.648426) (xy 132.493444 98.647392) (xy 132.502168 98.645399)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D1_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30141)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 135.12 56.145) (xy 135.33 56.145) (xy 135.525 55.845) (xy 135.225 55.244) (xy 135.05 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 135.23533 55.268083) (xy 135.236146 55.268737) (xy 135.239297 55.272642) (xy 135.52097 55.836927)
-				(xy 135.522173 55.84133) (xy 135.522407 55.844652) (xy 135.520546 55.85185) (xy 135.334729 56.137724)
-				(xy 135.331543 56.140992) (xy 135.328701 56.142944) (xy 135.322077 56.145) (xy 135.131611 56.145)
-				(xy 135.127133 56.144109) (xy 135.124777 56.143133) (xy 135.119022 56.137996) (xy 135.118678 56.137376)
-				(xy 135.117518 56.134364) (xy 135.10167 56.066446) (xy 135.051037 55.849448) (xy 135.050736 55.846482)
-				(xy 135.050815 55.843556) (xy 135.051277 55.840609) (xy 135.215996 55.27492) (xy 135.218099 55.270877)
-				(xy 135.218889 55.269892) (xy 135.226736 55.265584)
 			)
 		)
 	)
@@ -108492,40 +106752,6 @@
 				(xy 102.23561 84.783043) (xy 102.235002 84.776018) (xy 102.235024 84.775919) (xy 102.235844 84.773516)
 				(xy 102.263932 84.713476) (xy 102.406294 84.409155) (xy 102.408993 84.405484) (xy 102.410311 84.404279)
 				(xy 102.418724 84.401226)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/SCL1")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30121)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 160.575 53.245) (xy 160.725 53.245) (xy 160.95 52.945) (xy 160.65 52.344) (xy 160.35 52.945)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 160.658447 52.362949) (xy 160.659123 52.363625) (xy 160.661318 52.366673) (xy 160.945732 52.936452)
-				(xy 160.946935 52.940856) (xy 160.947158 52.944027) (xy 160.944847 52.951868) (xy 160.729906 53.238457)
-				(xy 160.726509 53.241503) (xy 160.723364 53.243366) (xy 160.717401 53.245) (xy 160.583177 53.245)
-				(xy 160.5787 53.244109) (xy 160.575322 53.24271) (xy 160.570441 53.238921) (xy 160.355731 52.952641)
-				(xy 160.353757 52.948525) (xy 160.353486 52.947467) (xy 160.352968 52.945443) (xy 160.353833 52.937319)
-				(xy 160.638494 52.367049) (xy 160.641281 52.36345) (xy 160.642502 52.362389) (xy 160.650992 52.359551)
 			)
 		)
 	)
@@ -109022,42 +107248,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D2_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30244)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 156.13 55.804323) (xy 155.92 55.804323) (xy 155.804323 56.206105) (xy 156.025 56.255323) (xy 156.245677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 156.123345 55.805214) (xy 156.125853 55.806253) (xy 156.131453 55.811119) (xy 156.131683 55.811509)
-				(xy 156.132848 55.814215) (xy 156.241592 56.191918) (xy 156.241975 56.196469) (xy 156.241775 56.198239)
-				(xy 156.237441 56.206075) (xy 156.237439 56.206076) (xy 156.236298 56.206985) (xy 156.231555 56.209253)
-				(xy 156.028807 56.254473) (xy 156.02626 56.254754) (xy 156.02374 56.254754) (xy 156.021193 56.254473)
-				(xy 155.81873 56.209317) (xy 155.814557 56.207476) (xy 155.813098 56.206451) (xy 155.808295 56.198897)
-				(xy 155.808042 56.197446) (xy 155.808325 56.192199) (xy 155.808406 56.191918) (xy 155.91692 55.815017)
-				(xy 155.919009 55.81097) (xy 155.920708 55.808839) (xy 155.926953 55.804801) (xy 155.927253 55.804723)
-				(xy 155.927393 55.804688) (xy 155.930292 55.804323) (xy 156.118867 55.804323)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC5-VIN+)")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -109124,46 +107314,6 @@
 				(xy 106.332172 78.985926) (xy 106.332699 78.979929) (xy 106.332883 78.979422) (xy 106.469642 78.602236)
 				(xy 106.472005 78.598333) (xy 106.473986 78.596166) (xy 106.480143 78.592625) (xy 106.480242 78.592604)
 				(xy 106.482718 78.592339) (xy 106.612701 78.592339)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/CAM0_GPIO0")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30128)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 141.364142 56.170208) (xy 141.470208 56.064142) (xy 141.425 56.05) (xy 141.65 55.845) (xy 141.35 55.244)
-				(xy 141.05 55.845) (xy 141.275 56.05) (xy 141.296967 56.103033)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 141.358447 55.262949) (xy 141.359123 55.263625) (xy 141.361318 55.266673) (xy 141.645008 55.835001)
-				(xy 141.646211 55.839403) (xy 141.646401 55.842098) (xy 141.644529 55.849314) (xy 141.64427 55.849711)
-				(xy 141.642351 55.851967) (xy 141.424998 56.05) (xy 141.449537 56.057676) (xy 141.453541 56.059859)
-				(xy 141.45491 56.061003) (xy 141.459065 56.068935) (xy 141.459066 56.068948) (xy 141.45909 56.069218)
-				(xy 141.457444 56.076315) (xy 141.457272 56.076599) (xy 141.455537 56.078811) (xy 141.37406 56.160289)
-				(xy 141.370268 56.162824) (xy 141.368623 56.163506) (xy 141.359668 56.163508) (xy 141.358016 56.162824)
-				(xy 141.354223 56.160289) (xy 141.299427 56.105493) (xy 141.297971 56.103718) (xy 141.296714 56.101836)
-				(xy 141.295634 56.099815) (xy 141.275006 56.050012) (xy 141.275001 56.050002) (xy 141.275 56.05)
-				(xy 141.058258 55.852524) (xy 141.055548 55.848849) (xy 141.0544 55.846405) (xy 141.053543 55.839013)
-				(xy 141.053641 55.838549) (xy 141.054617 55.835747) (xy 141.338494 55.267049) (xy 141.341281 55.26345)
-				(xy 141.342502 55.262389) (xy 141.350992 55.259551)
 			)
 		)
 	)
@@ -110285,42 +108435,6 @@
 				(xy 153.496108 95.315994) (xy 153.384651 95.008589) (xy 153.383962 95.004081) (xy 153.384041 95.002304)
 				(xy 153.387831 94.994193) (xy 153.388709 94.993391) (xy 153.394053 94.990609) (xy 153.596193 94.945525)
 				(xy 153.59874 94.945245) (xy 153.60126 94.945245)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/SCL1")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30395)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 160.725 56.404323) (xy 160.575 56.404323) (xy 160.429323 56.806105) (xy 160.65 56.855323) (xy 160.870677 56.806105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 160.718945 56.405212) (xy 160.721657 56.406336) (xy 160.727102 56.410944) (xy 160.727157 56.411032)
-				(xy 160.728234 56.413245) (xy 160.865347 56.791406) (xy 160.866036 56.795913) (xy 160.865957 56.797691)
-				(xy 160.862167 56.805804) (xy 160.862163 56.805807) (xy 160.861289 56.806606) (xy 160.855942 56.80939)
-				(xy 160.653807 56.854473) (xy 160.65126 56.854754) (xy 160.64874 56.854754) (xy 160.646193 56.854473)
-				(xy 160.444581 56.809507) (xy 160.440408 56.807666) (xy 160.438949 56.806641) (xy 160.434146 56.799087)
-				(xy 160.433941 56.79791) (xy 160.434468 56.791913) (xy 160.434652 56.791406) (xy 160.571411 56.41422)
-				(xy 160.573774 56.410317) (xy 160.575755 56.40815) (xy 160.581912 56.404609) (xy 160.582011 56.404588)
-				(xy 160.584487 56.404323) (xy 160.71447 56.404323)
 			)
 		)
 	)
@@ -111564,39 +109678,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D3_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30464)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 157.289958 56.998739) (xy 157.379761 57.088542) (xy 157.775003 56.915581) (xy 157.653764 56.724736)
-				(xy 157.462919 56.603497)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 157.472857 56.609973) (xy 157.47444 56.610816) (xy 157.651562 56.723337) (xy 157.655163 56.726938)
-				(xy 157.767683 56.904059) (xy 157.769226 56.91288) (xy 157.764081 56.920209) (xy 157.762498 56.921052)
-				(xy 157.387077 57.08534) (xy 157.378124 57.085517) (xy 157.374113 57.082894) (xy 157.295605 57.004386)
-				(xy 157.292178 56.996113) (xy 157.293158 56.991426) (xy 157.457447 56.616) (xy 157.463904 56.609796)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC4-SWDIO)")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -111999,41 +110080,6 @@
 				(xy 146.160234 96.108555) (xy 146.157073 96.114346) (xy 146.065012 96.206407) (xy 146.056739 96.209834)
 				(xy 146.049516 96.207338) (xy 145.904506 96.093536) (xy 145.900113 96.085733) (xy 145.900029 96.084273)
 				(xy 145.900628 95.966205) (xy 145.904097 95.95795) (xy 145.912387 95.954565)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D0_P")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30142)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 134.37 56.145) (xy 134.58 56.145) (xy 134.65 55.845) (xy 134.475 55.244) (xy 134.175 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 134.480864 55.269545) (xy 134.480868 55.269549) (xy 134.481551 55.270336) (xy 134.483948 55.274734)
-				(xy 134.648719 55.840605) (xy 134.649182 55.843555) (xy 134.649262 55.846474) (xy 134.64896 55.849454)
-				(xy 134.582638 56.133694) (xy 134.580753 56.137852) (xy 134.579269 56.139922) (xy 134.572976 56.144354)
-				(xy 134.572294 56.144549) (xy 134.569078 56.145) (xy 134.378676 56.145) (xy 134.374199 56.144109)
-				(xy 134.37101 56.142788) (xy 134.365681 56.138356) (xy 134.179914 55.852561) (xy 134.178222 55.848323)
-				(xy 134.177613 55.845043) (xy 134.178649 55.837687) (xy 134.460614 55.272818) (xy 134.463407 55.269212)
-				(xy 134.464362 55.268383) (xy 134.472854 55.265547)
 			)
 		)
 	)
@@ -113379,42 +111425,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/SCL0")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30405)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 143.125 52.904323) (xy 142.975 52.904323) (xy 142.829323 53.306105) (xy 143.05 53.355323) (xy 143.270677 53.306105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 143.118945 52.905212) (xy 143.121657 52.906336) (xy 143.127102 52.910944) (xy 143.127157 52.911032)
-				(xy 143.128234 52.913245) (xy 143.265347 53.291406) (xy 143.266036 53.295913) (xy 143.265957 53.297691)
-				(xy 143.262167 53.305804) (xy 143.262163 53.305807) (xy 143.261289 53.306606) (xy 143.255942 53.30939)
-				(xy 143.053807 53.354473) (xy 143.05126 53.354754) (xy 143.04874 53.354754) (xy 143.046193 53.354473)
-				(xy 142.844581 53.309507) (xy 142.840408 53.307666) (xy 142.838949 53.306641) (xy 142.834146 53.299087)
-				(xy 142.833941 53.29791) (xy 142.834468 53.291913) (xy 142.834652 53.291406) (xy 142.971411 52.91422)
-				(xy 142.973774 52.910317) (xy 142.975755 52.90815) (xy 142.981912 52.904609) (xy 142.982011 52.904588)
-				(xy 142.984487 52.904323) (xy 143.11447 52.904323)
-			)
-		)
-	)
-	(zone
 		(net "/Camera Serial Interface/SCL1")
 		(layer "F.Cu")
 		(hatch none 0.1)
@@ -113484,41 +111494,6 @@
 				(xy 112.921017 73.761766) (xy 112.919181 73.760009) (xy 112.915675 73.753117) (xy 112.915578 73.752401)
 				(xy 112.915596 73.749158) (xy 112.963115 73.42239) (xy 112.96464 73.418089) (xy 112.966508 73.414951)
 				(xy 112.970967 73.410661) (xy 113.187088 73.293089) (xy 113.19144 73.291735) (xy 113.193234 73.291545)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/SDA0")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30167)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 143.525 56.145) (xy 143.675 56.145) (xy 143.65 55.244) (xy 143.6 55.244) (xy 143.3 55.845)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 143.640769 55.24489) (xy 143.641572 55.245222) (xy 143.642501 55.245607) (xy 143.648771 55.251788)
-				(xy 143.649428 55.253313) (xy 143.650378 55.257617) (xy 143.674601 56.130646) (xy 143.673835 56.135147)
-				(xy 143.673198 56.136814) (xy 143.667046 56.143318) (xy 143.665566 56.14398) (xy 143.660789 56.145)
-				(xy 143.533177 56.145) (xy 143.5287 56.144109) (xy 143.525322 56.14271) (xy 143.520441 56.138921)
-				(xy 143.305731 55.852641) (xy 143.303757 55.848525) (xy 143.302968 55.845443) (xy 143.303833 55.837319)
-				(xy 143.59573 55.252554) (xy 143.59852 55.248953) (xy 143.600925 55.246863) (xy 143.608594 55.244)
-				(xy 143.636294 55.244)
 			)
 		)
 	)
@@ -113723,42 +111698,6 @@
 			(layer "F.Cu")
 			(pts
 				(xy 148.620677 60.156105) (xy 148.4 60.205323) (xy 148.179323 60.156105) (xy 148.3 59.754323) (xy 148.5 59.754323)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D1_N")
-		(layer "F.Cu")
-		(hatch none 0.1)
-		(priority 30245)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 153.13 55.804323) (xy 152.92 55.804323) (xy 152.804323 56.206105) (xy 153.025 56.255323) (xy 153.245677 56.206105)
-			)
-		)
-		(filled_polygon
-			(layer "F.Cu")
-			(pts
-				(xy 153.123345 55.805214) (xy 153.125853 55.806253) (xy 153.131453 55.811119) (xy 153.131683 55.811509)
-				(xy 153.132848 55.814215) (xy 153.241592 56.191918) (xy 153.241975 56.196469) (xy 153.241775 56.198239)
-				(xy 153.237441 56.206075) (xy 153.237439 56.206076) (xy 153.236298 56.206985) (xy 153.231555 56.209253)
-				(xy 153.028807 56.254473) (xy 153.02626 56.254754) (xy 153.02374 56.254754) (xy 153.021193 56.254473)
-				(xy 152.81873 56.209317) (xy 152.814557 56.207476) (xy 152.813098 56.206451) (xy 152.808295 56.198897)
-				(xy 152.808042 56.197446) (xy 152.808325 56.192199) (xy 152.808406 56.191918) (xy 152.91692 55.815017)
-				(xy 152.919009 55.81097) (xy 152.920708 55.808839) (xy 152.926953 55.804801) (xy 152.927253 55.804723)
-				(xy 152.927393 55.804688) (xy 152.930292 55.804323) (xy 153.118867 55.804323)
 			)
 		)
 	)
@@ -114335,42 +112274,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D0_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30045)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 133.75 53.801444) (xy 133.95 53.801444) (xy 134.070677 53.399662) (xy 133.85 53.350444) (xy 133.629323 53.399662)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 133.853806 53.351292) (xy 134.05613 53.396417) (xy 134.060298 53.398255) (xy 134.061759 53.399281)
-				(xy 134.066563 53.406836) (xy 134.066565 53.406846) (xy 134.066807 53.408232) (xy 134.066486 53.41361)
-				(xy 133.953172 53.79088) (xy 133.951033 53.79491) (xy 133.949292 53.797044) (xy 133.943106 53.800988)
-				(xy 133.942898 53.80104) (xy 133.942725 53.801084) (xy 133.939848 53.801444) (xy 133.761029 53.801444)
-				(xy 133.756549 53.800552) (xy 133.754006 53.799498) (xy 133.748443 53.794692) (xy 133.748241 53.794354)
-				(xy 133.747079 53.791718) (xy 133.633611 53.413939) (xy 133.633175 53.409399) (xy 133.633354 53.407624)
-				(xy 133.637594 53.399737) (xy 133.637594 53.399736) (xy 133.638686 53.398845) (xy 133.643533 53.396492)
-				(xy 133.846193 53.351292) (xy 133.84874 53.351012) (xy 133.85126 53.351012)
-			)
-		)
-	)
-	(zone
 		(net "/RP2354A/RP2354_SWDIO")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -114692,42 +112595,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D2_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30047)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 155.925 56.695677) (xy 156.125 56.695677) (xy 156.245677 56.293895) (xy 156.025 56.244677) (xy 155.804323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 156.028806 56.245525) (xy 156.23113 56.29065) (xy 156.235298 56.292488) (xy 156.236759 56.293514)
-				(xy 156.241563 56.301069) (xy 156.241565 56.301079) (xy 156.241807 56.302465) (xy 156.241486 56.307843)
-				(xy 156.128172 56.685113) (xy 156.126033 56.689143) (xy 156.124292 56.691277) (xy 156.118106 56.695221)
-				(xy 156.117898 56.695273) (xy 156.117725 56.695317) (xy 156.114848 56.695677) (xy 155.936029 56.695677)
-				(xy 155.931549 56.694785) (xy 155.929006 56.693731) (xy 155.923443 56.688925) (xy 155.923241 56.688587)
-				(xy 155.922079 56.685951) (xy 155.808611 56.308172) (xy 155.808175 56.303632) (xy 155.808354 56.301857)
-				(xy 155.812594 56.29397) (xy 155.812594 56.293969) (xy 155.813686 56.293078) (xy 155.818533 56.290725)
-				(xy 156.021193 56.245525) (xy 156.02374 56.245245) (xy 156.02626 56.245245)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC4-GPIO9)")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -114862,43 +112729,6 @@
 				(xy 109.282079 58.745951) (xy 109.168611 58.368172) (xy 109.168175 58.363632) (xy 109.168354 58.361857)
 				(xy 109.172594 58.35397) (xy 109.172594 58.353969) (xy 109.173686 58.353078) (xy 109.178533 58.350725)
 				(xy 109.381193 58.305525) (xy 109.38374 58.305245) (xy 109.38626 58.305245)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/SCL1")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30147)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 160.281826 57.112108) (xy 160.387892 57.218174) (xy 160.775003 57.037081) (xy 160.653764 56.846236)
-				(xy 160.462919 56.724997)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 160.469915 56.73128) (xy 160.475659 56.73309) (xy 160.650476 56.844147) (xy 160.652475 56.84575)
-				(xy 160.654249 56.847524) (xy 160.655852 56.849523) (xy 160.766618 57.023882) (xy 160.768267 57.02814)
-				(xy 160.768574 57.029895) (xy 160.766624 57.038634) (xy 160.765945 57.039601) (xy 160.761328 57.043476)
-				(xy 160.397429 57.213712) (xy 160.392994 57.214802) (xy 160.390064 57.214933) (xy 160.38326 57.213116)
-				(xy 160.383172 57.21306) (xy 160.38118 57.211462) (xy 160.289271 57.119553) (xy 160.286735 57.115758)
-				(xy 160.28561 57.113043) (xy 160.285002 57.106018) (xy 160.285024 57.105919) (xy 160.285844 57.103516)
-				(xy 160.313932 57.043476) (xy 160.456294 56.739155) (xy 160.458993 56.735484) (xy 160.460311 56.734279)
-				(xy 160.468724 56.731226)
 			)
 		)
 	)
@@ -115055,46 +112885,6 @@
 		)
 	)
 	(zone
-		(net "/Rasperry Pi Compute Module 5/USB2_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30179)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 129.959948 56.09) (xy 129.959948 56.29) (xy 130.045 56.29) (xy 130.115711 56.260711) (xy 130.425003 56.122081)
-				(xy 130.303764 55.931236) (xy 130.112919 55.809997) (xy 129.974289 56.119289)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 130.119865 55.816363) (xy 130.125802 55.818181) (xy 130.300476 55.929147) (xy 130.302475 55.93075)
-				(xy 130.304249 55.932524) (xy 130.305852 55.934523) (xy 130.416501 56.108698) (xy 130.41815 56.112956)
-				(xy 130.418457 56.114711) (xy 130.416507 56.123451) (xy 130.416506 56.123453) (xy 130.415859 56.124374)
-				(xy 130.41107 56.128325) (xy 130.11592 56.260616) (xy 130.115744 56.260693) (xy 130.115555 56.260774)
-				(xy 130.115423 56.260829) (xy 130.048217 56.288667) (xy 130.046027 56.289332) (xy 130.043802 56.289775)
-				(xy 130.041521 56.29) (xy 129.973975 56.29) (xy 129.969498 56.289109) (xy 129.967849 56.288426)
-				(xy 129.96152 56.282095) (xy 129.960837 56.280445) (xy 129.959948 56.275972) (xy 129.959948 56.133362)
-				(xy 129.960837 56.128889) (xy 129.960875 56.128796) (xy 129.961541 56.127188) (xy 129.96778 56.120893)
-				(xy 129.969076 56.120343) (xy 129.974027 56.11987) (xy 129.974287 56.119288) (xy 129.974289 56.119288)
-				(xy 129.974289 56.119289) (xy 130.106436 55.824459) (xy 130.109078 55.820742) (xy 130.110372 55.81952)
-				(xy 130.118736 55.816331)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC4-GPIO7)")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -115201,40 +112991,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/CAM0_GPIO1")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30149)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 143.762108 54.618174) (xy 143.868174 54.512108) (xy 143.687081 54.124997) (xy 143.496236 54.246236)
-				(xy 143.374997 54.437081)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 143.691997 54.135735) (xy 143.692719 54.137051) (xy 143.864698 54.504677) (xy 143.865099 54.513623)
-				(xy 143.862373 54.517908) (xy 143.767908 54.612373) (xy 143.759635 54.6158) (xy 143.754678 54.614698)
-				(xy 143.672692 54.576344) (xy 143.387051 54.442719) (xy 143.38101 54.436109) (xy 143.381411 54.427163)
-				(xy 143.382128 54.425854) (xy 143.494839 54.248434) (xy 143.498434 54.244839) (xy 143.675848 54.132132)
-				(xy 143.684668 54.13059)
-			)
-		)
-	)
-	(zone
 		(net "/Ethernet/TRD2_P")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -115267,39 +113023,6 @@
 				(xy 124.784758 141.527006) (xy 124.782182 141.518708) (xy 124.782306 141.517149) (xy 124.783423 141.513011)
 				(xy 125.285806 140.4671) (xy 125.288547 140.46345) (xy 125.290394 140.461798) (xy 125.290894 140.461351)
 				(xy 125.298695 140.458371) (xy 125.490314 140.458371)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D3_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30196)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 157.5865 53.645677) (xy 157.7135 53.645677) (xy 157.870677 53.243895) (xy 157.65 53.194677)
-				(xy 157.429323 53.243895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 157.857356 53.240924) (xy 157.864684 53.246068) (xy 157.866227 53.254889) (xy 157.865704 53.256604)
-				(xy 157.71641 53.638239) (xy 157.710205 53.644696) (xy 157.705514 53.645677) (xy 157.594486 53.645677)
-				(xy 157.586213 53.64225) (xy 157.58359 53.638239) (xy 157.434295 53.256604) (xy 157.434472 53.247651)
-				(xy 157.440929 53.241446) (xy 157.442631 53.240926) (xy 157.647453 53.195245) (xy 157.652547 53.195245)
 			)
 		)
 	)
@@ -115585,41 +113308,6 @@
 				(xy 134.854802 137.178049) (xy 134.854689 137.177611) (xy 134.854323 137.174706) (xy 134.854323 136.986133)
 				(xy 134.855213 136.981658) (xy 134.855514 136.98093) (xy 134.856253 136.979146) (xy 134.861113 136.973548)
 				(xy 134.861507 136.973315) (xy 134.864208 136.972152) (xy 135.241924 136.863405) (xy 135.246464 136.863023)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D3_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30182)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 139.775 53.824925) (xy 139.975 53.824925) (xy 140.075 53.379248) (xy 139.875 53.373925) (xy 139.675 53.520669)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 140.058454 53.378807) (xy 140.062906 53.379816) (xy 140.064534 53.380542) (xy 140.070689 53.387029)
-				(xy 140.071037 53.387934) (xy 140.071533 53.394695) (xy 139.977559 53.813516) (xy 139.97571 53.817689)
-				(xy 139.974259 53.81975) (xy 139.967964 53.824248) (xy 139.967243 53.824458) (xy 139.963971 53.824925)
-				(xy 139.785797 53.824925) (xy 139.78132 53.824034) (xy 139.778698 53.822948) (xy 139.773196 53.818246)
-				(xy 139.77306 53.818024) (xy 139.771926 53.815573) (xy 139.678376 53.530942) (xy 139.677824 53.526415)
-				(xy 139.678037 53.523589) (xy 139.680784 53.516897) (xy 139.680965 53.516684) (xy 139.682953 53.514832)
-				(xy 139.870206 53.377441) (xy 139.873621 53.375714) (xy 139.877147 53.37461) (xy 139.88094 53.374082)
 			)
 		)
 	)
@@ -116036,112 +113724,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_C_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30183)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 136.775 53.824925) (xy 136.975 53.824925) (xy 137.075 53.379248) (xy 136.875 53.373925) (xy 136.675 53.520669)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 137.058454 53.378807) (xy 137.062906 53.379816) (xy 137.064534 53.380542) (xy 137.070689 53.387029)
-				(xy 137.071037 53.387934) (xy 137.071533 53.394695) (xy 136.977559 53.813516) (xy 136.97571 53.817689)
-				(xy 136.974259 53.81975) (xy 136.967964 53.824248) (xy 136.967243 53.824458) (xy 136.963971 53.824925)
-				(xy 136.785797 53.824925) (xy 136.78132 53.824034) (xy 136.778698 53.822948) (xy 136.773196 53.818246)
-				(xy 136.77306 53.818024) (xy 136.771926 53.815573) (xy 136.678376 53.530942) (xy 136.677824 53.526415)
-				(xy 136.678037 53.523589) (xy 136.680784 53.516897) (xy 136.680965 53.516684) (xy 136.682953 53.514832)
-				(xy 136.870206 53.377441) (xy 136.873621 53.375714) (xy 136.877147 53.37461) (xy 136.88094 53.374082)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D1_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30051)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 135.125 56.695677) (xy 135.325 56.695677) (xy 135.445677 56.293895) (xy 135.225 56.244677) (xy 135.004323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 135.228806 56.245525) (xy 135.43113 56.29065) (xy 135.435298 56.292488) (xy 135.436759 56.293514)
-				(xy 135.441563 56.301069) (xy 135.441565 56.301079) (xy 135.441807 56.302465) (xy 135.441486 56.307843)
-				(xy 135.328172 56.685113) (xy 135.326033 56.689143) (xy 135.324292 56.691277) (xy 135.318106 56.695221)
-				(xy 135.317898 56.695273) (xy 135.317725 56.695317) (xy 135.314848 56.695677) (xy 135.136029 56.695677)
-				(xy 135.131549 56.694785) (xy 135.129006 56.693731) (xy 135.123443 56.688925) (xy 135.123241 56.688587)
-				(xy 135.122079 56.685951) (xy 135.008611 56.308172) (xy 135.008175 56.303632) (xy 135.008354 56.301857)
-				(xy 135.012594 56.29397) (xy 135.012594 56.293969) (xy 135.013686 56.293078) (xy 135.018533 56.290725)
-				(xy 135.221193 56.245525) (xy 135.22374 56.245245) (xy 135.22626 56.245245)
-			)
-		)
-	)
-	(zone
-		(net "/Rasperry Pi Compute Module 5/USB2_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30180)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 129.959948 56.48) (xy 129.959948 56.68) (xy 129.974289 56.650711) (xy 130.112919 56.960003)
-				(xy 130.303764 56.838764) (xy 130.425003 56.647919) (xy 130.115711 56.509289) (xy 130.045 56.48)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 130.047151 56.480891) (xy 130.115551 56.509223) (xy 130.115827 56.509341) (xy 130.412659 56.642386)
-				(xy 130.418806 56.648896) (xy 130.41855 56.657847) (xy 130.417749 56.659336) (xy 130.305163 56.836561)
-				(xy 130.301561 56.840163) (xy 130.124336 56.952749) (xy 130.115515 56.954292) (xy 130.108186 56.949147)
-				(xy 130.107389 56.947666) (xy 129.974289 56.650711) (xy 129.974288 56.650711) (xy 129.974288 56.65071)
-				(xy 129.971449 56.650662) (xy 129.963235 56.647095) (xy 129.959948 56.638964) (xy 129.959948 56.4917)
-				(xy 129.963375 56.483427) (xy 129.971648 56.48) (xy 130.042674 56.48)
-			)
-		)
-	)
-	(zone
 		(net "/Camera Serial Interface/SCL1")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -116359,42 +113941,6 @@
 				(xy 106.672249 69.831072) (xy 106.672318 69.830299) (xy 106.673081 69.827068) (xy 106.673892 69.825)
 				(xy 106.762257 69.59963) (xy 106.77497 69.567203) (xy 106.777433 69.563363) (xy 106.77759 69.563199)
 				(xy 106.779127 69.561603) (xy 106.78619 69.558098) (xy 106.787056 69.557996)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D0_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30052)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 151.55 53.823213) (xy 151.75 53.823213) (xy 151.870677 53.421431) (xy 151.65 53.372213) (xy 151.429323 53.421431)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 151.653806 53.373061) (xy 151.85613 53.418186) (xy 151.860298 53.420024) (xy 151.861759 53.42105)
-				(xy 151.866563 53.428605) (xy 151.866565 53.428615) (xy 151.866807 53.430001) (xy 151.866486 53.435379)
-				(xy 151.753172 53.812649) (xy 151.751033 53.816679) (xy 151.749292 53.818813) (xy 151.743106 53.822757)
-				(xy 151.742898 53.822809) (xy 151.742725 53.822853) (xy 151.739848 53.823213) (xy 151.561029 53.823213)
-				(xy 151.556549 53.822321) (xy 151.554006 53.821267) (xy 151.548443 53.816461) (xy 151.548241 53.816123)
-				(xy 151.547079 53.813487) (xy 151.433611 53.435708) (xy 151.433175 53.431168) (xy 151.433354 53.429393)
-				(xy 151.437594 53.421506) (xy 151.437594 53.421505) (xy 151.438686 53.420614) (xy 151.443533 53.418261)
-				(xy 151.646193 53.373061) (xy 151.64874 53.372781) (xy 151.65126 53.372781)
 			)
 		)
 	)
@@ -117439,42 +114985,6 @@
 				(xy 137.206292 125.995515) (xy 137.206215 125.990043) (xy 137.206296 125.989683) (xy 137.347429 125.364385)
 				(xy 137.349283 125.360217) (xy 137.35074 125.358153) (xy 137.357056 125.353658) (xy 137.357774 125.35345)
 				(xy 137.361013 125.352994) (xy 137.738319 125.352994)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D0_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30054)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 134.375 56.695677) (xy 134.575 56.695677) (xy 134.695677 56.293895) (xy 134.475 56.244677) (xy 134.254323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 134.478806 56.245525) (xy 134.68113 56.29065) (xy 134.685298 56.292488) (xy 134.686759 56.293514)
-				(xy 134.691563 56.301069) (xy 134.691565 56.301079) (xy 134.691807 56.302465) (xy 134.691486 56.307843)
-				(xy 134.578172 56.685113) (xy 134.576033 56.689143) (xy 134.574292 56.691277) (xy 134.568106 56.695221)
-				(xy 134.567898 56.695273) (xy 134.567725 56.695317) (xy 134.564848 56.695677) (xy 134.386029 56.695677)
-				(xy 134.381549 56.694785) (xy 134.379006 56.693731) (xy 134.373443 56.688925) (xy 134.373241 56.688587)
-				(xy 134.372079 56.685951) (xy 134.258611 56.308172) (xy 134.258175 56.303632) (xy 134.258354 56.301857)
-				(xy 134.262594 56.29397) (xy 134.262594 56.293969) (xy 134.263686 56.293078) (xy 134.268533 56.290725)
-				(xy 134.471193 56.245525) (xy 134.47374 56.245245) (xy 134.47626 56.245245)
 			)
 		)
 	)
@@ -119011,42 +116521,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D1_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30058)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 153.55 53.807559) (xy 153.75 53.807559) (xy 153.870677 53.405777) (xy 153.65 53.356559) (xy 153.429323 53.405777)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 153.653806 53.357407) (xy 153.85613 53.402532) (xy 153.860298 53.40437) (xy 153.861759 53.405396)
-				(xy 153.866563 53.412951) (xy 153.866565 53.412961) (xy 153.866807 53.414347) (xy 153.866486 53.419725)
-				(xy 153.753172 53.796995) (xy 153.751033 53.801025) (xy 153.749292 53.803159) (xy 153.743106 53.807103)
-				(xy 153.742898 53.807155) (xy 153.742725 53.807199) (xy 153.739848 53.807559) (xy 153.561029 53.807559)
-				(xy 153.556549 53.806667) (xy 153.554006 53.805613) (xy 153.548443 53.800807) (xy 153.548241 53.800469)
-				(xy 153.547079 53.797833) (xy 153.433611 53.420054) (xy 153.433175 53.415514) (xy 153.433354 53.413739)
-				(xy 153.437594 53.405852) (xy 153.437594 53.405851) (xy 153.438686 53.40496) (xy 153.443533 53.402607)
-				(xy 153.646193 53.357407) (xy 153.64874 53.357127) (xy 153.65126 53.357127)
-			)
-		)
-	)
-	(zone
 		(net "/Rasperry Pi Compute Module 5/GPIO9")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -119148,42 +116622,6 @@
 				(xy 158.57493 60.24225) (xy 158.572204 60.237965) (xy 158.546108 60.165994) (xy 158.433858 59.856402)
 				(xy 158.434259 59.847459) (xy 158.440869 59.841418) (xy 158.442302 59.841) (xy 158.647453 59.795245)
 				(xy 158.652547 59.795245)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/SDA0")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30116)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 143.525 56.695677) (xy 143.675 56.695677) (xy 143.820677 56.293895) (xy 143.6 56.244677) (xy 143.379323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 143.603806 56.245525) (xy 143.805418 56.290491) (xy 143.809588 56.292331) (xy 143.811049 56.293356)
-				(xy 143.815852 56.300912) (xy 143.815853 56.300917) (xy 143.816057 56.302083) (xy 143.815531 56.308087)
-				(xy 143.678589 56.685776) (xy 143.676225 56.689682) (xy 143.674244 56.691849) (xy 143.668223 56.695359)
-				(xy 143.668127 56.695381) (xy 143.665513 56.695677) (xy 143.53553 56.695677) (xy 143.531052 56.694786)
-				(xy 143.528341 56.693663) (xy 143.522897 56.689055) (xy 143.522842 56.688967) (xy 143.521765 56.686754)
-				(xy 143.496108 56.615994) (xy 143.384651 56.308589) (xy 143.383962 56.304081) (xy 143.384041 56.302304)
-				(xy 143.387831 56.294193) (xy 143.388709 56.293391) (xy 143.394053 56.290609) (xy 143.596193 56.245525)
-				(xy 143.59874 56.245245) (xy 143.60126 56.245245)
 			)
 		)
 	)
@@ -119333,42 +116771,6 @@
 				(xy 151.432985 100.325495) (xy 151.431339 100.321243) (xy 151.431031 100.319482) (xy 151.432981 100.31075)
 				(xy 151.433789 100.309599) (xy 151.437819 100.306019) (xy 151.784719 100.119372) (xy 151.789077 100.118037)
 				(xy 151.791824 100.117759)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_C_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30059)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 155.175 56.695677) (xy 155.375 56.695677) (xy 155.495677 56.293895) (xy 155.275 56.244677) (xy 155.054323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 155.278806 56.245525) (xy 155.48113 56.29065) (xy 155.485298 56.292488) (xy 155.486759 56.293514)
-				(xy 155.491563 56.301069) (xy 155.491565 56.301079) (xy 155.491807 56.302465) (xy 155.491486 56.307843)
-				(xy 155.378172 56.685113) (xy 155.376033 56.689143) (xy 155.374292 56.691277) (xy 155.368106 56.695221)
-				(xy 155.367898 56.695273) (xy 155.367725 56.695317) (xy 155.364848 56.695677) (xy 155.186029 56.695677)
-				(xy 155.181549 56.694785) (xy 155.179006 56.693731) (xy 155.173443 56.688925) (xy 155.173241 56.688587)
-				(xy 155.172079 56.685951) (xy 155.058611 56.308172) (xy 155.058175 56.303632) (xy 155.058354 56.301857)
-				(xy 155.062594 56.29397) (xy 155.062594 56.293969) (xy 155.063686 56.293078) (xy 155.068533 56.290725)
-				(xy 155.271193 56.245525) (xy 155.27374 56.245245) (xy 155.27626 56.245245)
 			)
 		)
 	)
@@ -120410,42 +117812,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D0_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30062)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 152.175 56.695677) (xy 152.375 56.695677) (xy 152.495677 56.293895) (xy 152.275 56.244677) (xy 152.054323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 152.278806 56.245525) (xy 152.48113 56.29065) (xy 152.485298 56.292488) (xy 152.486759 56.293514)
-				(xy 152.491563 56.301069) (xy 152.491565 56.301079) (xy 152.491807 56.302465) (xy 152.491486 56.307843)
-				(xy 152.378172 56.685113) (xy 152.376033 56.689143) (xy 152.374292 56.691277) (xy 152.368106 56.695221)
-				(xy 152.367898 56.695273) (xy 152.367725 56.695317) (xy 152.364848 56.695677) (xy 152.186029 56.695677)
-				(xy 152.181549 56.694785) (xy 152.179006 56.693731) (xy 152.173443 56.688925) (xy 152.173241 56.688587)
-				(xy 152.172079 56.685951) (xy 152.058611 56.308172) (xy 152.058175 56.303632) (xy 152.058354 56.301857)
-				(xy 152.062594 56.29397) (xy 152.062594 56.293969) (xy 152.063686 56.293078) (xy 152.068533 56.290725)
-				(xy 152.271193 56.245525) (xy 152.27374 56.245245) (xy 152.27626 56.245245)
-			)
-		)
-	)
-	(zone
 		(net "/RP2354A/GPIO24")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -120625,42 +117991,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/SCL0")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30122)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 142.975 53.795677) (xy 143.125 53.795677) (xy 143.270677 53.393895) (xy 143.05 53.344677) (xy 142.829323 53.393895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 143.053806 53.345525) (xy 143.255418 53.390491) (xy 143.259588 53.392331) (xy 143.261049 53.393356)
-				(xy 143.265852 53.400912) (xy 143.265853 53.400917) (xy 143.266057 53.402083) (xy 143.265531 53.408087)
-				(xy 143.128589 53.785776) (xy 143.126225 53.789682) (xy 143.124244 53.791849) (xy 143.118223 53.795359)
-				(xy 143.118127 53.795381) (xy 143.115513 53.795677) (xy 142.98553 53.795677) (xy 142.981052 53.794786)
-				(xy 142.978341 53.793663) (xy 142.972897 53.789055) (xy 142.972842 53.788967) (xy 142.971765 53.786754)
-				(xy 142.946108 53.715994) (xy 142.834651 53.408589) (xy 142.833962 53.404081) (xy 142.834041 53.402304)
-				(xy 142.837831 53.394193) (xy 142.838709 53.393391) (xy 142.844053 53.390609) (xy 143.046193 53.345525)
-				(xy 143.04874 53.345245) (xy 143.05126 53.345245)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC4-GPIO20)")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -120692,78 +118022,6 @@
 				(xy 102.887897 71.96584) (xy 102.905099 71.806401) (xy 102.905098 71.806401) (xy 102.8437 71.818457)
 				(xy 102.834922 71.816688) (xy 102.830001 71.809407) (xy 102.788476 71.613849) (xy 102.79011 71.605047)
 				(xy 102.797491 71.599976) (xy 102.802349 71.599976)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_C_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30065)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 137.375 56.695677) (xy 137.575 56.695677) (xy 137.695677 56.293895) (xy 137.475 56.244677) (xy 137.254323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 137.478806 56.245525) (xy 137.68113 56.29065) (xy 137.685298 56.292488) (xy 137.686759 56.293514)
-				(xy 137.691563 56.301069) (xy 137.691565 56.301079) (xy 137.691807 56.302465) (xy 137.691486 56.307843)
-				(xy 137.578172 56.685113) (xy 137.576033 56.689143) (xy 137.574292 56.691277) (xy 137.568106 56.695221)
-				(xy 137.567898 56.695273) (xy 137.567725 56.695317) (xy 137.564848 56.695677) (xy 137.386029 56.695677)
-				(xy 137.381549 56.694785) (xy 137.379006 56.693731) (xy 137.373443 56.688925) (xy 137.373241 56.688587)
-				(xy 137.372079 56.685951) (xy 137.258611 56.308172) (xy 137.258175 56.303632) (xy 137.258354 56.301857)
-				(xy 137.262594 56.29397) (xy 137.262594 56.293969) (xy 137.263686 56.293078) (xy 137.268533 56.290725)
-				(xy 137.471193 56.245525) (xy 137.47374 56.245245) (xy 137.47626 56.245245)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D2_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30066)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 156.55 53.809515) (xy 156.75 53.809515) (xy 156.870677 53.407733) (xy 156.65 53.358515) (xy 156.429323 53.407733)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 156.653806 53.359363) (xy 156.85613 53.404488) (xy 156.860298 53.406326) (xy 156.861759 53.407352)
-				(xy 156.866563 53.414907) (xy 156.866565 53.414917) (xy 156.866807 53.416303) (xy 156.866486 53.421681)
-				(xy 156.753172 53.798951) (xy 156.751033 53.802981) (xy 156.749292 53.805115) (xy 156.743106 53.809059)
-				(xy 156.742898 53.809111) (xy 156.742725 53.809155) (xy 156.739848 53.809515) (xy 156.561029 53.809515)
-				(xy 156.556549 53.808623) (xy 156.554006 53.807569) (xy 156.548443 53.802763) (xy 156.548241 53.802425)
-				(xy 156.547079 53.799789) (xy 156.433611 53.42201) (xy 156.433175 53.41747) (xy 156.433354 53.415695)
-				(xy 156.437594 53.407808) (xy 156.437594 53.407807) (xy 156.438686 53.406916) (xy 156.443533 53.404563)
-				(xy 156.646193 53.359363) (xy 156.64874 53.359083) (xy 156.65126 53.359083)
 			)
 		)
 	)
@@ -121242,42 +118500,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D3_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30068)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 140.375 56.695677) (xy 140.575 56.695677) (xy 140.695677 56.293895) (xy 140.475 56.244677) (xy 140.254323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 140.478806 56.245525) (xy 140.68113 56.29065) (xy 140.685298 56.292488) (xy 140.686759 56.293514)
-				(xy 140.691563 56.301069) (xy 140.691565 56.301079) (xy 140.691807 56.302465) (xy 140.691486 56.307843)
-				(xy 140.578172 56.685113) (xy 140.576033 56.689143) (xy 140.574292 56.691277) (xy 140.568106 56.695221)
-				(xy 140.567898 56.695273) (xy 140.567725 56.695317) (xy 140.564848 56.695677) (xy 140.386029 56.695677)
-				(xy 140.381549 56.694785) (xy 140.379006 56.693731) (xy 140.373443 56.688925) (xy 140.373241 56.688587)
-				(xy 140.372079 56.685951) (xy 140.258611 56.308172) (xy 140.258175 56.303632) (xy 140.258354 56.301857)
-				(xy 140.262594 56.29397) (xy 140.262594 56.293969) (xy 140.263686 56.293078) (xy 140.268533 56.290725)
-				(xy 140.471193 56.245525) (xy 140.47374 56.245245) (xy 140.47626 56.245245)
-			)
-		)
-	)
-	(zone
 		(net "/Rasperry Pi Compute Module 5/GPIO7")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -121491,39 +118713,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_D3_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30203)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 157.7135 56.282823) (xy 157.5865 56.282823) (xy 157.429323 56.684605) (xy 157.65 56.733823)
-				(xy 157.870677 56.684605)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 157.713787 56.28625) (xy 157.71641 56.290261) (xy 157.865704 56.671895) (xy 157.865527 56.680848)
-				(xy 157.85907 56.687053) (xy 157.857355 56.687576) (xy 157.652547 56.733254) (xy 157.647453 56.733254)
-				(xy 157.442644 56.687576) (xy 157.435315 56.682431) (xy 157.433772 56.67361) (xy 157.434295 56.671895)
-				(xy 157.58359 56.290261) (xy 157.589795 56.283804) (xy 157.594486 56.282823) (xy 157.705514 56.282823)
-			)
-		)
-	)
-	(zone
 		(net "/Rasperry Pi Compute Module 5/GPIO27")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -121556,42 +118745,6 @@
 				(xy 101.187972 150.250591) (xy 100.961085 149.603085) (xy 100.960446 149.598566) (xy 100.960621 149.595426)
 				(xy 100.964029 149.587805) (xy 101.057106 149.494728) (xy 101.060895 149.492196) (xy 101.063808 149.490989)
 				(xy 101.072149 149.490758)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D2_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30069)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 138.125 56.695677) (xy 138.325 56.695677) (xy 138.445677 56.293895) (xy 138.225 56.244677) (xy 138.004323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 138.228806 56.245525) (xy 138.43113 56.29065) (xy 138.435298 56.292488) (xy 138.436759 56.293514)
-				(xy 138.441563 56.301069) (xy 138.441565 56.301079) (xy 138.441807 56.302465) (xy 138.441486 56.307843)
-				(xy 138.328172 56.685113) (xy 138.326033 56.689143) (xy 138.324292 56.691277) (xy 138.318106 56.695221)
-				(xy 138.317898 56.695273) (xy 138.317725 56.695317) (xy 138.314848 56.695677) (xy 138.136029 56.695677)
-				(xy 138.131549 56.694785) (xy 138.129006 56.693731) (xy 138.123443 56.688925) (xy 138.123241 56.688587)
-				(xy 138.122079 56.685951) (xy 138.008611 56.308172) (xy 138.008175 56.303632) (xy 138.008354 56.301857)
-				(xy 138.012594 56.29397) (xy 138.012594 56.293969) (xy 138.013686 56.293078) (xy 138.018533 56.290725)
-				(xy 138.221193 56.245525) (xy 138.22374 56.245245) (xy 138.22626 56.245245)
 			)
 		)
 	)
@@ -121818,42 +118971,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY1_C_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30071)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 154.55 53.809515) (xy 154.75 53.809515) (xy 154.870677 53.407733) (xy 154.65 53.358515) (xy 154.429323 53.407733)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 154.653806 53.359363) (xy 154.85613 53.404488) (xy 154.860298 53.406326) (xy 154.861759 53.407352)
-				(xy 154.866563 53.414907) (xy 154.866565 53.414917) (xy 154.866807 53.416303) (xy 154.866486 53.421681)
-				(xy 154.753172 53.798951) (xy 154.751033 53.802981) (xy 154.749292 53.805115) (xy 154.743106 53.809059)
-				(xy 154.742898 53.809111) (xy 154.742725 53.809155) (xy 154.739848 53.809515) (xy 154.561029 53.809515)
-				(xy 154.556549 53.808623) (xy 154.554006 53.807569) (xy 154.548443 53.802763) (xy 154.548241 53.802425)
-				(xy 154.547079 53.799789) (xy 154.433611 53.42201) (xy 154.433175 53.41747) (xy 154.433354 53.415695)
-				(xy 154.437594 53.407808) (xy 154.437594 53.407807) (xy 154.438686 53.406916) (xy 154.443533 53.404563)
-				(xy 154.646193 53.359363) (xy 154.64874 53.359083) (xy 154.65126 53.359083)
-			)
-		)
-	)
-	(zone
 		(net "/Rasperry Pi Compute Module 5/PWR_BUT")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -122070,43 +119187,6 @@
 		)
 	)
 	(zone
-		(net "/Camera Serial Interface/DPHY0_D1_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30184)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 135.725 53.813184) (xy 135.925 53.813184) (xy 136.025 53.508928) (xy 135.825 53.362184) (xy 135.625 53.367507)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 135.822853 53.36287) (xy 135.826371 53.363971) (xy 135.829798 53.365704) (xy 135.832121 53.367409)
-				(xy 135.83212 53.367409) (xy 135.951917 53.455306) (xy 136.01628 53.50253) (xy 136.01936 53.505894)
-				(xy 136.02083 53.508317) (xy 136.022482 53.515382) (xy 136.022459 53.51565) (xy 136.021917 53.518303)
-				(xy 135.950205 53.736494) (xy 135.928372 53.802924) (xy 135.926127 53.806901) (xy 135.924275 53.809054)
-				(xy 135.918156 53.812796) (xy 135.917991 53.812835) (xy 135.917905 53.812856) (xy 135.915157 53.813184)
-				(xy 135.736693 53.813184) (xy 135.732213 53.812292) (xy 135.731332 53.811927) (xy 135.729882 53.811326)
-				(xy 135.724113 53.806159) (xy 135.723752 53.805503) (xy 135.722586 53.802424) (xy 135.658541 53.516992)
-				(xy 135.628622 53.383654) (xy 135.628513 53.379089) (xy 135.628819 53.377332) (xy 135.633604 53.369775)
-				(xy 135.634401 53.369214) (xy 135.640825 53.367085) (xy 135.819056 53.362341)
-			)
-		)
-	)
-	(zone
 		(net "Net-(IC5-TYP2-DET)")
 		(layer "B.Cu")
 		(hatch none 0.1)
@@ -122206,42 +119286,6 @@
 				(xy 147.54262 96.877409) (xy 147.536151 96.883602) (xy 147.527199 96.883408) (xy 147.52554 96.882512)
 				(xy 147.340929 96.762687) (xy 147.337357 96.759041) (xy 147.231774 96.588844) (xy 147.230324 96.580007)
 				(xy 147.235548 96.572734) (xy 147.236488 96.572209) (xy 147.597078 96.393066) (xy 147.606009 96.392455)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/CAM1_GPIO1")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30135)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 159.025 53.695677) (xy 159.175 53.695677) (xy 159.320677 53.293895) (xy 159.1 53.244677) (xy 158.879323 53.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 159.103806 53.245525) (xy 159.305418 53.290491) (xy 159.309588 53.292331) (xy 159.311049 53.293356)
-				(xy 159.315852 53.300912) (xy 159.315853 53.300917) (xy 159.316057 53.302083) (xy 159.315531 53.308087)
-				(xy 159.178589 53.685776) (xy 159.176225 53.689682) (xy 159.174244 53.691849) (xy 159.168223 53.695359)
-				(xy 159.168127 53.695381) (xy 159.165513 53.695677) (xy 159.03553 53.695677) (xy 159.031052 53.694786)
-				(xy 159.028341 53.693663) (xy 159.022897 53.689055) (xy 159.022842 53.688967) (xy 159.021765 53.686754)
-				(xy 158.996108 53.615994) (xy 158.884651 53.308589) (xy 158.883962 53.304081) (xy 158.884041 53.302304)
-				(xy 158.887831 53.294193) (xy 158.888709 53.293391) (xy 158.894053 53.290609) (xy 159.096193 53.245525)
-				(xy 159.09874 53.245245) (xy 159.10126 53.245245)
 			)
 		)
 	)
@@ -122526,38 +119570,6 @@
 				(xy 155.714614 113.66811) (xy 155.714592 113.66801) (xy 155.714323 113.665513) (xy 155.714323 113.535529)
 				(xy 155.715212 113.531055) (xy 155.716336 113.52834) (xy 155.720891 113.522929) (xy 155.720983 113.522871)
 				(xy 155.723239 113.521766) (xy 156.101409 113.38465) (xy 156.105916 113.383962)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY1_D1_N")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30073)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 152.925 56.695677) (xy 153.125 56.695677) (xy 153.245677 56.293895) (xy 153.025 56.244677) (xy 152.804323 56.293895)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 153.233401 56.291157) (xy 153.240729 56.296301) (xy 153.242272 56.305122) (xy 153.242058 56.305941)
-				(xy 153.127503 56.687343) (xy 153.121842 56.69428) (xy 153.116298 56.695677) (xy 152.933702 56.695677)
-				(xy 152.925429 56.69225) (xy 152.922497 56.687343) (xy 152.807941 56.305941) (xy 152.808843 56.297031)
-				(xy 152.81578 56.29137) (xy 152.816571 56.291163) (xy 153.022453 56.245245) (xy 153.027547 56.245245)
 			)
 		)
 	)
@@ -126667,39 +123679,6 @@
 				(xy 140.697575 122.566262) (xy 140.556296 121.940315) (xy 140.556179 121.935754) (xy 140.556481 121.934)
 				(xy 140.561262 121.926428) (xy 140.562385 121.925635) (xy 140.567473 121.923611) (xy 140.897521 121.876361)
 				(xy 140.899179 121.876243) (xy 140.900821 121.876243)
-			)
-		)
-	)
-	(zone
-		(net "/Camera Serial Interface/DPHY0_D2_P")
-		(layer "B.Cu")
-		(hatch none 0.1)
-		(priority 30185)
-		(attr
-			(teardrop
-				(type padvia)
-			)
-		)
-		(connect_pads yes
-			(clearance 0)
-		)
-		(min_thickness 0.0254)
-		(fill yes
-			(island_removal_mode 1)
-		)
-		(polygon
-			(pts
-				(xy 138.725 53.809271) (xy 138.925 53.809271) (xy 139.025 53.505015) (xy 138.825 53.358271) (xy 138.625 53.363594)
-			)
-		)
-		(filled_polygon
-			(layer "B.Cu")
-			(pts
-				(xy 138.828228 53.360639) (xy 138.83212 53.363495) (xy 139.018155 53.499993) (xy 139.022798 53.50765)
-				(xy 139.022349 53.513079) (xy 138.950205 53.732581) (xy 138.928004 53.800133) (xy 138.927645 53.801224)
-				(xy 138.921806 53.808014) (xy 138.91653 53.809271) (xy 138.734366 53.809271) (xy 138.726093 53.805844)
-				(xy 138.72295 53.800133) (xy 138.628114 53.377473) (xy 138.629646 53.36865) (xy 138.636968 53.363495)
-				(xy 138.639213 53.363215) (xy 138.820998 53.358377)
 			)
 		)
 	)
