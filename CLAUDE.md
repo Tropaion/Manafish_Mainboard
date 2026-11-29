@@ -32,7 +32,9 @@ skipping) until a `firmware-v1.0.4-mb.2` release. `app/` follows upstream app
 over rpiboot, the RP2354A as the only MCU board, mainboard readings in the
 overlay, releases and updates from this repo. It has not run against a board.
 Not yet on a device: photos from both cameras (a socket per camera), the
-`rov.deviceInfo.imageVersion` report and `software/scripts/update-rov.sh`.
+`rov.deviceInfo.imageVersion` report, `software/scripts/update-rov.sh` and the
+in-app CM5 update over the tether (signed system closure, install and reboot,
+rollback; wiki 7.7).
 
 ## Owner rules
 
@@ -114,6 +116,15 @@ cargo fmt --check && cargo clippy --all-targets --all-features -- -D warnings &&
   `software/scripts/update-rov.sh` from a committed tree; `--rev REV` deploys
   another commit, `--rollback` returns to the previous generation. It asks before switching, then for the device sudo password
   (`manafish`). A service restart resets the MCU and switches ESC power off.
+- Releases onto a ROV: the app's firmware card (desktop) installs the newest
+  stable `software-v*` release over the tether and offers a rollback (wiki
+  7.7, 6.8). It takes only signed release closures, installs for the next boot
+  and reboots; `update-rov.sh` stays the loop for unreleased commits. Both
+  make system generations, but the in-app install and rollback count from the
+  booted system (`/run/booted-system`) and `update-rov.sh` switches live: after
+  `update-rov.sh`, reboot the ROV before an in-app install or rollback (else
+  the install deletes the switched generation and the rollback skips it). An
+  image without the `rov.softwareUpdate` reading needs one eMMC flash first.
 
 ## Nix gotchas
 
@@ -157,12 +168,21 @@ Upstream version strings are never edited.
   or `software-v1.2.0-rc.3-mb.1`. Never write `-mb` into `pyproject.toml`.
   The tag runs `.github/workflows/software-release.yml`. Assets, with
   `<v>` = the tag without `software-v`: `cm5-mainboard-<v>.img.zst`,
-  `cm5-mainboard-<v>.sha256`, the manifest `cm5-mainboard-<v>.json` (the app's
-  `FirmwareReleaseManifest`) and a minisign `.minisig` for each. The secret
+  `cm5-mainboard-<v>.closure.zst` (the image's NixOS system closure,
+  `nix-store --export` through `zstd -T0 -15 --long=27`, which the app
+  installs over the tether; manifest kind `system-closure` with `storePath` and `closureSize`),
+  `cm5-mainboard-<v>.sha256` (both files), the manifest
+  `cm5-mainboard-<v>.json` (the app's `FirmwareReleaseManifest`) and a
+  minisign `.minisig` for each. The image and the closure must each stay
+  under 2 GiB, and the closure's `manafish-image-version` marker must equal
+  `<v>`, or the workflow fails. The secret
   `SOFTWARE_SIGNING_KEY` holds the unencrypted minisign key (`minisign -G -W`);
   its public key must be `SIGNING_PUBLIC_KEY` in
-  `app/src-tauri/src/constants.rs`, or the app rejects the image. Before
-  tagging, set `software/src/rov_firmware/mainboard_release` to N in the
+  `app/src-tauri/src/constants.rs`, or the app rejects the image, and line 2
+  of `software/nix/update-signing.pub`, or the ROV rejects the closure (the
+  workflow and `software/tests/test_update_signing_key.py` compare them).
+  Images built before the keys were set (2026-11-29) refuse every tether
+  update. Before tagging, set `software/src/rov_firmware/mainboard_release` to N in the
   commit you tag (a new pyproject version starts again at 1);
   `software/scripts/check-release-tag.sh <tag>` (the workflow runs it)
   refuses a mismatch. The ROV reports `<pyproject>-mb.<N>` as
@@ -178,8 +198,9 @@ Upstream version strings are never edited.
   also publishes `latest.json`, signed with the secrets
   `TAURI_SIGNING_PRIVATE_KEY` and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (may be
   empty); the matching public key is `plugins.updater.pubkey` in
-  `app/src-tauri/tauri.conf.json`. The workflow refuses a tag while a public
-  key is still a `TODO_OWNER_…` placeholder.
+  `app/src-tauri/tauri.conf.json`. The workflow refuses a tag without the
+  `TAURI_SIGNING_PRIVATE_KEY` secret. The private keys live with the owner
+  (`~/.manafish-keys`); never read them.
 - A trailing `-mb.N` alone is a stable release; other pre-release identifiers
   before it make a prerelease. A stable app release becomes the repo's latest:
   the updater reads `releases/latest/download/latest.json` and orders versions
@@ -230,7 +251,13 @@ git subtree pull --prefix=app --squash upstream-app main -m "Update app/ to mana
   `image_version` field in `software/src/rov_firmware/models/system.py`, the
   camera argument in `photo.py` and `custom_actions/sdk.py`, the `mallopt` line
   in `software/camera/manafish_camerad.cpp`, and the `imageVersion` sample in
-  `software/tests/conftest.py` and `software/tests/fixtures/capability-catalog.json`.
+  `software/tests/conftest.py` and `software/tests/fixtures/capability-catalog.json`;
+  the in-app update's edits (wiki 8.9: the `SoftwareUpdate` models and the
+  `previousImageVersion`/`rollbackAvailable`/`systemPath` DeviceInfo fields, the
+  `rollbackSoftwareUpdate` message, the `softwareUpdate` status field and reading, the
+  updater in `rov_state.py` and `main.py`, the flash blocker in
+  `websocket/receive/mcu.py`, the mock server) and their samples in the same
+  conftest and fixture.
   The other Phase 4 edits to upstream files under
   `software/src` and `software/tests` are listed in wiki 8.9 and guarded by the
   pytest gate (`test_camera_launcher_fallbacks_match_defaults` only keeps the
@@ -244,9 +271,10 @@ git subtree pull --prefix=app --squash upstream-app main -m "Update app/ to mana
   metainfo file names, updater `pubkey` and `endpoints` (`productName` stays
   upstream's "Manafish"); the metainfo rename to `io.github.tropaion.manafish-mainboard.metainfo.xml` (also
   in `app/scripts/validate-release-version.py` and its test); the mainboard
-  strings in `app/messages/en-gb.json`; the `imageVersion` sample in
-  `app/src/stores/fixtures/capabilityCatalog.json`. Never edit upstream's
-  `version` fields.
+  strings in `app/messages/en-gb.json` (including every `rov_update_*` key);
+  the `imageVersion`, `previousImageVersion`, `rollbackAvailable`, `systemPath`
+  and `rov.softwareUpdate` samples in `app/src/stores/fixtures/capabilityCatalog.json`.
+  Never edit upstream's `version` fields.
 - `software/nix/board.nix` overrides upstream's `sensors.nix`/`system.nix` with
   `mkForce` (SPI0 off: GPIO8/11 are the RP2354A's SWD lines; I2C at 400 kHz;
   `core_freq_min` off; `enable_uart` 0). `software/tests/test_board_nix.py`

@@ -4,6 +4,8 @@ pub mod drives;
 pub mod flash;
 pub mod manifest;
 pub mod releases;
+// Mainboard: CM5 software update over the tether.
+pub mod rov_update;
 pub mod status;
 
 pub use download::{FirmwareDownloadRequest, cleanup_cache, download_firmware};

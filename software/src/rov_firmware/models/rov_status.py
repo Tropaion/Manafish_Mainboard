@@ -1,7 +1,7 @@
 """ROV status data models for the ROV firmware."""
 
 from .base import CamelCaseModel
-from .system import DeviceInfo, EscFirmwareUpdate, SystemHealth
+from .system import DeviceInfo, EscFirmwareUpdate, SoftwareUpdate, SystemHealth
 
 
 class RovStatus(CamelCaseModel):
@@ -18,3 +18,5 @@ class RovStatus(CamelCaseModel):
     health: SystemHealth
     device_info: DeviceInfo
     esc_firmware_update: EscFirmwareUpdate
+    # Mainboard: in-app CM5 software update (software_update.py).
+    software_update: SoftwareUpdate

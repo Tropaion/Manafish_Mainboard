@@ -7,6 +7,8 @@ on:
     paths:
       - "software/**"
       - "firmware/src/control/**"
+      # tests/test_update_signing_key.py compares SIGNING_PUBLIC_KEY.
+      - "app/src-tauri/src/constants.rs"
       - ".github/workflows/software-ci.yml"
   pull_request:
     branches:
@@ -14,6 +16,8 @@ on:
     paths:
       - "software/**"
       - "firmware/src/control/**"
+      # tests/test_update_signing_key.py compares SIGNING_PUBLIC_KEY.
+      - "app/src-tauri/src/constants.rs"
       - ".github/workflows/software-ci.yml"
   workflow_dispatch:
 

@@ -43,3 +43,13 @@ def test_each_camera_serves_photos_on_its_own_socket():
         r'\n\s*set -- --photo-socket "/run/\$\{photoSocketDirectory\}/photo-\$\(\(CAMERA \+ 1\)\)\.sock" "\$@"\n',
         launcher,
     )
+
+
+def test_only_pi_may_start_only_the_update_units():
+    """Mainboard: the polkit rule and the key the update script trusts (wiki 6.8)."""
+    update = (NIX / "update.nix").read_text()
+
+    assert 'action.id == "org.freedesktop.systemd1.manage-units"' in update
+    assert 'subject.user == "pi"' in update
+    assert 'action.lookup("verb") == "start"' in update
+    assert "MANAFISH_UPDATE_KEY=${./update-signing.pub}" in update

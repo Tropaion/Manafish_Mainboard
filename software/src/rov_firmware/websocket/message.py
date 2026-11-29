@@ -20,6 +20,7 @@ from ..models.config import (
 from ..models.log import LogEntry
 from ..models.rov_status import RovStatus
 from ..models.rov_telemetry import RovTelemetry
+from ..models.system import SoftwareRollbackRequest
 from ..models.toast import Toast
 from .cancel_messages import CancelThrusterTest
 from .types import MessageType
@@ -129,6 +130,15 @@ class FlashEscFirmware(CamelCaseModel):
     type: Literal[MessageType.FLASH_ESC_FIRMWARE] = MessageType.FLASH_ESC_FIRMWARE
 
 
+class RollbackSoftwareUpdate(CamelCaseModel):
+    """Mainboard: boot the previous software generation (software_update.py)."""
+
+    type: Literal[MessageType.ROLLBACK_SOFTWARE_UPDATE] = (
+        MessageType.ROLLBACK_SOFTWARE_UPDATE
+    )
+    payload: SoftwareRollbackRequest
+
+
 WebsocketMessage = Annotated[
     CapabilityRequest
     | CapabilityResponse
@@ -144,6 +154,7 @@ WebsocketMessage = Annotated[
     | ShowToast
     | LogMessage
     | FlashMcuFirmware
-    | FlashEscFirmware,
+    | FlashEscFirmware
+    | RollbackSoftwareUpdate,  # Mainboard
     Field(discriminator="type"),
 ]

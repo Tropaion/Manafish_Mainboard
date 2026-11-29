@@ -9,6 +9,9 @@
   pkgs,
   ...
 }: {
+  # In-app software update over the tether (wiki 6.8).
+  imports = [./update.nix];
+
   hardware.raspberry-pi = {
     # nixos-raspberrypi renders `false` as `key=`, so use 0/1.
     config.all.options = {

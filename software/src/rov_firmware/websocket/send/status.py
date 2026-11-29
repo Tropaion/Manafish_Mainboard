@@ -69,5 +69,6 @@ def build_status_update(state: RovState) -> StatusUpdate:
         health=state.system_health,
         device_info=state.device_info,
         esc_firmware_update=state.esc_firmware_update,
+        software_update=state.software_update,  # Mainboard
     )
     return StatusUpdate(payload=payload)

@@ -19,6 +19,7 @@ from .models.esc_power import EscPowerTelemetry
 from .models.toast import ToastContent, ToastVariant
 from .motor_safety import disruptive_motor_operation_blocker
 from .pico_control import TELEMETRY_TIMEOUT
+from .software_update import UPDATE_RUNNING, update_running
 from .toast import toast_content
 
 
@@ -213,7 +214,8 @@ class EscPowerController:
         # and the low-battery power-off holds it to the end.
         if self._state.mcu_flash_lock.locked():
             return "A firmware update or the low-battery power-off is running."
-        return None
+        # Mainboard: off from the start of an in-app software update to the reboot.
+        return UPDATE_RUNNING if update_running(self._state) else None
 
     def _connection_blocker(self) -> str | None:
         pico = self._state.pico

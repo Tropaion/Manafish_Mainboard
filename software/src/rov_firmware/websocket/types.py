@@ -19,3 +19,5 @@ class MessageType(StrEnum):
     TELEMETRY = "telemetry"
     FLASH_MCU_FIRMWARE = "flashMcuFirmware"
     FLASH_ESC_FIRMWARE = "flashEscFirmware"
+    # Mainboard: in-app CM5 software update (software_update.py).
+    ROLLBACK_SOFTWARE_UPDATE = "rollbackSoftwareUpdate"

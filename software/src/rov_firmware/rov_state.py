@@ -7,6 +7,7 @@ from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .esc_power import EscPowerController
     from .pico_control import PicoControl
+    from .software_update import SoftwareUpdater
 
 from .constants import NUM_MOTORS
 from .esc_recovery import recovery_journal_exists
@@ -18,7 +19,13 @@ from .models.hull import HullData
 from .models.regulator import RegulatorData
 from .models.sensors import ImuData, McuData, PressureData
 from .models.soc import SocStatus
-from .models.system import DeviceInfo, EscFirmwareUpdate, SystemHealth, SystemStatus
+from .models.system import (
+    DeviceInfo,
+    EscFirmwareUpdate,
+    SoftwareUpdate,
+    SystemHealth,
+    SystemStatus,
+)
 from .models.thruster import ThrusterData
 
 
@@ -59,6 +66,9 @@ class RovState:
         self.charger: ChargerStatus = ChargerStatus()
         self.battery: BatteryStatus = BatteryStatus()
         self.soc: SocStatus = SocStatus()
+        # Mainboard: in-app CM5 software update; main.py starts the updater.
+        self.software_update: SoftwareUpdate = SoftwareUpdate()
+        self.software_updater: SoftwareUpdater | None = None
 
     async def set_desired_attitude(
         self, quaternion: tuple[float, float, float, float]

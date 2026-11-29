@@ -321,3 +321,56 @@ stateDiagram-v2
 | Invalid telemetry | Warn only, never power off; the level stays and every window restarts |
 | Shutdown chain | Toast → pilot input cleared → 0x26 off → `wait_until_off()` → PoE checked again → `systemctl poweroff` (polkit lets `pi` do it, board.nix) → EEPROM `POWER_OFF_ON_HALT=1` drops CM5 3.3 V → MCU off → GP14 low. A failed or replaced ESC off does not stop it (it still waits for off; the halt drops GP14 anyway). It holds `mcu_flash_lock` from the toast to the power-off, so no flash starts under it, and waits while a firmware update holds the lock. While the ESC recovery journal is set it does not power off and toasts every 60 s instead (8.1, 11.2); a failed `systemctl poweroff` is toasted and retried after 60 s. Checked at **[bring-up]** (B15) |
 | Recovery from WARN or CRITICAL | Phase 4 hysteresis: 10 s at or above the threshold plus 0.1 V/cell (`BATTERY_RECOVERY_HYSTERESIS_V_PER_CELL`) |
+
+## 6.8 CM5 software update over the tether
+
+The app installs a `software-v*` release on the ROV without opening the hull: it downloads
+the release's signed NixOS system closure, uploads it over the tether, and the ROV makes it
+the next boot generation and reboots. Install and reboot, never a live switch; the previous
+generation stays for a rollback. Built and unit-tested **[done]**; on a device
+**[bring-up]** (needs two stable releases built with the signing keys).
+Code: [software_update.py](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/src/rov_firmware/software_update.py)
+(firmware service, user `pi`), [manafish-update.sh](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/nix/manafish-update.sh)
+(root units, [update.nix](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/nix/update.nix)),
+`app/src-tauri/src/firmware/rov_update.rs` and `app/src/tauri/rovUpdate.ts`. Deployment
+details: [Deployment View](07-Deployment-View) 7.7.
+
+```mermaid
+sequenceDiagram
+  participant Op as Operator
+  participant App as App (desktop)
+  participant GH as GitHub release
+  participant FW as rov_firmware (pi)
+  participant U as manafish-update-install (root)
+  Op->>App: Install over tether, confirm (ROV on deck)
+  App->>GH: signed manifest, closure and .minisig
+  App->>App: check manifest signature, size, sha256, minisign (cache reused)
+  App->>FW: PUT /update on TCP 9002: X-Manafish-Version, -Store-Path, -Sha256, -Closure-Size, -Request-Id, -Signature
+  FW->>FW: refuse with 4xx and a reason: bad header, update running, ESC recovery, ESC update, motors busy, too little space
+  FW->>FW: phase receiving, ESC power off and wait (on the event loop), blockers again
+  FW->>FW: read the body to staging, sha256 inline
+  FW->>U: write request.json, systemctl start --no-block
+  FW-->>App: 202
+  U->>U: verifying: root-only copy, minisign -V with the built-in key, trusted comment names the file
+  U->>U: importing: zstd -dc | nix-store --import, store path and markers match
+  U->>U: installing: count from the booted generation, nix-env --set, switch-to-configuration boot
+  U->>U: rebooting: write /run/manafish-update/rebooting, systemctl reboot
+  FW-->>App: rov.softwareUpdate: phase from the unit's status text (systemctl show, 1 s), requestId
+  App->>App: wait for the reconnect and the first deviceInfo, up to 10 min
+  FW-->>App: deviceInfo.systemPath = uploaded store path, imageVersion = new version
+  App-->>Op: updated, or "ROV still runs" with the version it reports
+```
+
+| Rule | Detail | Status |
+|---|---|---|
+| Blockers | `operation_blocker()`, checked before ESC power goes off and again after: ESC recovery pending (`esc_firmware_recovery_required` or `mcu_reset_refusal()`), an ESC firmware update, `mcu_flash_lock` held (an MCU flash through its ESC-off window, or the low-battery power-off), `disruptive_motor_operation_blocker` (MCU flash, thruster test, stabilization, depth hold, input). Another update (`update_running()`) refuses at once with 409. Free space on `/persistent` at least archive + max(archive, closure) + 512 MiB (the root unit copies the archive, deletes the staged one, then unpacks the closure), else 507 | **[done]** |
+| ESC power | `request_off()`, `wait_until_off()`, run on the event loop from the upload thread (`run_coroutine_threadsafe`, at most 60 s) before the body is read; a missing or silent MCU counts as off, so a CM5 with a dead MCU can still be updated. `update_running(state)` (from the claim until the attempt fails, or until the reboot) refuses ESC power on and an MCU flash (the reboot would cut it off) | **[done]** |
+| Upload | One `PUT /update`: the archive as body with an exact Content-Length (at most 2 GiB, else 413), the release fields in `X-Manafish-*` headers, the `.minisig` base64 in `X-Manafish-Signature` (at most 4 KiB decoded). Refusals are synchronous plain-text replies: 400 bad header, 409 busy or blocked, 413, 507; a short body, size or sha256 mismatch answers 400 and phase `failed`. The app cancels by closing the connection, which the ROV reads as a short body; it offers Cancel only until the last chunk goes into the request body (progress event `sent`), and the Rust side withholds that chunk once Cancel has won, so a cancelled upload never reaches the ROV whole; 60 s without bytes fails with "Upload timed out" (the socket timeout applies before the headers too). Success is 202 once the install unit is queued | **[done]** |
+| Root unit | Copies the staged files into `/persistent/manafish-update` (mode 0700, symlinks refused) and reads only that copy, so `pi` cannot swap the archive between the check and the import. Each phase becomes the unit's status text (`systemd-notify --status`, `NotifyAccess=all`); an ERR or TERM trap writes the failed step to `/run/manafish-update/error`; a failure from `importing` on runs `nix-store --gc` (unrooted imported paths). Right before `systemctl reboot` it drops both traps and writes `/run/manafish-update/rebooting` (the action), because systemd forgets a oneshot that exited 0 together with its status text; a reboot that cannot start removes the marker and fails. `TimeoutStartSec` 1 h is the only timeout | **[done]** |
+| Generations | Counted from the generation that holds `/run/booted-system`, not the profile's: after a power cut during an install, or a generation booted by hand, the two differ and only the booted one is known to work. The install switches the profile back to it, deletes newer generations, `--set`s the new one, and afterwards keeps only the new and the booted generation; if `switch-to-configuration boot` fails it restores the booted one. Rollback picks the highest generation below the booted one. `manafish-update info` (at boot in `manafish-update-info`, and after each failed unit) writes `/run/manafish-update/generations.json` (`rollbackAvailable`, `previousImageVersion` from that generation's `manafish-image-version`), which the service copies into deviceInfo | **[done]** |
+| Store cleanup | The install deletes the old generations before the reboot; `manafish-update-gc` runs `nix-store --gc` after the next boot (`Nice=19`, idle I/O), and the install unit orders after it | **[done]** |
+| Following the unit | While a unit is followed, a thread runs `systemctl show -p ActiveState,Result,StatusText,Job` once a second and maps the status text to the phase. A unit that ended with `Result=success` and a `rebooting` marker naming its action keeps phase `rebooting` and the ESC block until the reboot; any other end fails the attempt with the error file's text, else "The update service stopped (<result>)". After a service restart a unit that still runs is followed again, with the request id from the staging directory | **[done]** |
+| Rollback | WebSocket `rollbackSoftwareUpdate` {`requestId`}: same blockers and ESC power off, then `manafish-update-rollback`; no previous generation fails with "There is no previous software version on the ROV". A rollback refused because another update runs keeps that update's reading and sends an error toast with the reason; the app disables install and rollback while the reading is `active` | **[done]** |
+| Booted system | `deviceInfo.systemPath`: the realpath of `/run/booted-system`, read once at service start (null if missing or not a `nixos-system` store path) | **[done]** |
+| App wait | The app matches `rov.softwareUpdate` by its `requestId` (32 hex, random per attempt). Success needs a disconnect, then a reconnect where the ROV reports deviceInfo, is idle and boots the target system: after an install `systemPath` equals the uploaded `storePath`; after a rollback `systemPath` differs from the one before it and, if `previousImageVersion` was known, `imageVersion` equals it (without a `systemPath` before, a changed `imageVersion` counts). Anything else on that reconnect fails at once with "The ROV still runs <imageVersion>". After a cancel the app keeps watching for 30 s and follows the attempt again if the ROV reports it past `receiving` under its request id. Phase `failed` under its request id fails at once with the ROV's error. The 10 min limit counts from `rebooting` or the disconnect; an attempt the ROV never reports (a rollback it refused before claiming it) fails after 30 s | **[done]** |
+| Power cut | Before `switch-to-configuration boot` finishes the old generation still boots; the next install or rollback counts from it. After it the new generation boots. A generation that does not boot has no automatic fallback (11.2) | **[bring-up]** |

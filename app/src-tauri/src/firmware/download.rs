@@ -24,12 +24,22 @@ struct DownloadProgress {
   total_bytes: u64,
 }
 
-fn percent_of(done: u64, total: u64) -> u8 {
+// Mainboard: also used by the tether update for its upload progress.
+pub(crate) fn percent_of(done: u64, total: u64) -> u8 {
   if total == 0 {
     return 0;
   }
   let raw = done.saturating_mul(100) / total;
   u8::try_from(raw.min(100)).unwrap_or(100)
+}
+
+/// Mainboard: lowercase hex, shared with the tether update's cache check.
+pub(crate) fn to_hex(bytes: &[u8]) -> String {
+  bytes.iter().fold(String::with_capacity(bytes.len() * 2), |mut hex, byte| {
+    use std::fmt::Write;
+    let _ = write!(hex, "{byte:02x}");
+    hex
+  })
 }
 
 fn emit_progress(app: &AppHandle, version: &str, phase: &str, bytes_done: u64, total_bytes: u64) {
@@ -56,7 +66,8 @@ pub struct FirmwareDownloadRequest {
   pub size: u64,
 }
 
-fn signature_path_for(image_path: &Path) -> PathBuf {
+// Mainboard: also used by the tether update to find the cached signature.
+pub(crate) fn signature_path_for(image_path: &Path) -> PathBuf {
   let mut buffer = image_path.as_os_str().to_os_string();
   buffer.push(".minisig");
   PathBuf::from(buffer)
@@ -110,7 +121,8 @@ fn resolve_firmware_cache_dir() -> Result<PathBuf, String> {
 /// # Errors
 ///
 /// Returns an error if the firmware cache directory cannot be prepared.
-fn resolve_download_path(file_name: &str) -> Result<PathBuf, String> {
+// Mainboard: also used by the tether update to reuse a cached system closure.
+pub(crate) fn resolve_download_path(file_name: &str) -> Result<PathBuf, String> {
   let target_dir = resolve_firmware_cache_dir()?;
   Ok(target_dir.join(file_name))
 }
@@ -350,11 +362,8 @@ pub async fn download_firmware(
   let (hasher, bytes_written) =
     stream_artifact_with_resume(app, &client, &payload, &partial_path).await?;
 
-  let actual_sha256: String = hasher.finalize().iter().fold(String::new(), |mut s, b| {
-    use std::fmt::Write;
-    let _ = write!(s, "{b:02x}");
-    s
-  });
+  // Mainboard: to_hex instead of an inline fold.
+  let actual_sha256 = to_hex(&hasher.finalize());
   if actual_sha256 != payload.sha256.to_lowercase() {
     let _ = std::fs::remove_file(&partial_path);
     return Err("Firmware checksum verification failed".to_string());

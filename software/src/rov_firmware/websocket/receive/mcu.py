@@ -15,6 +15,7 @@ from ...models.config import McuBoard, normalize_mcu_board
 from ...models.toast import ToastContent
 from ...motor_safety import disruptive_motor_operation_blocker
 from ...rov_state import RovState
+from ...software_update import UPDATE_RUNNING_REASON, update_running
 from ...toast import toast_error, toast_loading, toast_success
 from ...version import is_valid_semver, semver_sort_key
 
@@ -283,7 +284,10 @@ async def flash_mcu_firmware(  # noqa: C901, PLR0911 - each flash phase has a fa
         log_warn("Ignoring MCU flash request because another flash is already running.")
         return False
 
-    blocker = disruptive_motor_operation_blocker(state)
+    # Mainboard: the reboot that ends a CM5 software update would cut the flash off.
+    blocker = disruptive_motor_operation_blocker(state) or (
+        UPDATE_RUNNING_REASON if update_running(state) else None
+    )
     if blocker is not None:
         _report_flash_error(
             f"Firmware flash is blocked because {blocker}.",

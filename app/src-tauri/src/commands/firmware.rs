@@ -415,3 +415,44 @@ pub fn cancel_flash(state: State<'_, Arc<FlashControl>>) -> Result<(), String> {
   }
   Ok(())
 }
+
+// Mainboard: CM5 software update over the tether.
+
+#[command]
+/// Downloads the release's system closure and uploads it to the ROV under
+/// `request_id`; the ROV installs it and reboots. Returns the version and the
+/// system store path the ROV should then report.
+///
+/// # Errors
+/// Returns an error if any step before the ROV takes over fails.
+pub async fn rov_software_update_install(
+  app: AppHandle,
+  manifest_url: String,
+  request_id: String,
+) -> Result<crate::firmware::rov_update::InstalledUpdate, String> {
+  crate::firmware::rov_update::install(&app, &manifest_url, &request_id)
+    .await
+    .inspect_err(|error| {
+      log_warn!("Software update over the tether failed: {error}");
+    })
+}
+
+#[command]
+#[allow(clippy::needless_pass_by_value)] // Tauri command state extractors are passed by value.
+/// Returns false when nothing could be cancelled: no upload runs, or its last
+/// chunk has gone to the ROV, which then installs it.
+pub fn rov_software_update_cancel(
+  state: State<'_, crate::firmware::rov_update::RovUpdateState>,
+) -> bool {
+  state.cancel()
+}
+
+#[command]
+/// # Errors
+/// Returns an error if the ROV is not connected or the message fails.
+pub async fn rov_software_update_rollback(
+  app: AppHandle,
+  request_id: String,
+) -> Result<(), String> {
+  crate::firmware::rov_update::rollback(&app, request_id).await
+}

@@ -155,6 +155,16 @@ def test_esc_recovery_blocks_every_flash_before_any_step(flash):
     assert flash.events == []
 
 
+def test_software_update_blocks_every_flash_before_any_step(flash):
+    """Mainboard: the reboot that ends a CM5 software update would cut it off."""
+    flash.state.software_update.active = True
+
+    assert not _flash(flash)
+
+    assert flash.events == []
+    assert len(flash.toasts) == 1
+
+
 def test_service_start_pulses_run_for_a_stale_bootsel(rov_state, monkeypatch):
     calls: list[bool] = []
     warnings: list[str] = []

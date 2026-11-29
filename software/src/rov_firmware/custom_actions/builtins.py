@@ -54,6 +54,8 @@ READING_DEFINITIONS = {
     "health": ("System health", "json", None),
     "deviceInfo": ("Device information", "json", None),
     "escFirmwareUpdate": ("ESC firmware update", "json", None),
+    # Mainboard: in-app CM5 software update (software_update.py).
+    "softwareUpdate": ("Software update", "json", None),
     # Mainboard readings (battery, charger, PoE, hull, SoC, ESC power).
     **BOARD_READING_DEFINITIONS,
 }

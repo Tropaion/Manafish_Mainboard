@@ -15,6 +15,9 @@ export type FirmwareArtifact = {
   size: number;
   sha256: string;
   signature?: FirmwareArtifactSignature;
+  // Mainboard: set on the `system-closure` artifact of a tether update.
+  storePath?: string;
+  closureSize?: number;
 };
 
 export type FirmwareReleaseManifest = {

@@ -72,6 +72,10 @@ const statusSchema = z.object({
     escFirmwareVersionStatus: z.enum(['discovering', 'reported', 'notReported']),
     // Mainboard: absent on images before the exact image release was reported.
     imageVersion: nullableString.optional(),
+    // Mainboard: absent on images that cannot roll back over the tether.
+    previousImageVersion: nullableString.optional(),
+    rollbackAvailable: z.boolean().optional(),
+    systemPath: nullableString.optional(),
   }),
   escFirmwareUpdate: z.object({
     active: z.boolean(),
@@ -92,6 +96,23 @@ const statusSchema = z.object({
     error: nullableString,
     recoveryRequired: z.boolean(),
   }),
+  // Mainboard: absent on images that cannot be updated over the tether.
+  softwareUpdate: z
+    .object({
+      active: z.boolean(),
+      phase: z.enum([
+        'idle',
+        'receiving',
+        'verifying',
+        'importing',
+        'installing',
+        'rebooting',
+        'failed',
+      ]),
+      requestId: nullableString,
+      error: nullableString,
+    })
+    .optional(),
 });
 
 const touches = (schema: z.ZodObject, values: Record<string, unknown>): boolean =>

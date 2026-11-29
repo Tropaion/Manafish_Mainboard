@@ -16,7 +16,7 @@ pub const ASSETS_MARKER_END: &str = "<!-- assets:end -->";
 
 // Firmware signing
 // Mainboard: the minisign public key of the SOFTWARE_SIGNING_KEY secret.
-pub const SIGNING_PUBLIC_KEY: &str = "TODO_OWNER_MINISIGN_PUBLIC_KEY";
+pub const SIGNING_PUBLIC_KEY: &str = "RWQq4N3r50qbw/QqSN+z1veeOA6o+LZr8yAXRTjgksjy+xhKcbtPj75m";
 
 // Firmware progress event names
 pub const DOWNLOAD_PROGRESS_EVENT: &str = "firmware_download_progress";

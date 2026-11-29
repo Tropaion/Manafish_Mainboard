@@ -3,6 +3,8 @@ import { Link } from '@manafishrov/ui/link';
 import { Show, createMemo, onMount, type Component } from 'solid-js';
 
 import { VersionBadge } from '@/components/VersionBadge';
+// Mainboard: CM5 software update over the tether.
+import { TetherUpdate } from '@/features/settings/forms/TetherUpdate';
 import { compatibleFirmware, isVerifiedPair, releaseVersion } from '@/lib/compatibility';
 import { logError } from '@/lib/log';
 import { isMobile } from '@/lib/platform';
@@ -72,6 +74,10 @@ export const PiFirmwareVersionCard: Component = () => {
               </Link>
             </p>
           )}
+        </Show>
+        {/* Mainboard: install over the tether and roll back. */}
+        <Show when={!isMobile}>
+          <TetherUpdate latestNewer={latestNewer()} />
         </Show>
       </CardContent>
     </Card>

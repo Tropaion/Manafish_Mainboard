@@ -20,6 +20,7 @@ from rov_firmware.custom_actions.api import dispatch
 from rov_firmware.custom_actions.runtime import STATUS_PERIOD, CustomActionRuntime
 from rov_firmware.image_version import IMAGE_VERSION
 from rov_firmware.models.config import CURRENT_FIRMWARE_VERSION, RovConfig
+from rov_firmware.models.system import SoftwareUpdate, SoftwareUpdatePhase
 from rov_firmware.rov_state import RovState
 from tools.mock_esc_firmware import MockEscFirmware
 
@@ -117,6 +118,10 @@ ESC_POWER_RAMP_SECONDS = 15
 ESC_POWER_STOP_SECONDS = 2
 PERCENT_COMPLETE = 100
 MOCK_ESC_FIRMWARE = MockEscFirmware(flash_duration_seconds=FLASH_DURATION_SECONDS)
+# Mainboard: the in-app software update reading. The mock has no upload server
+# on 9002 and refuses every rollback.
+MOCK_SOFTWARE_UPDATE = SoftwareUpdate()
+MOCK_SOFTWARE_UPDATE_REFUSAL = "The mock ROV cannot install software updates"
 MCU_FLASH_TASK: asyncio.Task[None] | None = None
 CAPABILITY_PERIOD_SECONDS = 1 / 60
 
@@ -210,8 +215,13 @@ def _status_readings(current_time: float) -> dict[str, Any]:
             "escFirmwareVersionStatus": "reported",
             # Mainboard: the exact image release (see rov_firmware/image_version.py).
             "imageVersion": IMAGE_VERSION,
+            # Mainboard: lets the app show its rollback button.
+            "previousImageVersion": None,
+            "rollbackAvailable": True,
+            "systemPath": None,
         },
         "escFirmwareUpdate": esc_update,
+        "softwareUpdate": MOCK_SOFTWARE_UPDATE.model_dump(mode="json", by_alias=True),
     }
 
 
@@ -732,6 +742,13 @@ async def _handle_client(websocket: ServerConnection) -> None:  # noqa: C901,PLR
                     await start_thruster_test(cast(int, payload))
                 elif msg_type == "cancelThrusterTest":
                     await cancel_thruster_test()
+                elif msg_type == "rollbackSoftwareUpdate":
+                    # Mainboard: report the refusal like the ROV, by request id.
+                    MOCK_SOFTWARE_UPDATE.phase = SoftwareUpdatePhase.FAILED
+                    MOCK_SOFTWARE_UPDATE.request_id = (
+                        payload.get("requestId") if isinstance(payload, dict) else None
+                    )
+                    MOCK_SOFTWARE_UPDATE.error = MOCK_SOFTWARE_UPDATE_REFUSAL
                 else:
                     logger.warning(f"Unhandled message type: {msg_type}")
                     logger.info(payload)

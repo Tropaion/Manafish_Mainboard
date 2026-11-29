@@ -8,6 +8,7 @@ from ..models.config import (
     McuBoard,
     ThrusterTest,
 )
+from ..models.system import SoftwareRollbackRequest
 from ..rov_state import RovState
 from ..serial import SerialManager
 from .message import ImportConfigPayload, SetConfigPayload, WebsocketMessage
@@ -22,6 +23,7 @@ from .receive.config import (
     handle_set_config,
 )
 from .receive.mcu import handle_flash_mcu_firmware
+from .receive.software_update import handle_rollback_software_update
 from .types import MessageType
 
 
@@ -43,6 +45,10 @@ async def _handle_payload_message(
             await handle_start_thruster_test(state, cast(ThrusterTest, payload))
         case MessageType.CANCEL_THRUSTER_TEST:
             await handle_cancel_thruster_test(state, cast(ThrusterTest, payload))
+        case MessageType.ROLLBACK_SOFTWARE_UPDATE:  # Mainboard
+            await handle_rollback_software_update(
+                state, cast(SoftwareRollbackRequest, payload)
+            )
         case _:
             return False
 

@@ -21,6 +21,12 @@ pub struct FirmwareArtifact {
   pub size: u64,
   pub sha256: String,
   pub signature: Option<FirmwareArtifactSignature>,
+  /// Mainboard: the `NixOS` system the `system-closure` artifact installs.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub store_path: Option<String>,
+  /// Mainboard: the unpacked size of the `system-closure` on the ROV.
+  #[serde(default, skip_serializing_if = "Option::is_none")]
+  pub closure_size: Option<u64>,
 }
 
 #[derive(Serialize, Deserialize, Clone)]

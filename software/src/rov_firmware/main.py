@@ -16,6 +16,7 @@ from .rov_state import RovState
 from .sensors.mcu import McuSensor
 from .sensors.pressure import PressureSensor
 from .serial import SerialManager
+from .software_update import start_update_transfer
 from .websocket.server import WebsocketServer
 
 
@@ -58,6 +59,8 @@ async def main() -> None:
 
     tasks: list[asyncio.Task[None]] = []
     photo_transfer = start_photo_transfer()
+    # Mainboard: in-app software update (uploads on TCP 9002, unit polling).
+    update_transfer = start_update_transfer(state)
     try:
         await ws_server.initialize()
         await board.prepare()
@@ -90,6 +93,7 @@ async def main() -> None:
             _ = await asyncio.gather(*tasks, return_exceptions=True)
         if photo_transfer is not None:
             await asyncio.to_thread(photo_transfer.shutdown)
+        await asyncio.to_thread(update_transfer.close)
         try:
             await ws_server.capabilities.shutdown()
         finally:

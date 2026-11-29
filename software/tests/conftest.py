@@ -19,6 +19,7 @@ from rov_firmware.models.soc import SocStatus
 from rov_firmware.models.system import (
     DeviceInfo,
     EscFirmwareUpdate,
+    SoftwareUpdate,
     SystemHealth,
     SystemStatus,
 )
@@ -65,6 +66,9 @@ def rov_state(monkeypatch, tmp_path):
     state.charger = ChargerStatus()
     state.battery = BatteryStatus()
     state.soc = SocStatus()
+    # Mainboard: in-app software update (test_software_update.py adds an updater).
+    state.software_update = SoftwareUpdate()
+    state.software_updater = None
     return state
 
 

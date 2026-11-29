@@ -49,11 +49,13 @@ use commands::{
   import_detection_model, list_detection_catalog, list_detection_execution_providers,
   list_detection_models, pick_detection_model, start_detection, stop_detection,
 };
+// Mainboard: plus the rov_software_update_* commands (CM5 update over the tether).
 #[cfg(desktop)]
 use commands::{
   cancel_flash, cleanup_firmware_cache, download_firmware_update, fetch_app_releases,
   fetch_firmware_manifest, install_app_release, list_firmware_releases, list_flash_drives,
-  prepare_flash, signal_flash_image,
+  prepare_flash, rov_software_update_cancel, rov_software_update_install,
+  rov_software_update_rollback, signal_flash_image,
 };
 #[cfg(mobile)]
 use commands::{describe_photo_directory, describe_video_directory, pick_video_directory};
@@ -82,6 +84,9 @@ fn setup_handlers(app: &mut App) {
   app.manage(python_editor::PythonEditorState::default());
   #[cfg(desktop)]
   app.manage(Arc::new(FlashControl::default()));
+  // Mainboard: CM5 software update over the tether.
+  #[cfg(desktop)]
+  app.manage(firmware::rov_update::RovUpdateState::default());
   app.manage(websocket::capabilities::CapabilityState::default());
   #[cfg(mobile)]
   detection::library::init_models_dir(app.handle());
@@ -423,6 +428,13 @@ pub fn run() -> tauri::Result<()> {
       signal_flash_image,
       #[cfg(desktop)]
       cancel_flash,
+      // Mainboard: CM5 software update over the tether.
+      #[cfg(desktop)]
+      rov_software_update_install,
+      #[cfg(desktop)]
+      rov_software_update_cancel,
+      #[cfg(desktop)]
+      rov_software_update_rollback,
       save_recording,
       #[cfg(desktop)]
       fetch_app_releases,

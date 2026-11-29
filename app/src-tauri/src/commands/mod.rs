@@ -22,10 +22,12 @@ pub use detection::{
   import_detection_model, list_detection_catalog, list_detection_execution_providers,
   list_detection_models, pick_detection_model, start_detection, stop_detection,
 };
+// Mainboard: plus the rov_software_update_* commands (CM5 update over the tether).
 #[cfg(desktop)]
 pub use firmware::{
   cancel_flash, cleanup_firmware_cache, download_firmware_update, fetch_firmware_manifest,
-  list_firmware_releases, list_flash_drives, prepare_flash, signal_flash_image,
+  list_firmware_releases, list_flash_drives, prepare_flash, rov_software_update_cancel,
+  rov_software_update_install, rov_software_update_rollback, signal_flash_image,
 };
 pub use gamepad::{gamepad_vibrate, start_gamepad_stream};
 #[cfg(mobile)]

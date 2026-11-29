@@ -24,6 +24,29 @@ type DeviceInfo = {
   escFirmwareVersionStatus: 'discovering' | 'reported' | 'notReported';
   // Mainboard: the exact image release (1.2.0-mb.1); older images leave it out.
   imageVersion?: string | null | undefined;
+  // Mainboard: the image of the generation a rollback boots; older images leave both out.
+  previousImageVersion?: string | null | undefined;
+  rollbackAvailable?: boolean | undefined;
+  // Mainboard: the booted system's store path, which decides a tether update; null if unknown.
+  systemPath?: string | null | undefined;
+};
+
+// Mainboard: the ROV's side of a CM5 software update over the tether.
+type SoftwareUpdatePhase =
+  | 'idle'
+  | 'receiving'
+  | 'verifying'
+  | 'importing'
+  | 'installing'
+  | 'rebooting'
+  | 'failed';
+
+type SoftwareUpdate = {
+  active: boolean;
+  phase: SoftwareUpdatePhase;
+  // The app's id of the attempt; null while idle.
+  requestId: string | null;
+  error: string | null;
 };
 
 type EscFirmwareUpdate = {
@@ -61,6 +84,8 @@ type RovStatus = {
   health: SystemHealth;
   deviceInfo: DeviceInfo;
   escFirmwareUpdate: EscFirmwareUpdate;
+  // Mainboard: absent on images that cannot be updated over the tether.
+  softwareUpdate?: SoftwareUpdate | undefined;
 };
 
 const defaultDeviceInfo: DeviceInfo = {
@@ -120,5 +145,7 @@ export {
   type EscFirmwareVersions,
   type EscFirmwareUpdate,
   type RovStatus,
+  type SoftwareUpdate,
+  type SoftwareUpdatePhase,
   type SystemHealth,
 };

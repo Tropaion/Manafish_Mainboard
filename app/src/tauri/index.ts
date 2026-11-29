@@ -4,6 +4,7 @@ import { DisposableStack, type CleanupFn } from '@/tauri/core';
 import { setupGamepadListener } from '@/tauri/gamepad';
 import { setupLogsListener } from '@/tauri/logs';
 import { setupRovConfigListener, setupRovFirmwareVersionListener } from '@/tauri/rovConfig';
+import { setupRovUpdateProgressListener } from '@/tauri/rovUpdate';
 import { setupFirmwareDownloadListener, setupFirmwareFlashListener } from '@/tauri/sdFlash';
 import { setupToastListener } from '@/tauri/toast';
 
@@ -42,6 +43,8 @@ const listeners = [
   setupRovConfigListener,
   setupCapabilityListeners,
   setupRovFirmwareVersionListener,
+  // Mainboard: CM5 software update over the tether.
+  setupRovUpdateProgressListener,
   setupToastListener,
 ];
 

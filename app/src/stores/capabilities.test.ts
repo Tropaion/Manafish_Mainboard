@@ -127,6 +127,9 @@ it('accepts the real firmware catalogue and projects its structured builtin samp
   }
   const health = firmwareCatalog.samples.find((readingSample) => readingSample.id === 'rov.health');
   expect(rovStatusStore.health).toEqual(health && health.value);
+  // Mainboard: the tether update state and the rollback target.
+  expect(rovStatusStore.softwareUpdate && rovStatusStore.softwareUpdate.phase).toBe('idle');
+  expect(rovStatusStore.deviceInfo.rollbackAvailable).toBe(false);
 });
 
 it('drops the old sample if an updated custom action changes a reading type', () => {

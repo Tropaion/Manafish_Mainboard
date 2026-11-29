@@ -105,7 +105,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "TODO_OWNER_TAURI_UPDATER_PUBKEY",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IENCMDUxQUY5MDk3MUI4MTUKUldRVnVIRUorUm9GeTA0WWg3cHU0NFFUck5lbTdyeU5TbHg0Sk55Tys1OWZzb2U3QzdZVkU1ME8K",
       "endpoints": [
         "https://github.com/Tropaion/Manafish_Mainboard/releases/latest/download/latest.json"
       ]

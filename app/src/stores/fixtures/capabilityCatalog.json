@@ -218,6 +218,15 @@
       "staleAfterMs": null
     },
     {
+      "id": "rov.softwareUpdate",
+      "name": "Software update",
+      "valueType": "json",
+      "customActionId": null,
+      "unit": null,
+      "widget": null,
+      "staleAfterMs": null
+    },
+    {
       "id": "water_sensor.wet",
       "name": "Water detected",
       "valueType": "boolean",
@@ -556,7 +565,10 @@
         "mcuFirmwareVersionStatus": "querying",
         "escFirmwareVersions": [null, null, null, null, null, null, null, null],
         "escFirmwareVersionStatus": "discovering",
-        "imageVersion": "0.0.0-mb.1"
+        "imageVersion": "0.0.0-mb.1",
+        "previousImageVersion": null,
+        "rollbackAvailable": false,
+        "systemPath": null
       },
       "sequence": 23,
       "timestamp": 0,
@@ -578,16 +590,28 @@
       "ageMs": 0
     },
     {
+      "id": "rov.softwareUpdate",
+      "value": {
+        "active": false,
+        "phase": "idle",
+        "requestId": null,
+        "error": null
+      },
+      "sequence": 25,
+      "timestamp": 0,
+      "ageMs": 0
+    },
+    {
       "id": "dispenser.dispense.running",
       "value": false,
-      "sequence": 25,
+      "sequence": 26,
       "timestamp": 0,
       "ageMs": 0
     },
     {
       "id": "depth_logger.record.running",
       "value": false,
-      "sequence": 26,
+      "sequence": 27,
       "timestamp": 0,
       "ageMs": 0
     }

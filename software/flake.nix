@@ -102,6 +102,20 @@
             nixos.enable = false;
           };
         }
+        {
+          # Mainboard: markers in the system closure. The in-app update
+          # (nix/update.nix) refuses a closure for another product or one
+          # whose release differs from the request; software-release.yml
+          # checks them against the tag. The release is the same
+          # <version>-mb.<N> that image_version.py reports.
+          system.systemBuilderCommands = let
+            projectVersion = (builtins.fromTOML (builtins.readFile ./pyproject.toml)).project.version;
+            mainboardRelease = nixpkgs.lib.trim (builtins.readFile ./src/rov_firmware/mainboard_release);
+          in ''
+            printf '%s' cm5-mainboard > $out/manafish-product
+            printf '%s' ${nixpkgs.lib.escapeShellArg "${projectVersion}-mb.${mainboardRelease}"} > $out/manafish-image-version
+          '';
+        }
         ./nix/board.nix
         ./nix/camera.nix
         ./nix/sensors.nix

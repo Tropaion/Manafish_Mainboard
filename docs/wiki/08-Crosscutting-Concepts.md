@@ -83,6 +83,7 @@ Sequence: [Runtime View](06-Runtime-View) 6.4.
 | State | Health bits 4-6 go into `RovState.esc_power_telemetry`, not `SystemHealth` (app contract). Recorded from every ATTITUDE frame of the session, also one rejected for a settings-generation mismatch; unavailable after 0.2 s without one and after a USB reconnect | **[done]** (Phase 4) |
 | Operator controls | Actions `rov.escPower.on` and `rov.escPower.off` (inputType `none`, mode once; built-ins act on the press phase only) and the string reading `rov.escPower`. They call `request_on()` / `request_off()`; a refused on is toasted by the controller and still answers the capability request with ok, so the app shows one message. Owner decision: two no-input actions, because the unmodified app offers overlay buttons only for inputType-none actions and binds no keys to `rov.*` actions, so a boolean `rov.escPower.set` could not be used | **[done]** (Phase 4) |
 | Toasts | Plain-text `ToastContent` (`message`, `description`), toast id `esc-power`: refusals, failures, "switching on" with the 15 s arming hint, and an off the CM5 did not request | **[done]** (Phase 4) |
+| During a CM5 software update | The tether update (6.8) switches ESC power off with `request_off()` and `wait_until_off()` before it reads the upload body, and `update_running(state)` refuses ESC power on ("A software update is running.") from the claim until the attempt fails or the ROV reboots; an MCU flash is refused for the same time, because the reboot would cut it off. A unit that still runs, or one that ended in the reboot, keeps both blocks | **[done]** |
 | Before an MCU flash or reset | `prepare_for_mcu_reset()`: refuse while the ESC recovery journal is set; clear pilot input; 0x26 off; `wait_until_off()` returns on state 0, 1 or 2, or after 5 s without ATTITUDE (past its 5 s timeout it waits only while the MCU is silent); refuse if it still reports 3, 4 or 5 | **[done]** (Phase 4), called by `flash_mcu_firmware` (8.4) |
 
 ### Neutral failsafe
@@ -182,6 +183,7 @@ The magnet switch and battery removal cut power without warning.
 | `manafish-setup` compares the bundled UF2 and AM32 bin by content (`cmp`) and re-copies them when they differ, so an empty file left by a cut soon after a copy is repaired at the next boot. On a deploy boot it runs `sync` after the `config.json` backup, after copying the source and restoring the config, and after writing the source marker last (a cut before the marker lands only repeats the deploy); each new firmware copy is flushed on its own, so a normal boot flushes nothing | **[done]** (Phase 3) |
 | go2rtc camera wrapper validates every config value with a fallback, so a corrupt config never stops the stream | **[upstream]** |
 | ESC power state is never persisted; every MCU boot starts in OFF_HOLD | **[done]** |
+| A tether update (6.8) installs for the next boot and changes nothing the running system uses. Before `switch-to-configuration boot` finishes, a cut boots the old generation; the next install or rollback counts from `/run/booted-system`, not from the profile, so it never deletes the generation that boots. Staged and copied files are deleted at the next attempt; unrooted imported paths go at the failed import itself or at `manafish-update-gc` after the next boot (`nix-store --gc`) | **[done]**; cuts during an install **[bring-up]** |
 | Charger settings re-applied by the 1 Hz read-back (a chip power cycle is detected by `en_jeita` reading 1, or by `force_telemetry_on` reading 0 before B9) | **[done]** (Phase 4, FakeSMBus test with a chip power cycle); active once writes are enabled **[bring-up]** (B9) |
 | Abrupt cuts on the IO Board (spike check 7: 7 cuts, clean every boot, 7.4); 50 cuts on the board incl. during a config save; CM5_3.3V stays above 1.8 V during a +5V cut | IO Board **[done]** (spike, 2026-11-14), **[bring-up]** (B15) |
 
@@ -258,7 +260,7 @@ Gates per component: root
 |---|---|---|
 | MCU tag | `firmware-vX.Y.Z-mb.N`; X.Y.Z from `MCU_FIRMWARE_VERSION_*` in `firmware/src/version.h`, never bumped; never `-rc` in it | **[done]** rule |
 | MCU asset | `mainboard-vX.Y.Z-mb.N.uf2` plus the third-party notices (`NOTICE.md`, BMI270, Pico SDK, pico_printf, TinyUSB and pio-dshot licenses), published (not draft, `prerelease: false`) by `firmware-release.yml` | workflow **[done]**; first release `firmware-v1.0.4-mb.1` **[done]** |
-| Software tag | `software-v<pyproject version>-mb.N`, e.g. `software-v1.2.0-rc.3-mb.1`; never `-mb` in `pyproject.toml`. N is also in `software/src/rov_firmware/mainboard_release`: set it in the commit you tag, `software/scripts/check-release-tag.sh` (run by `software-release.yml`) refuses a mismatch; a new pyproject version starts again at 1. Assets `cm5-mainboard-<v>.img.zst`, `.sha256` and the manifest `.json`, each minisign-signed (`software-release.yml`, 7.7) | **[done]** rule and workflow |
+| Software tag | `software-v<pyproject version>-mb.N`, e.g. `software-v1.2.0-rc.3-mb.1`; never `-mb` in `pyproject.toml`. N is also in `software/src/rov_firmware/mainboard_release`: set it in the commit you tag, `software/scripts/check-release-tag.sh` (run by `software-release.yml`) refuses a mismatch; a new pyproject version starts again at 1. Assets `cm5-mainboard-<v>.img.zst`, the system closure `cm5-mainboard-<v>.closure.zst` (tether updates), `.sha256` and the manifest `.json`, each minisign-signed (`software-release.yml`, 7.7). The toplevel's `manafish-image-version` marker must equal `<v>` | **[done]** rule and workflow |
 | App tag | `app-v<tauri.conf.json version>-mb.N`, e.g. `app-v1.1.0-mb.1`; the source keeps upstream's version, CI sets `X.Y.Z-mb.N` with `tauri build --config` (`app-release.yml`, 7.7) | **[done]** rule and workflow |
 | Mainboard order in the app | The app orders `X.Y.Z-mb.N` after `X.Y.Z` and after `-mb.(N-1)`; a trailing `-mb.N` alone is not a prerelease. `firmwareVersion` stays the pyproject version; the status reading `rov.deviceInfo.imageVersion` carries the exact image release (`1.2.0-mb.1`, null without a valid `mainboard_release`, absent on older images). The firmware card shows it and compares full versions, so it offers `-mb.2` over `-mb.1`; without it, upstream versions only | **[done]** |
 | Image | Version = monorepo `shortRev`; the flake fetches the UF2 from this repo's release URL | **[upstream]**, release URL **[done]** (Phase 3) |
@@ -289,16 +291,31 @@ fsync); `websocket/receive/config.py` (save in a worker thread); `tools/__init__
 `nix/firmware.nix` (`"$@"` in the tools wrapper); and the upstream tests and fixture they
 change (`conftest.py`, `fixtures/capability-catalog.json`, `test_config.py`,
 `test_default_custom_actions.py`, `test_diagnostics.py`, `test_mcu_first_boot.py`,
-`test_mcu_flash.py`, `test_mock_websocket_server.py`, `test_photo.py`, `test_status.py`). The pytest gate
+`test_mcu_flash.py`, `test_mock_websocket_server.py`, `test_photo.py`, `test_status.py`).
+The in-app update (6.8) adds these upstream edits: `models/system.py` (`SoftwareUpdate`,
+`SoftwareUpdatePhase`, `SoftwareRollbackRequest`, DeviceInfo
+`previous_image_version`, `rollback_available` and `system_path`, the booted system's
+store path that the app judges an update by), `models/rov_status.py` and
+`websocket/send/status.py` (`software_update`), `websocket/types.py`, `message.py` and
+`handler.py` (`rollbackSoftwareUpdate`), `rov_state.py` (`software_update`, `software_updater`),
+`custom_actions/builtins.py` (the `softwareUpdate` reading), `main.py`
+(`start_update_transfer`), `websocket/receive/mcu.py` (`update_running`),
+`tools/mock_websocket_server.py`, and `conftest.py` and `fixtures/capability-catalog.json`
+(the JSON fixture cannot carry a marker); `esc_power.py`, `software_update.py`, the receive
+handler, `nix/update.nix` and `nix/manafish-update.sh` are local files. The pytest gate
 guards the Python edits and, since upstream's v1.2.0 `test_camera_launcher_fallbacks_match_defaults`,
 the camera.nix fallbacks; nothing tests the `"$@"` in firmware.nix). `nix/sensors.nix` is
 upstream's file unchanged: the mainboard's 400 kHz I2C and SPI0 off live in board.nix.
 
 `app/` (manafishrov/app, imported at `5f2f879`) follows the same rule **[done]**: new files
-where possible (`camera.ts`, `CameraButton.tsx`, `bindableActions.ts`, `mainboardOverlayDefaults.ts`), and every edit to an
-upstream file carries a `Mainboard:` comment (`grep -rn "Mainboard:" app/`). JSON files cannot
-hold one; CLAUDE.md lists those edits (identity and updater in `tauri.conf.json`, the
-metainfo rename, the strings in `messages/en-gb.json`, the `imageVersion` sample in `src/stores/fixtures/capabilityCatalog.json`). The firmware card keeps upstream's release filter and compares `imageVersion` when the ROV reports it. `app/.github` stays inert. The app
+where possible (`camera.ts`, `CameraButton.tsx`, `bindableActions.ts`, `mainboardOverlayDefaults.ts`;
+for the tether update `rov_update.rs`, `rovUpdate.ts`, `rovUpdateWatch.ts`, `TetherUpdate.tsx`), and every edit to an
+upstream file carries a `Mainboard:` comment (`grep -rn "Mainboard:" app/`). The tether update
+edits `manifest.rs`, `download.rs` (visibility and the shared `to_hex`), `firmware/mod.rs`, `websocket/message.rs`,
+`websocket/send.rs`, `commands/firmware.rs`, `commands/mod.rs`, `lib.rs`, `rovStatus.ts`, `capabilityProjection.ts`, `sdFlash.ts`, `tauri/index.ts`,
+`capabilities.test.ts` and one block plus an import in `PiFirmwareVersionCard.tsx`. JSON and
+lock files cannot hold a marker; CLAUDE.md lists those edits (identity and updater in `tauri.conf.json`, the
+metainfo rename, the strings in `messages/en-gb.json` including the `rov_update_*` keys, the `imageVersion`, deviceInfo and `rov.softwareUpdate` samples in `src/stores/fixtures/capabilityCatalog.json`). The firmware card keeps upstream's release filter and compares `imageVersion` when the ROV reports it. `app/.github` stays inert. The app
 gates (frontend and Rust) guard the edits.
 
 ## 8.10 Logging and diagnostics

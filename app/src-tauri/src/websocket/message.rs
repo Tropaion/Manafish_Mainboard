@@ -22,6 +22,14 @@ pub struct ConfigResponse {
   pub config: RovConfig,
 }
 
+/// Mainboard: asks the ROV to boot its previous CM5 software generation; the
+/// `rov.softwareUpdate` reading reports the attempt under `request_id`.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+pub struct SoftwareRollbackRequest {
+  pub request_id: String,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone)]
 #[serde(tag = "type", content = "payload", rename_all = "camelCase")]
 pub enum WebsocketMessage {
@@ -40,11 +48,27 @@ pub enum WebsocketMessage {
   LogMessage(LogEntry),
   FlashMcuFirmware(McuBoard),
   FlashEscFirmware,
+  // Mainboard: CM5 software rollback over the tether.
+  RollbackSoftwareUpdate(SoftwareRollbackRequest),
 }
 
 #[cfg(test)]
 mod tests {
-  use super::WebsocketMessage;
+  use super::{SoftwareRollbackRequest, WebsocketMessage};
+
+  #[test]
+  /// # Panics
+  ///
+  /// Panics if the rollback message differs from the ROV's wire format.
+  fn the_rollback_message_matches_the_rov() {
+    let request = SoftwareRollbackRequest {
+      request_id: "ab".repeat(16),
+    };
+    assert_eq!(
+      serde_json::to_value(WebsocketMessage::RollbackSoftwareUpdate(request)).expect("serialize"),
+      serde_json::json!({"type": "rollbackSoftwareUpdate", "payload": {"requestId": "ab".repeat(16)}})
+    );
+  }
 
   #[test]
   /// # Panics
