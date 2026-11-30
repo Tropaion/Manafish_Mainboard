@@ -29,7 +29,7 @@ flowchart LR
 | 5S battery | Powers the ROV; charged by the LTC4162 charger when PoE is present. Its BMS is the only overcurrent protection on the ESC branch. |
 | Thrusters and ESCs | Two 4-in-1 ESCs running AM32 firmware, eight thrusters. |
 | Owner workstation | Development, flashing, deployment over a direct cable. Runs every `sudo` step. |
-| GitHub | Main repo, CI **[done]**, release assets: MCU UF2 (workflow and first release `firmware-v1.0.4-mb.1` **[done]**). The CM5 image is a CI artifact **[done]**. Signed CM5 images (`software-v*`) and app installers (`app-v*`): workflows **[done]**, no release yet. |
+| GitHub | Main repo, CI **[done]**, release assets: MCU UF2 (workflow and first release `firmware-v1.0.4-mb.1` **[done]**). The CM5 image is a CI artifact **[done]**. Signed CM5 images (`software-v*`) and app installers (`app-v*`): workflows and the first releases `software-v1.2.0-mb.1` and `app-v1.1.0-mb.1` **[done]**. |
 | Upstream repos | Source of `firmware/`, `software/` and `app/`. Pulled in by subtree; tags are never fetched. |
 
 ## 3.2 Technical context

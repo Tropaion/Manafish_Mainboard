@@ -233,6 +233,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -244,6 +245,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -255,6 +257,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -681,8 +684,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "DP100",
@@ -1031,7 +1034,7 @@
         "uuid": "37283e3e-a087-4659-9b29-171eab26a1f6"
       }
     ],
-    "used_designators": "R1-28,#FLG1-4,IC1-14,J1-13,#PWR1-73,#PWR101,#PWR109-111,#PWR130-159,#PWR171-174,#PWR177,D1-7,L1-2,C1-49,Module1B1,FB1-6,Module1,Module1A1,ModuleB1,Q1-3,U1-11,Y1-2",
+    "used_designators": "#FLG1-4,#PWR1-73,#PWR101,#PWR109-111,#PWR130-159,#PWR171-174,#PWR177,C1-49,D1-7,FB1-6,IC1-14,J1-13,L1-2,Module1,Module1A1,Module1B1,ModuleB1,Q1-3,R1-28,U1-11,Y1-2",
     "variants": []
   },
   "sheets": [

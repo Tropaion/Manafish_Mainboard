@@ -21,7 +21,7 @@ Status labels are explained on [Home](Home).
 | R8 | Flash and recover the MCU from the CM5, also when it is blank, hung or bricked (hardware BOOTSEL) | CM5 flash path and `tools mcu-reset` / `mcu-recover` **[done]** (Phase 4); on the board **[bring-up]** (B7); upstream flashed with `picotool load -f` |
 | R9 | Measure depth with the external MS5837 sensor | **[upstream]** |
 | R10 | Survive the magnet switch's hard power cut at any moment | tmpfs root **[upstream]**; 50 cuts at **[bring-up]** B15 |
-| R11 | Build the CM5 image and the MCU UF2 reproducibly; publish releases as GitHub release assets | CI **[done]**, first runs green; MCU release workflow and release `firmware-v1.0.4-mb.1` **[done]**; CM5 image **[done]** (Phase 3), CI artifact only, no software release yet |
+| R11 | Build the CM5 image and the MCU UF2 reproducibly; publish releases as GitHub release assets | CI **[done]**, first runs green; MCU release workflow and release `firmware-v1.0.4-mb.1` **[done]**; CM5 image **[done]** (Phase 3); releases `software-v1.2.0-mb.1` and `app-v1.1.0-mb.1` **[done]** (2026-11-29) |
 | R12 | Keep the app contract unchanged | **[upstream]** contract; kept by every phase |
 
 Final acceptance **[bring-up]**: with B0 to B16 recorded, the app at

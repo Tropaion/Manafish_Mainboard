@@ -29,11 +29,12 @@ is done and waits for the boards. `software/` follows upstream v1.2.0 (`dd7acbf`
 `firmware/` follows `2bf4fd8`, and so does the bundled UF2. `app/` follows upstream app
 1.1.0 (`5f2f879`), ported to the mainboard: camera 1/2 switch, eMMC flashing
 over rpiboot, the RP2354A as the only MCU board, mainboard readings in the
-overlay, releases and updates from this repo. It has not run against a board.
-Not yet on a device: photos from both cameras (a socket per camera), the
-`rov.deviceInfo.imageVersion` report, `software/scripts/update-rov.sh` and the
-in-app CM5 update over the tether (signed system closure, install and reboot,
-rollback; wiki 7.7).
+overlay, releases and updates from this repo. First releases (2026-11-29):
+`firmware-v1.0.4-mb.2`, `software-v1.2.0-mb.1`, `app-v1.1.0-mb.1`. On the first
+mainboard the image boots, reports `rov.deviceInfo.imageVersion` and refuses
+an unsigned tether update. Not yet on a device: photos from both cameras (a
+socket per camera), `software/scripts/update-rov.sh`, and a real in-app CM5
+install and rollback over the tether (wiki 7.7).
 
 ## Owner rules
 
