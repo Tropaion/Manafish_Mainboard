@@ -22,7 +22,9 @@ the USB-connected Raspberry Pi Pico and the wiring between them with one board:
 <img src="https://github.com/Tropaion/Manafish_Mainboard/blob/main/images/pcb_front.png?raw=true" width="45%"></img> <img src="https://github.com/Tropaion/Manafish_Mainboard/blob/main/images/pcb_back.png?raw=true" width="45%"></img>
 
 ## Overview
-View the latest [PCB Interactive BOM](https://htmlpreview.github.io/?https://github.com/Tropaion/Manafish_Mainboard/blob/main/hardware/mainboard/bom/ibom.html) or [KiCad Design](https://kicanvas.org/?repo=https%3A%2F%2Fgithub.com%2FTropaion%2FManafish_Mainboard%2Fblob%2Fmain%2Fhardware%2Fmainboard%2Fmanafish.kicad_pro).
+View the latest mainboard [PCB Interactive BOM](https://htmlpreview.github.io/?https://github.com/Tropaion/Manafish_Mainboard/blob/main/hardware/mainboard/bom/ibom.html) or [KiCad Design](https://kicanvas.org/?repo=https%3A%2F%2Fgithub.com%2FTropaion%2FManafish_Mainboard%2Fblob%2Fmain%2Fhardware%2Fmainboard%2Fmanafish.kicad_pro).
+
+View the latest magnetswitch [PCB Interactive BOM](https://htmlpreview.github.io/?https://raw.githubusercontent.com/Tropaion/Manafish_Mainboard/refs/heads/main/hardware/magnetic_switch/bom/ibom.html) or [KiCad Design](https://kicanvas.org/?repo=https%3A%2F%2Fgithub.com%2FTropaion%2FManafish_Mainboard%2Ftree%2Fmain%2Fhardware%2Fmagnetic_switch).
 
 ```mermaid
 flowchart LR
