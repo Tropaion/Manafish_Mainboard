@@ -714,6 +714,207 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:LED"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LED"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Light emitting diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LED diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED_0_1"
+				(polyline
+					(pts
+						(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "LED_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:R"
 			(pin_numbers
 				(hide yes)
@@ -1290,7 +1491,7 @@
 	)
 	(rectangle
 		(start 15.24 54.61)
-		(end 166.37 110.49)
+		(end 214.63 110.49)
 		(stroke
 			(width 0)
 			(type default)
@@ -1355,27 +1556,27 @@
 		(uuid "d88bbc29-2e87-423e-9ce4-042e8a395719")
 	)
 	(no_connect
-		(at 162.56 82.55)
+		(at 191.77 80.01)
 		(uuid "0ee281b0-525c-440d-b100-d4d9ea647834")
 	)
 	(no_connect
-		(at 162.56 87.63)
+		(at 191.77 85.09)
 		(uuid "2957dee4-25e7-4c86-9616-9f6e6a5f9874")
 	)
 	(no_connect
-		(at 132.08 85.09)
+		(at 161.29 82.55)
 		(uuid "3cd0535d-0a45-48a0-a255-584a3abd82b3")
 	)
 	(no_connect
-		(at 132.08 87.63)
+		(at 161.29 85.09)
 		(uuid "63510a17-2f49-4905-a806-bebe3330112b")
 	)
 	(no_connect
-		(at 132.08 82.55)
+		(at 161.29 80.01)
 		(uuid "adf796c1-d207-484d-88bc-08b255e315d3")
 	)
 	(no_connect
-		(at 132.08 80.01)
+		(at 161.29 77.47)
 		(uuid "cb29d4d9-fe79-4adf-a6e8-ac9704982845")
 	)
 	(wire
@@ -1490,6 +1691,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 71.12) (xy 138.43 74.93)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5dfc464d-deea-4fa9-8f35-8fec9165ec6c")
+	)
+	(wire
+		(pts
 			(xy 22.86 97.79) (xy 22.86 101.6)
 		)
 		(stroke
@@ -1560,6 +1771,16 @@
 	)
 	(wire
 		(pts
+			(xy 130.81 71.12) (xy 138.43 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "987b49ac-b12f-44dd-a47f-1700400d8b77")
+	)
+	(wire
+		(pts
 			(xy 49.53 81.28) (xy 52.07 81.28)
 		)
 		(stroke
@@ -1620,7 +1841,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 71.12) (xy 147.32 74.93)
+			(xy 176.53 68.58) (xy 176.53 72.39)
 		)
 		(stroke
 			(width 0)
@@ -1640,6 +1861,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 92.71) (xy 138.43 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd42f26f-c924-4d30-a068-cb6538829dbb")
+	)
+	(wire
+		(pts
 			(xy 49.53 83.82) (xy 52.07 83.82)
 		)
 		(stroke
@@ -1650,7 +1881,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 100.33) (xy 147.32 95.25)
+			(xy 176.53 97.79) (xy 176.53 92.71)
 		)
 		(stroke
 			(width 0)
@@ -1730,6 +1961,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 82.55) (xy 138.43 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f929e87e-ba8f-497a-870c-7c2bfb284c37")
+	)
+	(wire
+		(pts
 			(xy 49.53 128.27) (xy 38.1 128.27)
 		)
 		(stroke
@@ -1768,6 +2009,16 @@
 		)
 		(uuid "83b141f5-f52a-40b0-9088-aa90f4e02902")
 	)
+	(label "SWITCH"
+		(at 130.81 71.12 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aa18ac7c-31b9-4086-8339-7378091c705c")
+	)
 	(label "HALL_OUT"
 		(at 49.53 83.82 180)
 		(effects
@@ -1789,7 +2040,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "225301b6-7e40-432c-b08d-2e175b13cbc9")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR011"
 			(at 101.6 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -1849,7 +2100,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR012")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -1857,7 +2108,7 @@
 	)
 	(symbol
 		(lib_id "4xxx_IEEE:4013")
-		(at 147.32 85.09 0)
+		(at 176.53 82.55 0)
 		(unit 2)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -1868,7 +2119,7 @@
 		(fields_autoplaced yes)
 		(uuid "269d1f6f-df86-41e5-87fd-dd140c3362a4")
 		(property "Reference" "U1"
-			(at 149.4633 73.66 0)
+			(at 178.6733 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1879,7 +2130,7 @@
 			)
 		)
 		(property "Value" "CD4013"
-			(at 149.4633 76.2 0)
+			(at 178.6733 73.66 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -1890,7 +2141,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-14_3.9x8.7mm_P1.27mm"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1901,7 +2152,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/cd4013b.pdf"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1912,7 +2163,7 @@
 			)
 		)
 		(property "Description" "IC FLIP-FLOP DUAL D-TYPE CD4000B 3-18V SOIC-14"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1923,7 +2174,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1934,7 +2185,7 @@
 			)
 		)
 		(property "MPN" "CD4013BM96"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1945,7 +2196,7 @@
 			)
 		)
 		(property "Mouser PN" "595-CD4013BM96"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1956,7 +2207,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/595-CD4013BM96"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1967,7 +2218,7 @@
 			)
 		)
 		(property "LCSC Part #" "C13527"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -1978,7 +2229,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C13527.html"
-			(at 147.32 85.09 0)
+			(at 176.53 82.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2050,7 +2301,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2ec10cb0-9130-4241-be69-7804a3b9e1bf")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR014"
 			(at 38.1 162.56 0)
 			(hide yes)
 			(show_name no)
@@ -2110,7 +2361,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR016")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -2127,7 +2378,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "312f0719-a937-49c2-bb82-ed0d60eed0f2")
-		(property "Reference" "#PWR029"
+		(property "Reference" "#PWR02"
 			(at 35.56 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -2187,7 +2438,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR029")
+					(reference "#PWR02")
 					(unit 1)
 				)
 			)
@@ -2204,7 +2455,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "31eb1651-70d1-4332-a41b-0aafe450cc85")
-		(property "Reference" "C3"
+		(property "Reference" "C2"
 			(at 105.918 82.296 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2334,7 +2585,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "C3")
+					(reference "C2")
 					(unit 1)
 				)
 			)
@@ -2352,7 +2603,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4d19eaaa-bda3-4d3b-b8bc-33ef532650a8")
-		(property "Reference" "#PWR026"
+		(property "Reference" "#PWR013"
 			(at 73.66 129.54 0)
 			(hide yes)
 			(show_name no)
@@ -2413,7 +2664,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR026")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -2421,7 +2672,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 147.32 100.33 0)
+		(at 176.53 97.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2430,8 +2681,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5ad7a5ed-1411-426d-9120-a5e5be96bc4a")
-		(property "Reference" "#PWR028"
-			(at 147.32 106.68 0)
+		(property "Reference" "#PWR07"
+			(at 176.53 104.14 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2442,7 +2693,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 151.384 102.362 0)
+			(at 180.594 99.822 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2452,7 +2703,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 147.32 100.33 0)
+			(at 176.53 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2463,7 +2714,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 100.33 0)
+			(at 176.53 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2474,7 +2725,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 147.32 100.33 0)
+			(at 176.53 97.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2490,7 +2741,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR028")
+					(reference "#PWR07")
 					(unit 1)
 				)
 			)
@@ -2508,7 +2759,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5f6bf709-b255-4ad9-b836-668fec086a09")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR01"
 			(at 35.56 33.02 0)
 			(hide yes)
 			(show_name no)
@@ -2568,7 +2819,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR019")
+					(reference "#PWR01")
 					(unit 1)
 				)
 			)
@@ -2921,7 +3172,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "85e6d1b8-c75b-47d3-bde5-b68135016a9f")
-		(property "Reference" "R5"
+		(property "Reference" "R2"
 			(at 25.4 92.7099 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3051,7 +3302,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "R5")
+					(reference "R2")
 					(unit 1)
 				)
 			)
@@ -3069,7 +3320,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "89c449f3-7779-42eb-9344-27e1f6b9504a")
-		(property "Reference" "#PWR018"
+		(property "Reference" "#PWR03"
 			(at 22.86 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -3130,7 +3381,122 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR018")
+					(reference "#PWR03")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 138.43 88.9 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "89e6ee37-99da-42dd-b2eb-1d9502922df2")
+		(property "Reference" "D1"
+			(at 142.24 86.6774 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED Red"
+			(at 142.24 89.2174 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 138.43 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 138.43 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 138.43 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 138.43 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C84256"
+			(at 142.24 91.7574 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Basic Part" "Y"
+			(at 142.24 94.2974 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "2"
+			(uuid "13521672-098e-42d0-ad88-ef62f364fada")
+		)
+		(pin "1"
+			(uuid "b6be63cf-4c11-4ce3-a82e-f1e0262459cc")
+		)
+		(instances
+			(project "Magnetic Switch"
+				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
+					(reference "D1")
 					(unit 1)
 				)
 			)
@@ -3147,7 +3513,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "907fd7f4-7db3-4ed8-9bd2-75169b715aef")
-		(property "Reference" "C2"
+		(property "Reference" "C3"
 			(at 29.718 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3275,7 +3641,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "C2")
+					(reference "C3")
 					(unit 1)
 				)
 			)
@@ -3369,7 +3735,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "998a7162-3b89-40f3-9edb-2c3e5899dc36")
-		(property "Reference" "R6"
+		(property "Reference" "R4"
 			(at 82.296 145.288 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3497,7 +3863,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "R6")
+					(reference "R4")
 					(unit 1)
 				)
 			)
@@ -3514,7 +3880,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b1200e3d-646a-43c2-aef2-f70b1a087ee0")
-		(property "Reference" "J12"
+		(property "Reference" "J1"
 			(at 22.098 36.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3658,7 +4024,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "J12")
+					(reference "J1")
 					(unit 1)
 				)
 			)
@@ -3675,7 +4041,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b45a4377-0909-435b-9fd1-7186a71cf44d")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR010"
 			(at 67.31 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -3735,7 +4101,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR011")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -4047,7 +4413,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "da0e4455-ec9a-4082-a84b-65acaf251881")
-		(property "Reference" "#PWR01"
+		(property "Reference" "#PWR09"
 			(at 49.53 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -4107,7 +4473,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR01")
+					(reference "#PWR09")
 					(unit 1)
 				)
 			)
@@ -4125,7 +4491,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e2886777-c8d0-4236-a9a3-8f369f198401")
-		(property "Reference" "#PWR020"
+		(property "Reference" "#PWR04"
 			(at 67.31 68.58 0)
 			(hide yes)
 			(show_name no)
@@ -4186,7 +4552,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR020")
+					(reference "#PWR04")
 					(unit 1)
 				)
 			)
@@ -4204,7 +4570,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e37fc883-7e85-4cde-9b4f-67fb94a43890")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR08"
 			(at 22.86 107.95 0)
 			(hide yes)
 			(show_name no)
@@ -4264,7 +4630,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR013")
+					(reference "#PWR08")
 					(unit 1)
 				)
 			)
@@ -4282,7 +4648,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e7833f26-fd7a-4d50-ad33-5f700e6f50b0")
-		(property "Reference" "#PWR017"
+		(property "Reference" "#PWR012"
 			(at 38.1 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -4343,15 +4709,15 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR017")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
 		)
 	)
 	(symbol
-		(lib_id "power:VCC")
-		(at 147.32 71.12 0)
+		(lib_id "Device:R")
+		(at 138.43 78.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4360,20 +4726,9 @@
 		(in_pos_files yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(uuid "f79b5dc0-0754-42fa-9c2d-21741046baf0")
-		(property "Reference" "#PWR027"
-			(at 147.32 74.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+5V0"
-			(at 149.86 69.8499 0)
+		(uuid "ee41170b-c34d-4763-aba6-f9572d1e15f7")
+		(property "Reference" "R1"
+			(at 140.97 74.9299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4383,8 +4738,19 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" ""
-			(at 147.32 71.12 0)
+		(property "Value" "1k 1%"
+			(at 140.97 77.4699 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 136.652 78.74 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4395,7 +4761,188 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 147.32 71.12 0)
+			(at 138.43 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 138.43 78.74 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C11702"
+			(at 140.97 80.0099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Basic Part" "Y"
+			(at 140.97 82.5499 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "7a009dff-62f8-4c19-866b-306672e11ba4")
+		)
+		(pin "2"
+			(uuid "2c5d104a-bcdf-42d9-a680-b61392fbe03a")
+		)
+		(instances
+			(project "Magnetic Switch"
+				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
+					(reference "R1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 138.43 96.52 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ef62b16e-bb40-41eb-a6dc-4fa0d6fd76de")
+		(property "Reference" "#PWR06"
+			(at 138.43 102.87 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 142.494 98.552 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 138.43 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 138.43 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 138.43 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d885b8de-4632-4cc9-a5a0-a7d1f26d5c0b")
+		)
+		(instances
+			(project "Magnetic Switch"
+				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
+					(reference "#PWR06")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:VCC")
+		(at 176.53 68.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f79b5dc0-0754-42fa-9c2d-21741046baf0")
+		(property "Reference" "#PWR05"
+			(at 176.53 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+5V0"
+			(at 179.07 67.3099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 176.53 68.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 176.53 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4406,7 +4953,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VCC\""
-			(at 147.32 71.12 0)
+			(at 176.53 68.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4422,7 +4969,7 @@
 		(instances
 			(project "Magnetic Switch"
 				(path "/056639e1-d66b-4ddf-b5b9-c35471d90561"
-					(reference "#PWR027")
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)

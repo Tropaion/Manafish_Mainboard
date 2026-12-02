@@ -2610,7 +2610,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0346dc69-2cc9-485d-92c8-1f686ca97061")
-		(property "Reference" "#PWR0109"
+		(property "Reference" "#PWR025"
 			(at 55.88 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -2670,7 +2670,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "#PWR0109")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -2687,7 +2687,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "269713e0-99be-4bb7-9808-15cd5fd8d770")
-		(property "Reference" "#PWR0111"
+		(property "Reference" "#PWR022"
 			(at 133.35 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -2747,7 +2747,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "#PWR0111")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -2764,7 +2764,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "49a30d4f-7b21-45b8-b45b-b3e35c215cd2")
-		(property "Reference" "#PWR0110"
+		(property "Reference" "#PWR023"
 			(at 133.35 86.36 0)
 			(hide yes)
 			(show_name no)
@@ -2824,7 +2824,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "#PWR0110")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -2841,7 +2841,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5c08a055-775a-4856-9ac5-bbbbf21dcbc1")
-		(property "Reference" "IC3"
+		(property "Reference" "IC4"
 			(at 62.23 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3003,7 +3003,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "IC3")
+					(reference "IC4")
 					(unit 1)
 				)
 			)
@@ -3020,7 +3020,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "996f21bf-9480-4219-9436-cc7e715939d2")
-		(property "Reference" "R3"
+		(property "Reference" "R9"
 			(at 38.1 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3148,7 +3148,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "R3")
+					(reference "R9")
 					(unit 1)
 				)
 			)
@@ -3165,7 +3165,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cbbc3dac-a292-4023-92c6-c038b4a96f47")
-		(property "Reference" "R2"
+		(property "Reference" "R8"
 			(at 38.1 83.6422 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3293,7 +3293,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "R2")
+					(reference "R8")
 					(unit 1)
 				)
 			)
@@ -3310,7 +3310,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "cc754b38-500a-42a2-b05a-7c4211ff6591")
-		(property "Reference" "IC1"
+		(property "Reference" "IC2"
 			(at 133.35 19.8882 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3462,7 +3462,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "IC1")
+					(reference "IC2")
 					(unit 1)
 				)
 			)
@@ -3479,7 +3479,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d167d6b7-9dc1-4c0c-8223-61fc779393fc")
-		(property "Reference" "C1"
+		(property "Reference" "C9"
 			(at 49.911 101.7016 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3609,7 +3609,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "C1")
+					(reference "C9")
 					(unit 1)
 				)
 			)
@@ -3626,7 +3626,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d922da73-484a-480e-b1a9-4c2c41ec4772")
-		(property "Reference" "#PWR0101"
+		(property "Reference" "#PWR024"
 			(at 46.99 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -3686,7 +3686,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "#PWR0101")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -3703,7 +3703,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e1db4a11-6343-4557-8271-b4c7fe73c987")
-		(property "Reference" "IC2"
+		(property "Reference" "IC3"
 			(at 133.35 55.4482 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3855,7 +3855,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/ba09456f-d29b-4907-909f-45263bd46633"
-					(reference "IC2")
+					(reference "IC3")
 					(unit 1)
 				)
 			)

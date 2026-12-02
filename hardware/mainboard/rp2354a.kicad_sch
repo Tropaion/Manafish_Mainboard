@@ -215,6 +215,228 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:Conn_01x03_Pin"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03_Pin"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_Pin_1_1"
+				(rectangle
+					(start 0.8636 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(rectangle
+					(start 0.8636 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type outline)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 2.54) (xy 0.8636 2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy 0.8636 0)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -2.54) (xy 0.8636 -2.54)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 0 180)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -2.54 180)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_01x05_Pin"
 			(pin_names
 				(offset 1.016)
@@ -3176,18 +3398,6 @@
 		(uuid "a9bf70ea-3214-4a0b-8d36-de328872664b")
 	)
 	(junction
-		(at 41.91 175.26)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "b4401b1a-5d5e-4799-9a17-42a7755b09ee")
-	)
-	(junction
-		(at 41.91 177.8)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ba4dc2ac-89d5-4346-b3c6-72e6558bf99f")
-	)
-	(junction
 		(at 45.72 43.18)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4215,16 +4425,6 @@
 	)
 	(wire
 		(pts
-			(xy 39.37 175.26) (xy 41.91 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "98312b6d-2d6d-4607-8962-35c6de4a04bf")
-	)
-	(wire
-		(pts
 			(xy 121.92 127) (xy 127 127)
 		)
 		(stroke
@@ -4405,7 +4605,7 @@
 	)
 	(wire
 		(pts
-			(xy 41.91 170.18) (xy 41.91 175.26)
+			(xy 41.91 170.18) (xy 41.91 176.53)
 		)
 		(stroke
 			(width 0)
@@ -4512,16 +4712,6 @@
 			(type default)
 		)
 		(uuid "c0c25df6-9881-4f62-beed-83581c7e1122")
-	)
-	(wire
-		(pts
-			(xy 41.91 177.8) (xy 41.91 187.96)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c27dc5a6-fa19-4a52-bb78-017cdaa5f445")
 	)
 	(wire
 		(pts
@@ -4682,16 +4872,6 @@
 			(type default)
 		)
 		(uuid "d8e6dca6-5b82-4a9e-b045-758f975a4066")
-	)
-	(wire
-		(pts
-			(xy 39.37 177.8) (xy 41.91 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dab134f5-2daf-4601-a591-770fbd5feb46")
 	)
 	(wire
 		(pts
@@ -4952,16 +5132,6 @@
 			(type default)
 		)
 		(uuid "f79a5e87-9201-44fd-a9c5-38c46823a8fd")
-	)
-	(wire
-		(pts
-			(xy 41.91 175.26) (xy 41.91 177.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7dbf532-be3a-4189-8701-76441eecadab")
 	)
 	(wire
 		(pts
@@ -5463,7 +5633,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0031438a-a4a4-4a25-a3f3-8f20abd3e8e1")
-		(property "Reference" "#PWR0149"
+		(property "Reference" "#PWR044"
 			(at 135.89 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -5523,7 +5693,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0149")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -5540,7 +5710,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0a4cd6c1-a430-4998-a7c3-44b0025195a9")
-		(property "Reference" "C11"
+		(property "Reference" "C23"
 			(at 137.541 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5670,7 +5840,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C11")
+					(reference "C23")
 					(unit 1)
 				)
 			)
@@ -5834,7 +6004,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0d2a2372-65eb-459b-8b60-e5f4a62eeafa")
-		(property "Reference" "#PWR0148"
+		(property "Reference" "#PWR047"
 			(at 137.16 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -5894,7 +6064,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0148")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -5911,7 +6081,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1645389f-8b98-461d-859d-d6ddf0edf0f3")
-		(property "Reference" "R11"
+		(property "Reference" "R12"
 			(at 53.848 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6039,7 +6209,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R11")
+					(reference "R12")
 					(unit 1)
 				)
 			)
@@ -6056,7 +6226,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "173e4300-1bf6-4cbd-992c-6a59bbbd5b31")
-		(property "Reference" "C18"
+		(property "Reference" "C26"
 			(at 164.211 81.3816 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6186,7 +6356,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C18")
+					(reference "C26")
 					(unit 1)
 				)
 			)
@@ -6203,7 +6373,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1d25553a-c8e1-4613-a583-b74092e3f14a")
-		(property "Reference" "#FLG04"
+		(property "Reference" "#FLG01"
 			(at 78.74 81.915 0)
 			(hide yes)
 			(show_name no)
@@ -6263,7 +6433,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#FLG04")
+					(reference "#FLG01")
 					(unit 1)
 				)
 			)
@@ -6280,7 +6450,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "21bb4a1a-c779-456c-88f1-5f6e08e3020e")
-		(property "Reference" "R8"
+		(property "Reference" "R13"
 			(at 61.468 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6408,7 +6578,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R8")
+					(reference "R13")
 					(unit 1)
 				)
 			)
@@ -6425,7 +6595,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "24491bb8-a7f2-4667-9c46-33cb774ec3a5")
-		(property "Reference" "#PWR0150"
+		(property "Reference" "#PWR039"
 			(at 161.29 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -6485,7 +6655,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0150")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -6502,7 +6672,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "2e37b04f-d85d-40df-a7bd-7257abba7f2a")
-		(property "Reference" "R9"
+		(property "Reference" "R14"
 			(at 41.91 109.728 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6630,7 +6800,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R9")
+					(reference "R14")
 					(unit 1)
 				)
 			)
@@ -6647,7 +6817,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "32adcaa9-5fae-4cb5-bd37-10afb3da620c")
-		(property "Reference" "C12"
+		(property "Reference" "C14"
 			(at 23.241 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6777,7 +6947,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C12")
+					(reference "C14")
 					(unit 1)
 				)
 			)
@@ -6794,7 +6964,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "38851687-e106-4a4f-890d-e8bf434a967d")
-		(property "Reference" "#PWR0147"
+		(property "Reference" "#PWR043"
 			(at 63.5 105.41 0)
 			(hide yes)
 			(show_name no)
@@ -6854,7 +7024,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0147")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -6871,7 +7041,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3e835572-0e17-46c8-bca4-14fcac4fb0a6")
-		(property "Reference" "C5"
+		(property "Reference" "C17"
 			(at 61.341 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7001,7 +7171,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C5")
+					(reference "C17")
 					(unit 1)
 				)
 			)
@@ -7018,7 +7188,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4853f4b4-c734-453c-ae6e-e7a8f5e11009")
-		(property "Reference" "#PWR0174"
+		(property "Reference" "#PWR046"
 			(at 187.96 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -7078,7 +7248,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0174")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -7095,7 +7265,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4a5db079-a60e-42ca-874e-c570feab3181")
-		(property "Reference" "#PWR0144"
+		(property "Reference" "#PWR037"
 			(at 180.34 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -7155,7 +7325,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0144")
+					(reference "#PWR037")
 					(unit 1)
 				)
 			)
@@ -7172,7 +7342,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "569d3b1c-a4c4-40d8-b052-a11f0aaf880d")
-		(property "Reference" "#PWR0143"
+		(property "Reference" "#PWR035"
 			(at 45.72 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -7232,7 +7402,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0143")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -7249,7 +7419,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "56eba308-9de9-4286-8789-77bc68b870f9")
-		(property "Reference" "R12"
+		(property "Reference" "R17"
 			(at 41.91 127.508 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7377,7 +7547,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R12")
+					(reference "R17")
 					(unit 1)
 				)
 			)
@@ -7394,7 +7564,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5702f9bd-3a6e-47c3-b99e-a02de7576b74")
-		(property "Reference" "C17"
+		(property "Reference" "C28"
 			(at 66.421 91.5416 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7524,7 +7694,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C17")
+					(reference "C28")
 					(unit 1)
 				)
 			)
@@ -7541,7 +7711,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5e8b3f30-99ad-49a1-b7e1-9a7eb881af11")
-		(property "Reference" "C14"
+		(property "Reference" "C24"
 			(at 183.261 42.0116 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7671,7 +7841,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C14")
+					(reference "C24")
 					(unit 1)
 				)
 			)
@@ -7688,7 +7858,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "601c3884-3ace-4df3-9e58-98c881c99606")
-		(property "Reference" "C7"
+		(property "Reference" "C19"
 			(at 86.741 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7818,7 +7988,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C7")
+					(reference "C19")
 					(unit 1)
 				)
 			)
@@ -7980,7 +8150,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "6784191d-32df-4ae9-8c74-1320573bb97a")
-		(property "Reference" "C19"
+		(property "Reference" "C27"
 			(at 222.631 81.3816 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8110,7 +8280,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C19")
+					(reference "C27")
 					(unit 1)
 				)
 			)
@@ -8128,7 +8298,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "68074d05-9abf-43fa-ac02-06a7bd17784d")
-		(property "Reference" "J13"
+		(property "Reference" "J10"
 			(at 175.26 102.87 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8242,7 +8412,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "J13")
+					(reference "J10")
 					(unit 1)
 				)
 			)
@@ -8259,7 +8429,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7574a5e3-ce70-4c43-ac33-65b1c71e7832")
-		(property "Reference" "#PWR0145"
+		(property "Reference" "#PWR038"
 			(at 193.04 55.88 0)
 			(hide yes)
 			(show_name no)
@@ -8319,7 +8489,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0145")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -8336,7 +8506,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7de7d105-cc37-43cd-af57-82f4edd5e169")
-		(property "Reference" "C9"
+		(property "Reference" "C21"
 			(at 112.141 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8466,7 +8636,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C9")
+					(reference "C21")
 					(unit 1)
 				)
 			)
@@ -8483,7 +8653,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "844437f3-8ba7-43de-8b9d-3892101013a9")
-		(property "Reference" "C6"
+		(property "Reference" "C18"
 			(at 74.041 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8613,7 +8783,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C6")
+					(reference "C18")
 					(unit 1)
 				)
 			)
@@ -8778,7 +8948,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 41.91 187.96 0)
+		(at 41.91 176.53 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8787,8 +8957,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "95054552-79d4-4883-b2f0-a964539224ad")
-		(property "Reference" "#PWR0146"
-			(at 41.91 194.31 0)
+		(property "Reference" "#PWR048"
+			(at 41.91 182.88 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8799,7 +8969,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 42.037 192.3542 0)
+			(at 42.037 180.9242 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8809,7 +8979,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 41.91 187.96 0)
+			(at 41.91 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8820,7 +8990,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 41.91 187.96 0)
+			(at 41.91 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8831,7 +9001,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 41.91 187.96 0)
+			(at 41.91 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8847,161 +9017,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0146")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:Conn_01x05_Pin")
-		(at 34.29 172.72 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "9ca7b232-225f-44ab-a6c9-5a07dcbee9a4")
-		(property "Reference" "J2"
-			(at 38.1 179.832 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "SM03B-SRSS-TB"
-			(at 32.512 172.72 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "RP2350_Minimal:jst_sm03b-srss-tb-lf--sn-"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "CONN JST SH 3P 1.0mm R/A SMD (Raspberry Pi debug connector)"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "JST"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "SM03B-SRSS-TB(LF)(SN)"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser PN" "306-SM03BSRSSTBLFSNP"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser" "https://www.mouser.com/ProductDetail/306-SM03BSRSSTBLFSNP"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC Part #" "C160403"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "https://www.lcsc.com/product-detail/C160403.html"
-			(at 34.29 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "4"
-			(uuid "fde025cc-c281-464c-8695-bf5673ca8205")
-		)
-		(pin "3"
-			(uuid "ad6a38a1-95ed-4a68-ad37-84e0c2d12cdf")
-		)
-		(pin "2"
-			(uuid "58b12e4e-a560-4161-8a3a-46b81ebbaf01")
-		)
-		(pin "1"
-			(uuid "18fb0c21-5396-4d47-b470-23f74b686dc3")
-		)
-		(pin "5"
-			(uuid "6dedeec0-1ff6-4b4e-ae11-b257ba5d7b4d")
-		)
-		(instances
-			(project "manafish"
-				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "J2")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -9018,7 +9034,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9d24795c-8f01-4616-9890-8d967a4015fd")
-		(property "Reference" "#PWR0142"
+		(property "Reference" "#PWR036"
 			(at 134.62 52.07 0)
 			(hide yes)
 			(show_name no)
@@ -9078,7 +9094,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0142")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -9095,7 +9111,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a1525831-a4ef-48b0-9609-2aa59212155c")
-		(property "Reference" "C8"
+		(property "Reference" "C20"
 			(at 99.441 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9225,7 +9241,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C8")
+					(reference "C20")
 					(unit 1)
 				)
 			)
@@ -9243,7 +9259,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a3cc0670-1f1a-493e-af5b-52b9577ad1f0")
-		(property "Reference" "J3"
+		(property "Reference" "J11"
 			(at 143.51 118.1101 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9254,7 +9270,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "AM32_1"
+		(property "Value" "ESC 1-4"
 			(at 143.51 115.5701 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9265,7 +9281,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_GH_BM05B-GHS-TBT_1x05-1MP_P1.25mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_SH_BM05B-SRSS-TB_1x05-1MP_P1.00mm_Vertical"
 			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9287,7 +9303,7 @@
 				)
 			)
 		)
-		(property "Description" "CONN JST GH 5P 1.25mm vertical SMD"
+		(property "Description" "CONN HEADER SMD 5POS 1MM"
 			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9309,7 +9325,7 @@
 				)
 			)
 		)
-		(property "MPN" "BM05B-GHS-TBT(LF)(SN)"
+		(property "MPN" "BM05B-SRSS-TBT(LF)(SN)"
 			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9320,7 +9336,7 @@
 				)
 			)
 		)
-		(property "Mouser PN" ""
+		(property "Mouser PN" "306-5BSRSSTBTLPP"
 			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9331,7 +9347,7 @@
 				)
 			)
 		)
-		(property "Mouser" "https://www.mouser.com/ProductDetail/306-SM05BGHSTBLFSN"
+		(property "Mouser" "https://www.mouser.at/de/ProductDetail/JST-Commercial/BM05B-SRSS-TBTLFSN?qs=cdbOS8ANM9B0pAaZAgBMrA%3D%3D"
 			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9342,7 +9358,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C189891"
+		(property "LCSC Part #" "C265092"
 			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9353,7 +9369,7 @@
 				)
 			)
 		)
-		(property "LCSC" "https://www.lcsc.com/product-detail/C189891.html"
+		(property "LCSC" "https://www.lcsc.com/product-detail/C265092.html?s_z=n_q_BM05B-SRSS-TBT%28LF%29%28SN"
 			(at 142.24 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -9382,7 +9398,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "J3")
+					(reference "J11")
 					(unit 1)
 				)
 			)
@@ -9399,7 +9415,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "abc9ccbe-ca69-403e-9b8c-0a4ec81dcd50")
-		(property "Reference" "R7"
+		(property "Reference" "R16"
 			(at 36.83 122.428 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9527,7 +9543,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R7")
+					(reference "R16")
 					(unit 1)
 				)
 			)
@@ -9544,7 +9560,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b1523b08-a03d-461f-91f8-e547a38a4b6d")
-		(property "Reference" "C13"
+		(property "Reference" "C15"
 			(at 35.941 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9674,7 +9690,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C13")
+					(reference "C15")
 					(unit 1)
 				)
 			)
@@ -9691,7 +9707,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bf418cd9-e5e3-4443-a63c-2683456bd6c1")
-		(property "Reference" "#PWR0177"
+		(property "Reference" "#PWR045"
 			(at 166.37 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -9751,7 +9767,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0177")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -9768,7 +9784,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c7f17f6d-6aae-4d5e-9bfb-84292370d2ab")
-		(property "Reference" "R16"
+		(property "Reference" "R19"
 			(at 52.07 159.258 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9896,7 +9912,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R16")
+					(reference "R19")
 					(unit 1)
 				)
 			)
@@ -10079,7 +10095,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c9c1bb7c-b380-45e4-a1e1-000a26d1d9e4")
-		(property "Reference" "R13"
+		(property "Reference" "R11"
 			(at 46.228 80.01 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10207,7 +10223,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R13")
+					(reference "R11")
 					(unit 1)
 				)
 			)
@@ -10224,7 +10240,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d1b001ef-3bb9-498b-862f-c5922e119843")
-		(property "Reference" "R6"
+		(property "Reference" "R15"
 			(at 36.83 114.808 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10352,7 +10368,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R6")
+					(reference "R15")
 					(unit 1)
 				)
 			)
@@ -10369,7 +10385,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ddf2610c-46db-4957-bf80-1dc071721323")
-		(property "Reference" "C15"
+		(property "Reference" "C25"
 			(at 195.961 42.0116 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10499,7 +10515,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C15")
+					(reference "C25")
 					(unit 1)
 				)
 			)
@@ -10517,7 +10533,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de4aa6c6-25b4-44c8-9ad3-ad16b24a8866")
-		(property "Reference" "J4"
+		(property "Reference" "J12"
 			(at 144.78 148.5901 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10528,7 +10544,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "AM32_2"
+		(property "Value" "ESC 5-8"
 			(at 144.78 146.0501 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10539,7 +10555,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_GH_BM05B-GHS-TBT_1x05-1MP_P1.25mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_SH_BM05B-SRSS-TB_1x05-1MP_P1.00mm_Vertical"
 			(at 143.51 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10561,7 +10577,7 @@
 				)
 			)
 		)
-		(property "Description" "CONN JST GH 5P 1.25mm vertical SMD"
+		(property "Description" "CONN HEADER SMD 5POS 1MM"
 			(at 143.51 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10583,7 +10599,7 @@
 				)
 			)
 		)
-		(property "MPN" "BM05B-GHS-TBT(LF)(SN)"
+		(property "MPN" "BM05B-SRSS-TBT(LF)(SN)"
 			(at 143.51 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10594,7 +10610,7 @@
 				)
 			)
 		)
-		(property "Mouser PN" ""
+		(property "Mouser PN" "306-5BSRSSTBTLPP"
 			(at 143.51 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10605,7 +10621,7 @@
 				)
 			)
 		)
-		(property "Mouser" "https://www.mouser.com/ProductDetail/306-SM05BGHSTBLFSN"
+		(property "Mouser" "https://www.mouser.at/de/ProductDetail/JST-Commercial/BM05B-SRSS-TBTLFSN?qs=cdbOS8ANM9B0pAaZAgBMrA%3D%3D"
 			(at 143.51 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10616,7 +10632,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C189891"
+		(property "LCSC Part #" "C265092"
 			(at 143.51 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10627,7 +10643,7 @@
 				)
 			)
 		)
-		(property "LCSC" "https://www.lcsc.com/product-detail/C189891.html"
+		(property "LCSC" "https://www.lcsc.com/product-detail/C265092.html?s_z=n_q_BM05B-SRSS-TBT%28LF%29%28SN"
 			(at 143.51 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10656,7 +10672,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "J4")
+					(reference "J12")
 					(unit 1)
 				)
 			)
@@ -10673,7 +10689,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de4ce4ea-b79b-4e4f-8fa9-6757ebf8676c")
-		(property "Reference" "#PWR0136"
+		(property "Reference" "#PWR049"
 			(at 96.52 194.31 0)
 			(hide yes)
 			(show_name no)
@@ -10733,7 +10749,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0136")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -10750,7 +10766,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de86cf29-19dc-4b2e-a1c8-6fa30f3d4bf3")
-		(property "Reference" "#PWR0152"
+		(property "Reference" "#PWR040"
 			(at 170.18 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -10810,7 +10826,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0152")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -10827,7 +10843,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e1308c77-899a-4ab9-9592-e7efe330bc0f")
-		(property "Reference" "C10"
+		(property "Reference" "C22"
 			(at 124.841 35.6616 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10957,7 +10973,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "C10")
+					(reference "C22")
 					(unit 1)
 				)
 			)
@@ -10974,7 +10990,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e6617318-9e65-4a96-9832-c063621de521")
-		(property "Reference" "#PWR0153"
+		(property "Reference" "#PWR041"
 			(at 215.9 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -11034,7 +11050,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0153")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -11051,7 +11067,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e6b642b8-1846-4252-868e-075ed3cbcc44")
-		(property "Reference" "#PWR0151"
+		(property "Reference" "#PWR042"
 			(at 219.71 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -11111,7 +11127,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "#PWR0151")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -11129,7 +11145,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "e8304028-f0d8-4de8-808a-3f4df670d394")
-		(property "Reference" "IC4"
+		(property "Reference" "IC8"
 			(at 98.6633 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11469,7 +11485,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "IC4")
+					(reference "IC8")
 					(unit 1)
 				)
 			)
@@ -11486,7 +11502,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f1ad1c5d-0e15-4b83-a4c4-9c61dfa5f1ce")
-		(property "Reference" "R17"
+		(property "Reference" "R18"
 			(at 52.07 151.638 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11614,7 +11630,157 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
-					(reference "R17")
+					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_01x03_Pin")
+		(at 34.29 170.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ff6a4f2f-2ad6-4867-bb9a-9dbc4105cba4")
+		(property "Reference" "J13"
+			(at 29.718 171.45 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "SWD"
+			(at 33.02 168.91 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Connector_JST:JST_SH_BM03B-SRSS-TB_1x03-1MP_P1.00mm_Vertical"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eSH.pdf"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Steckverbinder Steckleiste Oberflächenmontage 3 positionen 0,039\" (1,00mm) (Raspberry Pi debug connector)"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "JST"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "BM03B-SRSS-TB(LF)(SN)"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser PN" "306-BM03BSRSSTBLFSNP"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser" "https://www.mouser.at/de/ProductDetail/JST-Commercial/BM03B-SRSS-TBLFSN?qs=cdbOS8ANM9ApPnI10xgS6Q%3D%3D"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part #" "C160389"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "https://www.lcsc.com/product-detail/C160389.html?s_z=n_q_BM03B-SRSS-TB%28LF%29%28SN%29"
+			(at 34.29 170.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "43f21162-7a9f-49ed-9f7d-e99285fdeaf5")
+		)
+		(pin "2"
+			(uuid "0afdb58d-4ef6-4c28-92e8-29c94e74e8c1")
+		)
+		(pin "3"
+			(uuid "c043e21e-4a1b-42eb-bd60-f1686af0588c")
+		)
+		(instances
+			(project "manafish"
+				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/eed15416-da11-445b-8a88-e141ebb917f7"
+					(reference "J13")
 					(unit 1)
 				)
 			)

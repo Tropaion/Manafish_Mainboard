@@ -1648,16 +1648,22 @@
 		(uuid "70daa301-d5e3-4dfd-b671-f8c7e219cac3")
 	)
 	(junction
-		(at 85.09 50.8)
-		(diameter 1.016)
-		(color 0 0 0 0)
-		(uuid "1e1c33dc-4cbc-4827-8149-0ab0515b99fc")
-	)
-	(junction
 		(at 78.74 73.66)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "25caca6a-448a-4ae2-879c-8fc7ba2c5fd7")
+	)
+	(junction
+		(at 85.09 58.42)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4e10c5e7-9d8a-4cfc-8342-b2bb4414bc11")
+	)
+	(junction
+		(at 43.18 73.66)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "5823a94e-eec5-43bb-969c-2a33be0b94a2")
 	)
 	(junction
 		(at 49.53 35.56)
@@ -1666,34 +1672,22 @@
 		(uuid "594067c3-8480-493a-914a-cb124611750a")
 	)
 	(junction
+		(at 85.09 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "70509730-6603-49d1-9fcd-625a47293010")
+	)
+	(junction
 		(at 16.51 68.58)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "77381e12-a0ff-460c-b06c-91f535210de7")
 	)
 	(junction
-		(at 43.18 73.66)
+		(at 49.53 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "8bc45014-0706-4f16-a769-8cb97971ae45")
-	)
-	(junction
-		(at 49.53 58.42)
-		(diameter 1.016)
-		(color 0 0 0 0)
-		(uuid "8c9c9bc3-c9ff-4959-a053-d70b4aab9670")
-	)
-	(junction
-		(at 85.09 58.42)
-		(diameter 1.016)
-		(color 0 0 0 0)
-		(uuid "96097961-a2de-40d0-bbbf-2285e7ff451f")
-	)
-	(junction
-		(at 49.53 50.8)
-		(diameter 1.016)
-		(color 0 0 0 0)
-		(uuid "96f4e26a-4b33-49ff-9d20-708ee55803b2")
+		(uuid "79e46ba8-092b-4e71-9bae-2791be0ea369")
 	)
 	(junction
 		(at 85.09 66.04)
@@ -1712,6 +1706,12 @@
 		(diameter 1.016)
 		(color 0 0 0 0)
 		(uuid "b0fedf2a-bb74-460c-b42c-397718deb703")
+	)
+	(junction
+		(at 49.53 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c7bbf6ae-3410-452f-ae3d-3976f24082b3")
 	)
 	(junction
 		(at 49.53 66.04)
@@ -2109,6 +2109,16 @@
 	)
 	(wire
 		(pts
+			(xy 49.53 50.8) (xy 49.53 58.42)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "276c5b5b-38af-4b93-871c-26d953a1d678")
+	)
+	(wire
+		(pts
 			(xy 35.56 38.1) (xy 52.07 38.1)
 		)
 		(stroke
@@ -2136,6 +2146,16 @@
 			(type solid)
 		)
 		(uuid "2b627122-fc6d-4059-93c1-0155e06eb648")
+	)
+	(wire
+		(pts
+			(xy 40.64 73.66) (xy 43.18 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b77d5da-11c2-4fb1-8670-a85b10c97c73")
 	)
 	(bus
 		(pts
@@ -2186,16 +2206,6 @@
 			(type default)
 		)
 		(uuid "4fd3d2a9-e8a9-4c1b-82c0-421ddfa3cd4b")
-	)
-	(wire
-		(pts
-			(xy 49.53 50.8) (xy 49.53 58.42)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "5607094b-3a7b-4bc0-bc6b-cc597505d569")
 	)
 	(wire
 		(pts
@@ -2279,6 +2289,16 @@
 	)
 	(wire
 		(pts
+			(xy 85.09 50.8) (xy 85.09 58.42)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(uuid "7e255432-e885-4202-a8f0-f5bdd77c317f")
+	)
+	(wire
+		(pts
 			(xy 16.51 71.12) (xy 19.05 71.12)
 		)
 		(stroke
@@ -2316,16 +2336,6 @@
 			(type default)
 		)
 		(uuid "88e05657-9cc4-429c-b627-ca8cc5e2d51e")
-	)
-	(wire
-		(pts
-			(xy 85.09 50.8) (xy 85.09 58.42)
-		)
-		(stroke
-			(width 0)
-			(type solid)
-		)
-		(uuid "8e6c5647-03eb-4981-9699-b951ea69161e")
 	)
 	(wire
 		(pts
@@ -2406,16 +2416,6 @@
 			(type solid)
 		)
 		(uuid "9c8f98d7-8c3e-4843-956b-d28a64212dd2")
-	)
-	(wire
-		(pts
-			(xy 40.64 73.66) (xy 52.07 73.66)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a0b487f1-4397-4ee3-b517-cdefccc37f23")
 	)
 	(wire
 		(pts
@@ -2506,6 +2506,16 @@
 			(type solid)
 		)
 		(uuid "bf9b0f6c-05ac-444b-a5ba-d4f8f2217e9c")
+	)
+	(wire
+		(pts
+			(xy 43.18 73.66) (xy 52.07 73.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c801e521-dbec-45ca-9ca9-26bc3e27df2e")
 	)
 	(wire
 		(pts
@@ -3064,8 +3074,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x22_Socket")
-		(at 57.15 48.26 0)
-		(mirror x)
+		(at 57.15 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3074,8 +3083,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "050bc58f-9b03-447d-874e-1308988867cb")
-		(property "Reference" "J11"
-			(at 34.29 16.51 0)
+		(property "Reference" "J7"
+			(at 34.29 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3087,7 +3096,7 @@
 			)
 		)
 		(property "Value" "Conn_01x22_Female"
-			(at 38.735 16.51 0)
+			(at 38.735 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3099,7 +3108,7 @@
 			)
 		)
 		(property "Footprint" "Molex:Molex_501951-2230_1x22-1MP_P0.50mm_Vertical_RPi-CSI"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3110,7 +3119,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/501/501951/5019512230_sd.pdf"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3121,7 +3130,7 @@
 			)
 		)
 		(property "Description" "CONN FPC 22P 0.5mm vertical top entry, flip lock, SMD (Easy-On 501951)"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3132,7 +3141,7 @@
 			)
 		)
 		(property "Manufacturer" "Molex"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3143,7 +3152,7 @@
 			)
 		)
 		(property "MPN" "501951-2230"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3154,7 +3163,7 @@
 			)
 		)
 		(property "Mouser PN" "538-501951-2230"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3165,7 +3174,7 @@
 			)
 		)
 		(property "Mouser" "https://mou.sr/4yP59iO"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3176,7 +3185,7 @@
 			)
 		)
 		(property "LCSC Part #" "C6819364"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3187,7 +3196,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C6819364.html"
-			(at 57.15 45.72 0)
+			(at 57.15 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3266,7 +3275,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "J11")
+					(reference "J7")
 					(unit 1)
 				)
 			)
@@ -3283,7 +3292,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "209e112d-142a-4cea-b658-6f0f6567db06")
-		(property "Reference" "C44"
+		(property "Reference" "C8"
 			(at 80.01 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3413,7 +3422,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "C44")
+					(reference "C8")
 					(unit 1)
 				)
 			)
@@ -3430,7 +3439,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4417ff81-9e93-409b-9269-7065e60963ef")
-		(property "Reference" "R5"
+		(property "Reference" "R7"
 			(at 21.59 74.93 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3558,7 +3567,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "R5")
+					(reference "R7")
 					(unit 1)
 				)
 			)
@@ -3575,7 +3584,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "8378dd73-6e32-4f4b-acad-7207078c6649")
-		(property "Reference" "#PWR0202"
+		(property "Reference" "#PWR018"
 			(at 43.18 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3635,7 +3644,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "#PWR0202")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -3643,8 +3652,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x22_Socket")
-		(at 92.71 48.26 0)
-		(mirror x)
+		(at 92.71 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -3653,8 +3661,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9cf44f5f-5095-47e5-bfbf-679f243583e6")
-		(property "Reference" "J5"
-			(at 69.85 16.51 0)
+		(property "Reference" "J8"
+			(at 69.85 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3666,7 +3674,7 @@
 			)
 		)
 		(property "Value" "Conn_01x22_Female"
-			(at 74.295 16.51 0)
+			(at 74.295 77.47 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3678,7 +3686,7 @@
 			)
 		)
 		(property "Footprint" "Molex:Molex_501951-2230_1x22-1MP_P0.50mm_Vertical_RPi-CSI"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3689,7 +3697,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/501/501951/5019512230_sd.pdf"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3700,7 +3708,7 @@
 			)
 		)
 		(property "Description" "CONN FPC 22P 0.5mm vertical top entry, flip lock, SMD (Easy-On 501951)"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3711,7 +3719,7 @@
 			)
 		)
 		(property "Manufacturer" "Molex"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3722,7 +3730,7 @@
 			)
 		)
 		(property "MPN" "501951-2230"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3733,7 +3741,7 @@
 			)
 		)
 		(property "Mouser PN" "538-501951-2230"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3744,7 +3752,7 @@
 			)
 		)
 		(property "Mouser" "https://mou.sr/4yP59iO"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3755,7 +3763,7 @@
 			)
 		)
 		(property "LCSC Part #" "C6819364"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3766,7 +3774,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C6819364.html"
-			(at 92.71 45.72 0)
+			(at 92.71 48.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -3845,7 +3853,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "J5")
+					(reference "J8")
 					(unit 1)
 				)
 			)
@@ -3862,7 +3870,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9d2be5b6-a8d6-4158-b485-8e555821c246")
-		(property "Reference" "#PWR0158"
+		(property "Reference" "#PWR019"
 			(at 49.53 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -3922,7 +3930,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "#PWR0158")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -3939,7 +3947,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9de405f2-0ce7-41c4-8865-38041d5323ea")
-		(property "Reference" "R4"
+		(property "Reference" "R6"
 			(at 21.59 64.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4067,7 +4075,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "R4")
+					(reference "R6")
 					(unit 1)
 				)
 			)
@@ -4084,7 +4092,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c7e64604-91e8-444f-852f-4f1e3f65f3e7")
-		(property "Reference" "C45"
+		(property "Reference" "C7"
 			(at 44.45 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4214,7 +4222,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "C45")
+					(reference "C7")
 					(unit 1)
 				)
 			)
@@ -4231,7 +4239,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d910327b-93c2-44d0-ab35-5bd98b17374f")
-		(property "Reference" "#PWR0134"
+		(property "Reference" "#PWR021"
 			(at 85.09 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -4291,7 +4299,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "#PWR0134")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -4308,7 +4316,7 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "f6c3ee64-1f86-4786-8e52-761426b5c496")
-		(property "Reference" "#PWR0201"
+		(property "Reference" "#PWR020"
 			(at 78.74 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -4368,7 +4376,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/28412147-b627-4d0b-9e7e-b42a3a6555a0"
-					(reference "#PWR0201")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)

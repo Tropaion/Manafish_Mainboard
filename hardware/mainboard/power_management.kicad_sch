@@ -1036,6 +1036,207 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Device:LED"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LED"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Light emitting diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "LED diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "LED* LED_SMD:* LED_THT:*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "LED_0_1"
+				(polyline
+					(pts
+						(xy -3.048 -0.762) (xy -4.572 -2.286) (xy -3.81 -2.286) (xy -4.572 -2.286) (xy -4.572 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.778 -0.762) (xy -3.302 -2.286) (xy -2.54 -2.286) (xy -3.302 -2.286) (xy -3.302 -1.524)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 0) (xy 1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "LED_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Device:L_Small"
 			(pin_numbers
 				(hide yes)
@@ -4191,7 +4392,7 @@
 	)
 	(text "IC15: magnet board (J12, root sheet)\nswitches +5V. CT 10 nF: 18 ms rise."
 		(exclude_from_sim no)
-		(at 240.284 150.114 0)
+		(at 232.664 150.114 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4278,10 +4479,16 @@
 		(uuid "01689e07-795d-4a39-98f3-c9972dfb01ce")
 	)
 	(junction
-		(at 201.93 138.43)
+		(at 195.58 138.43)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "05e19999-3339-4693-971e-a420f3d1ae0b")
+	)
+	(junction
+		(at 271.78 115.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "09496524-a740-4005-904b-519aa3b3abb9")
 	)
 	(junction
 		(at 25.4 43.18)
@@ -4302,7 +4509,7 @@
 		(uuid "16dec9f6-dfea-4bd5-a2ad-bf0915509f0d")
 	)
 	(junction
-		(at 243.84 115.57)
+		(at 236.22 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "1cb6b176-c143-4bda-bad7-447b153eafd0")
@@ -4332,13 +4539,13 @@
 		(uuid "26cd2ff7-f7d3-4441-916b-03fa6b55e201")
 	)
 	(junction
-		(at 180.34 115.57)
+		(at 175.26 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "30cfa01b-27ef-49c8-86de-c9fcb090089e")
 	)
 	(junction
-		(at 226.06 123.19)
+		(at 219.71 123.19)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "320c961c-b851-4cad-a5be-d33d1b9f6a64")
@@ -4458,7 +4665,7 @@
 		(uuid "77e6f301-a108-4c41-b72a-40616118e672")
 	)
 	(junction
-		(at 226.06 115.57)
+		(at 219.71 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7bbd49fe-4964-4860-8ec8-8cb21f59c3a5")
@@ -4482,7 +4689,7 @@
 		(uuid "82f56417-9b12-45e5-8224-a1c0c14af76b")
 	)
 	(junction
-		(at 243.84 118.11)
+		(at 236.22 118.11)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "84449c2f-fdca-4b76-9f1d-671d73f16361")
@@ -4590,13 +4797,13 @@
 		(uuid "ad3535e4-fa4f-4e87-bcfc-6421c0886666")
 	)
 	(junction
-		(at 170.18 115.57)
+		(at 167.64 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ade82128-2074-468f-b917-e7bed98a8f0e")
 	)
 	(junction
-		(at 187.96 115.57)
+		(at 181.61 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "ae19e29f-8e37-451d-a041-9ea857777b3e")
@@ -4608,7 +4815,7 @@
 		(uuid "ae713866-eb8b-4d29-86ac-c239113e410e")
 	)
 	(junction
-		(at 237.49 115.57)
+		(at 231.14 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b75266ff-9695-446a-a001-9591720dccc4")
@@ -4704,7 +4911,7 @@
 		(uuid "ed8f6782-869b-4d26-a27a-b934f8c57324")
 	)
 	(junction
-		(at 232.41 115.57)
+		(at 226.06 115.57)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f1eb8f1f-61ad-4249-9327-6b5625b198e6")
@@ -4859,7 +5066,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 135.89) (xy 201.93 138.43)
+			(xy 195.58 135.89) (xy 195.58 138.43)
 		)
 		(stroke
 			(width 0)
@@ -4889,7 +5096,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 113.03) (xy 226.06 115.57)
+			(xy 219.71 113.03) (xy 219.71 115.57)
 		)
 		(stroke
 			(width 0)
@@ -4909,7 +5116,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 115.57) (xy 180.34 115.57)
+			(xy 167.64 115.57) (xy 175.26 115.57)
 		)
 		(stroke
 			(width 0)
@@ -4939,7 +5146,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 121.92) (xy 226.06 123.19)
+			(xy 219.71 121.92) (xy 219.71 123.19)
 		)
 		(stroke
 			(width 0)
@@ -5089,7 +5296,7 @@
 	)
 	(wire
 		(pts
-			(xy 191.77 125.73) (xy 187.96 125.73)
+			(xy 185.42 125.73) (xy 181.61 125.73)
 		)
 		(stroke
 			(width 0)
@@ -5139,7 +5346,7 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 115.57) (xy 180.34 118.11)
+			(xy 175.26 115.57) (xy 175.26 118.11)
 		)
 		(stroke
 			(width 0)
@@ -5209,7 +5416,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 125.73) (xy 214.63 125.73)
+			(xy 205.74 125.73) (xy 208.28 125.73)
 		)
 		(stroke
 			(width 0)
@@ -5229,7 +5436,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 115.57) (xy 191.77 115.57)
+			(xy 181.61 115.57) (xy 185.42 115.57)
 		)
 		(stroke
 			(width 0)
@@ -5269,7 +5476,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 123.19) (xy 226.06 123.19)
+			(xy 205.74 123.19) (xy 219.71 123.19)
 		)
 		(stroke
 			(width 0)
@@ -5589,7 +5796,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 120.65) (xy 267.97 120.65)
+			(xy 261.62 120.65) (xy 260.35 120.65)
 		)
 		(stroke
 			(width 0)
@@ -5619,7 +5826,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 115.57) (xy 243.84 115.57)
+			(xy 205.74 115.57) (xy 236.22 115.57)
 		)
 		(stroke
 			(width 0)
@@ -5659,7 +5866,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 118.11) (xy 243.84 115.57)
+			(xy 236.22 118.11) (xy 236.22 115.57)
 		)
 		(stroke
 			(width 0)
@@ -5809,6 +6016,16 @@
 	)
 	(wire
 		(pts
+			(xy 271.78 127) (xy 271.78 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "718f330a-9ace-45cf-a109-7dc589d87985")
+	)
+	(wire
+		(pts
 			(xy 25.4 78.74) (xy 25.4 80.01)
 		)
 		(stroke
@@ -5829,7 +6046,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 123.19) (xy 170.18 140.97)
+			(xy 167.64 123.19) (xy 167.64 140.97)
 		)
 		(stroke
 			(width 0)
@@ -5889,7 +6106,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 120.65) (xy 247.65 120.65)
+			(xy 238.76 120.65) (xy 240.03 120.65)
 		)
 		(stroke
 			(width 0)
@@ -5939,7 +6156,7 @@
 	)
 	(wire
 		(pts
-			(xy 270.51 140.97) (xy 270.51 120.65)
+			(xy 261.62 140.97) (xy 261.62 120.65)
 		)
 		(stroke
 			(width 0)
@@ -5969,7 +6186,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 129.54) (xy 226.06 140.97)
+			(xy 219.71 129.54) (xy 219.71 140.97)
 		)
 		(stroke
 			(width 0)
@@ -5989,7 +6206,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 129.54) (xy 243.84 140.97)
+			(xy 236.22 129.54) (xy 236.22 140.97)
 		)
 		(stroke
 			(width 0)
@@ -5999,7 +6216,7 @@
 	)
 	(wire
 		(pts
-			(xy 212.09 120.65) (xy 222.25 120.65)
+			(xy 205.74 120.65) (xy 215.9 120.65)
 		)
 		(stroke
 			(width 0)
@@ -6059,7 +6276,7 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 115.57) (xy 187.96 118.11)
+			(xy 181.61 115.57) (xy 181.61 118.11)
 		)
 		(stroke
 			(width 0)
@@ -6099,7 +6316,7 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 118.11) (xy 275.59 118.11)
+			(xy 260.35 118.11) (xy 265.43 118.11)
 		)
 		(stroke
 			(width 0)
@@ -6149,7 +6366,7 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 135.89) (xy 199.39 138.43)
+			(xy 193.04 135.89) (xy 193.04 138.43)
 		)
 		(stroke
 			(width 0)
@@ -6176,6 +6393,16 @@
 			(type default)
 		)
 		(uuid "8f03671e-dec4-4fc0-8f7a-c088df073300")
+	)
+	(wire
+		(pts
+			(xy 271.78 115.57) (xy 279.4 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f1c97e4-fbcd-4edc-9cca-c50d4fe09042")
 	)
 	(wire
 		(pts
@@ -6259,7 +6486,7 @@
 	)
 	(wire
 		(pts
-			(xy 246.38 113.03) (xy 246.38 120.65)
+			(xy 238.76 113.03) (xy 238.76 120.65)
 		)
 		(stroke
 			(width 0)
@@ -6299,7 +6526,7 @@
 	)
 	(wire
 		(pts
-			(xy 275.59 128.27) (xy 275.59 140.97)
+			(xy 265.43 128.27) (xy 265.43 140.97)
 		)
 		(stroke
 			(width 0)
@@ -6309,7 +6536,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 138.43) (xy 201.93 140.97)
+			(xy 195.58 138.43) (xy 195.58 140.97)
 		)
 		(stroke
 			(width 0)
@@ -6529,7 +6756,7 @@
 	)
 	(wire
 		(pts
-			(xy 160.02 115.57) (xy 170.18 115.57)
+			(xy 160.02 115.57) (xy 167.64 115.57)
 		)
 		(stroke
 			(width 0)
@@ -6559,7 +6786,17 @@
 	)
 	(wire
 		(pts
-			(xy 187.96 125.73) (xy 187.96 123.19)
+			(xy 271.78 115.57) (xy 271.78 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ad223d8f-f507-4820-91a4-6fdcdd20c3ed")
+	)
+	(wire
+		(pts
+			(xy 181.61 125.73) (xy 181.61 123.19)
 		)
 		(stroke
 			(width 0)
@@ -6629,7 +6866,7 @@
 	)
 	(wire
 		(pts
-			(xy 267.97 115.57) (xy 278.13 115.57)
+			(xy 260.35 115.57) (xy 271.78 115.57)
 		)
 		(stroke
 			(width 0)
@@ -6709,7 +6946,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 124.46) (xy 243.84 118.11)
+			(xy 236.22 124.46) (xy 236.22 118.11)
 		)
 		(stroke
 			(width 0)
@@ -6729,13 +6966,23 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 115.57) (xy 187.96 115.57)
+			(xy 175.26 115.57) (xy 181.61 115.57)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "bf08091c-e198-4943-b62e-34c09877f3ee")
+	)
+	(wire
+		(pts
+			(xy 271.78 138.43) (xy 271.78 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bf0a4267-a45f-4f63-b38e-7194ba6ccee4")
 	)
 	(wire
 		(pts
@@ -6879,7 +7126,7 @@
 	)
 	(wire
 		(pts
-			(xy 275.59 118.11) (xy 275.59 123.19)
+			(xy 265.43 118.11) (xy 265.43 123.19)
 		)
 		(stroke
 			(width 0)
@@ -6949,7 +7196,7 @@
 	)
 	(wire
 		(pts
-			(xy 222.25 125.73) (xy 222.25 120.65)
+			(xy 215.9 125.73) (xy 215.9 120.65)
 		)
 		(stroke
 			(width 0)
@@ -6999,7 +7246,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 118.11) (xy 247.65 118.11)
+			(xy 236.22 118.11) (xy 240.03 118.11)
 		)
 		(stroke
 			(width 0)
@@ -7019,7 +7266,7 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 140.97) (xy 180.34 125.73)
+			(xy 175.26 140.97) (xy 175.26 125.73)
 		)
 		(stroke
 			(width 0)
@@ -7029,7 +7276,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 129.54) (xy 237.49 140.97)
+			(xy 231.14 129.54) (xy 231.14 140.97)
 		)
 		(stroke
 			(width 0)
@@ -7069,7 +7316,7 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 129.54) (xy 232.41 140.97)
+			(xy 226.06 129.54) (xy 226.06 140.97)
 		)
 		(stroke
 			(width 0)
@@ -7099,7 +7346,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 123.19) (xy 226.06 124.46)
+			(xy 219.71 123.19) (xy 219.71 124.46)
 		)
 		(stroke
 			(width 0)
@@ -7109,7 +7356,7 @@
 	)
 	(wire
 		(pts
-			(xy 170.18 115.57) (xy 170.18 118.11)
+			(xy 167.64 115.57) (xy 167.64 118.11)
 		)
 		(stroke
 			(width 0)
@@ -7129,7 +7376,7 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 115.57) (xy 247.65 115.57)
+			(xy 236.22 115.57) (xy 240.03 115.57)
 		)
 		(stroke
 			(width 0)
@@ -7179,7 +7426,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 138.43) (xy 199.39 138.43)
+			(xy 195.58 138.43) (xy 193.04 138.43)
 		)
 		(stroke
 			(width 0)
@@ -7189,7 +7436,7 @@
 	)
 	(wire
 		(pts
-			(xy 219.71 125.73) (xy 222.25 125.73)
+			(xy 213.36 125.73) (xy 215.9 125.73)
 		)
 		(stroke
 			(width 0)
@@ -7289,7 +7536,7 @@
 	)
 	(wire
 		(pts
-			(xy 226.06 116.84) (xy 226.06 115.57)
+			(xy 219.71 116.84) (xy 219.71 115.57)
 		)
 		(stroke
 			(width 0)
@@ -7319,7 +7566,7 @@
 	)
 	(wire
 		(pts
-			(xy 237.49 124.46) (xy 237.49 115.57)
+			(xy 231.14 124.46) (xy 231.14 115.57)
 		)
 		(stroke
 			(width 0)
@@ -7399,7 +7646,7 @@
 	)
 	(wire
 		(pts
-			(xy 232.41 124.46) (xy 232.41 115.57)
+			(xy 226.06 124.46) (xy 226.06 115.57)
 		)
 		(stroke
 			(width 0)
@@ -7600,7 +7847,7 @@
 	)
 	(hierarchical_label "MAG_ON"
 		(shape input)
-		(at 246.38 113.03 90)
+		(at 238.76 113.03 90)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -7622,7 +7869,7 @@
 	)
 	(hierarchical_label "+5V"
 		(shape output)
-		(at 278.13 115.57 0)
+		(at 279.4 115.57 0)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -7688,7 +7935,7 @@
 	)
 	(hierarchical_label "+5V_AON"
 		(shape output)
-		(at 226.06 113.03 90)
+		(at 219.71 113.03 90)
 		(effects
 			(font
 				(size 1.016 1.016)
@@ -7709,7 +7956,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "01343cee-b453-4165-b0cd-e67acdec8a44")
-		(property "Reference" "R27"
+		(property "Reference" "R28"
 			(at 111.76 161.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7837,7 +8084,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "R27")
+					(reference "R28")
 					(unit 1)
 				)
 			)
@@ -7855,7 +8102,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "043aed48-2a75-4cea-a068-249a034c5ac5")
-		(property "Reference" "Q1"
+		(property "Reference" "Q2"
 			(at 31.75 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8007,7 +8254,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "Q1")
+					(reference "Q2")
 					(unit 1)
 				)
 			)
@@ -8024,7 +8271,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0443ae54-435c-4fb1-a446-f6baa0ec1f73")
-		(property "Reference" "#PWR016"
+		(property "Reference" "#PWR065"
 			(at 20.32 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8084,7 +8331,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR016")
+					(reference "#PWR065")
 					(unit 1)
 				)
 			)
@@ -8092,7 +8339,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 237.49 127 0)
+		(at 231.14 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8101,8 +8348,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "055b4c11-b97a-4dd8-941f-94e797825dd1")
-		(property "Reference" "C36"
-			(at 239.014 125.73 90)
+		(property "Reference" "C40"
+			(at 232.664 125.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8113,7 +8360,7 @@
 			)
 		)
 		(property "Value" "47uF 10V"
-			(at 239.522 137.668 90)
+			(at 233.172 137.668 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8124,7 +8371,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 237.49 127 0)
+			(at 231.14 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8135,7 +8382,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM32ER71A476KE15-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 237.49 127 0)
+			(at 231.14 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8146,7 +8393,7 @@
 			)
 		)
 		(property "Description" "CAP CER 47uF 10V X7R 10% 1210"
-			(at 237.49 137.16 0)
+			(at 231.14 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8157,7 +8404,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 237.49 127 0)
+			(at 231.14 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8168,7 +8415,7 @@
 			)
 		)
 		(property "MPN" "GRM32ER71A476KE15L"
-			(at 237.49 127 0)
+			(at 231.14 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8179,7 +8426,7 @@
 			)
 		)
 		(property "Mouser PN" "81-GRM32ER71A476KE5L"
-			(at 237.49 127 0)
+			(at 231.14 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8190,7 +8437,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/81-GRM32ER71A476KE5L"
-			(at 237.49 127 0)
+			(at 231.14 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8201,7 +8448,7 @@
 			)
 		)
 		(property "LCSC Part #" "C84494"
-			(at 237.49 127 0)
+			(at 231.14 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8212,7 +8459,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C84494.html"
-			(at 237.49 127 0)
+			(at 231.14 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8231,7 +8478,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C36")
+					(reference "C40")
 					(unit 1)
 				)
 			)
@@ -8248,7 +8495,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "059edb89-b864-4ea1-8f8b-d1d15245c9f1")
-		(property "Reference" "#PWR011"
+		(property "Reference" "#PWR074"
 			(at 143.51 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -8308,7 +8555,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR011")
+					(reference "#PWR074")
 					(unit 1)
 				)
 			)
@@ -8316,7 +8563,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 232.41 140.97 0)
+		(at 226.06 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8325,8 +8572,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "071a41fe-b85f-4865-8b8c-2e1470c9771c")
-		(property "Reference" "#PWR021"
-			(at 232.41 147.32 0)
+		(property "Reference" "#PWR059"
+			(at 226.06 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8337,7 +8584,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 232.537 145.3642 0)
+			(at 226.187 145.3642 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8347,7 +8594,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 232.41 140.97 0)
+			(at 226.06 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8358,7 +8605,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 232.41 140.97 0)
+			(at 226.06 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8369,7 +8616,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 232.41 140.97 0)
+			(at 226.06 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8385,7 +8632,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR021")
+					(reference "#PWR059")
 					(unit 1)
 				)
 			)
@@ -8393,7 +8640,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 243.84 127 0)
+		(at 236.22 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8402,8 +8649,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "09e94e83-9a89-4ae8-9b02-263ba75a0840")
-		(property "Reference" "C47"
-			(at 245.618 125.73 90)
+		(property "Reference" "C41"
+			(at 237.998 125.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8414,7 +8661,7 @@
 			)
 		)
 		(property "Value" "10uF"
-			(at 245.618 133.35 90)
+			(at 237.998 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8425,7 +8672,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
-			(at 243.84 127 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8436,7 +8683,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.samsungsem.com/mlcc/CL21A106KAYNNN.do"
-			(at 243.84 127 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8447,7 +8694,7 @@
 			)
 		)
 		(property "Description" "CAP CER 10uF 25V X5R 10% 0805"
-			(at 243.84 137.16 0)
+			(at 236.22 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8458,7 +8705,7 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
-			(at 243.84 127 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8469,7 +8716,7 @@
 			)
 		)
 		(property "MPN" "CL21A106KAYNNNE"
-			(at 243.84 127 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8480,7 +8727,7 @@
 			)
 		)
 		(property "Mouser PN" "187-CL21A106KAYNNNE"
-			(at 243.84 127 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8491,7 +8738,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/187-CL21A106KAYNNNE"
-			(at 243.84 127 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8502,7 +8749,7 @@
 			)
 		)
 		(property "LCSC Part #" "C15850"
-			(at 243.84 127 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8513,7 +8760,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C15850.html"
-			(at 243.84 127 0)
+			(at 236.22 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8532,7 +8779,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C47")
+					(reference "C41")
 					(unit 1)
 				)
 			)
@@ -8550,7 +8797,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "0a388900-81d6-4f71-abf4-a20bd08d80c9")
-		(property "Reference" "R26"
+		(property "Reference" "R27"
 			(at 101.6 151.13 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8678,7 +8925,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "R26")
+					(reference "R27")
 					(unit 1)
 				)
 			)
@@ -8696,7 +8943,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "12bdd9e8-ce79-4964-9114-6a60988a0e63")
-		(property "Reference" "R1"
+		(property "Reference" "R25"
 			(at 22.86 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8835,7 +9082,111 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "R1")
+					(reference "R25")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 271.78 123.19 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1a78bfc0-33c1-4698-ac56-22f38a813dec")
+		(property "Reference" "R22"
+			(at 274.32 119.3799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k 1%"
+			(at 274.32 121.9199 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
+			(at 270.002 123.19 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 271.78 123.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C11702"
+			(at 274.32 124.4599 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Basic Part" "Y"
+			(at 274.32 126.9999 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "81b37c9f-50fc-4c46-95f5-144dcb0e45a3")
+		)
+		(pin "2"
+			(uuid "7eac0dee-7c06-4dc0-9664-589063ca0991")
+		)
+		(instances
+			(project "manafish"
+				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
+					(reference "R22")
 					(unit 1)
 				)
 			)
@@ -8843,7 +9194,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 170.18 120.65 0)
+		(at 167.64 120.65 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -8853,8 +9204,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "1d49e434-c488-42b1-a562-9feeeb605ab0")
-		(property "Reference" "C33"
-			(at 164.592 126.238 90)
+		(property "Reference" "C36"
+			(at 162.052 126.238 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8865,7 +9216,7 @@
 			)
 		)
 		(property "Value" "10uF 50V"
-			(at 167.132 126.238 90)
+			(at 164.592 126.238 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8876,7 +9227,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 170.18 120.65 0)
+			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8887,7 +9238,7 @@
 			)
 		)
 		(property "Datasheet" "https://product.tdk.com/en/search/capacitor/ceramic/mlcc/info?part_no=C3225X7R1H106K250AC"
-			(at 170.18 120.65 0)
+			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8898,7 +9249,7 @@
 			)
 		)
 		(property "Description" "CAP CER 10uF 50V X7R 10% 1210"
-			(at 170.18 130.81 0)
+			(at 167.64 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8909,7 +9260,7 @@
 			)
 		)
 		(property "Manufacturer" "TDK"
-			(at 170.18 120.65 0)
+			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8920,7 +9271,7 @@
 			)
 		)
 		(property "MPN" "C3225X7R1H106K250AC"
-			(at 170.18 120.65 0)
+			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8931,7 +9282,7 @@
 			)
 		)
 		(property "Mouser PN" "810-C3225X7R1H106250"
-			(at 170.18 120.65 0)
+			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8942,7 +9293,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/810-C3225X7R1H106250"
-			(at 170.18 120.65 0)
+			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8953,7 +9304,7 @@
 			)
 		)
 		(property "LCSC Part #" "C432929"
-			(at 170.18 120.65 0)
+			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8964,7 +9315,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C432929.html"
-			(at 170.18 120.65 0)
+			(at 167.64 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8983,7 +9334,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C33")
+					(reference "C36")
 					(unit 1)
 				)
 			)
@@ -8991,7 +9342,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 201.93 140.97 0)
+		(at 195.58 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9000,8 +9351,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "21841f57-0788-46d5-853e-c503f63310bd")
-		(property "Reference" "#PWR017"
-			(at 201.93 147.32 0)
+		(property "Reference" "#PWR057"
+			(at 195.58 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9012,7 +9363,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 202.057 145.3642 0)
+			(at 195.707 145.3642 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9022,7 +9373,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 201.93 140.97 0)
+			(at 195.58 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9033,7 +9384,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 201.93 140.97 0)
+			(at 195.58 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9044,7 +9395,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 201.93 140.97 0)
+			(at 195.58 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9060,7 +9411,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR017")
+					(reference "#PWR057")
 					(unit 1)
 				)
 			)
@@ -9077,7 +9428,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "28e09a5c-2b9e-4088-9bca-1c4631454788")
-		(property "Reference" "IC8"
+		(property "Reference" "IC14"
 			(at 59.944 165.354 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9299,7 +9650,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "IC8")
+					(reference "IC14")
 					(unit 1)
 				)
 			)
@@ -9316,7 +9667,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3593b8d9-51dc-44c2-8cec-3118f4045a02")
-		(property "Reference" "#PWR013"
+		(property "Reference" "#PWR070"
 			(at 91.44 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -9376,7 +9727,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR013")
+					(reference "#PWR070")
 					(unit 1)
 				)
 			)
@@ -9393,7 +9744,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "3cd907e7-5b50-4c3c-8110-c38b1929ccda")
-		(property "Reference" "C37"
+		(property "Reference" "C34"
 			(at 82.296 110.49 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9521,7 +9872,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C37")
+					(reference "C34")
 					(unit 1)
 				)
 			)
@@ -9539,7 +9890,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "40395e90-fc05-403f-9dcb-6e9eda554520")
-		(property "Reference" "#FLG01"
+		(property "Reference" "#FLG04"
 			(at 143.51 113.665 0)
 			(hide yes)
 			(show_name no)
@@ -9599,7 +9950,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#FLG01")
+					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -9685,7 +10036,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 226.06 127 0)
+		(at 219.71 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9695,7 +10046,7 @@
 		(dnp no)
 		(uuid "42807412-aa2a-4bb7-a229-283b84ce3e37")
 		(property "Reference" "R24"
-			(at 224.282 128.524 90)
+			(at 217.932 128.524 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9706,7 +10057,7 @@
 			)
 		)
 		(property "Value" "2.43kR"
-			(at 228.092 130.556 90)
+			(at 221.742 130.556 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9717,7 +10068,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9728,7 +10079,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.arrow.com/en/products/rt0603dre072k43l/yageo"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9739,7 +10090,7 @@
 			)
 		)
 		(property "Description" "RES 2.43k 0.5% 1/10W 50ppm thin film 0603 (IC9 FB, 5.115 V nominal)"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9750,7 +10101,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9761,7 +10112,7 @@
 			)
 		)
 		(property "MPN" "RT0603DRE072K43L"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9772,7 +10123,7 @@
 			)
 		)
 		(property "Mouser PN" "603-RT0603DRE072K43L"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9783,7 +10134,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/603-RT0603DRE072K43L"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9794,7 +10145,7 @@
 			)
 		)
 		(property "LCSC Part #" "C861298"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9805,7 +10156,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C861298.html"
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9816,7 +10167,7 @@
 			)
 		)
 		(property "Note" "0.5% (or better). With R25 also 0.5% the +5V stays within 5.00-5.23 V; with R25 at 1% (C25804) about 4.98-5.25 V. Mouser PN follows the Yageo 603- pattern; confirm in the cart."
-			(at 226.06 127 0)
+			(at 219.71 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9853,7 +10204,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "44efb57b-7129-4cc0-8b2a-e417cde09dab")
-		(property "Reference" "C20"
+		(property "Reference" "C30"
 			(at 215.9 39.7509 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9864,7 +10215,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470uF 35V"
+		(property "Value" "470uF 50V"
 			(at 215.9 42.2909 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9897,7 +10248,7 @@
 				)
 			)
 		)
-		(property "Description" "CAP ALU 470uF 35V 20% 10x16mm P5.0 low-ESR 2.0A 105C 10000h"
+		(property "Description" "CAP ALU 470uF 50V 20% 10x25mm P5.0 low-ESR 2.42A 105C 10000h"
 			(at 212.09 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -9919,7 +10270,7 @@
 				)
 			)
 		)
-		(property "MPN" "UHW1V471MPD"
+		(property "MPN" "UHW1H471MPD"
 			(at 212.09 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -9952,7 +10303,7 @@
 				)
 			)
 		)
-		(property "LCSC Part #" "C136284"
+		(property "LCSC Part #" "C5118819"
 			(at 212.09 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -9963,7 +10314,7 @@
 				)
 			)
 		)
-		(property "LCSC" "https://www.lcsc.com/product-detail/C136284.html"
+		(property "LCSC" "https://www.lcsc.com/product-detail/C5118819.html?s_z=n_q_UHW1H471MPD"
 			(at 212.09 41.91 0)
 			(hide yes)
 			(show_name no)
@@ -9983,7 +10334,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C20")
+					(reference "C30")
 					(unit 1)
 				)
 			)
@@ -10001,7 +10352,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "4baeeeff-7c20-40fc-aa6d-8da7e90723e5")
-		(property "Reference" "D3"
+		(property "Reference" "D4"
 			(at 34.29 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10167,7 +10518,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "D3")
+					(reference "D4")
 					(unit 1)
 				)
 			)
@@ -10185,7 +10536,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4cdda01c-1ab3-43f7-ba4c-c3c0fe5d030c")
-		(property "Reference" "C32"
+		(property "Reference" "C48"
 			(at 104.14 177.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10315,7 +10666,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C32")
+					(reference "C48")
 					(unit 1)
 				)
 			)
@@ -10333,7 +10684,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "4e0b4ea7-76ef-482b-9f46-d8dc7e4e63cb")
-		(property "Reference" "C34"
+		(property "Reference" "C35"
 			(at 154.432 126.238 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10463,7 +10814,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C34")
+					(reference "C35")
 					(unit 1)
 				)
 			)
@@ -10559,7 +10910,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "5229be6a-4990-48cf-ba89-fe6407f365e2")
-		(property "Reference" "D2"
+		(property "Reference" "D3"
 			(at 34.29 17.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10723,7 +11074,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "D2")
+					(reference "D3")
 					(unit 1)
 				)
 			)
@@ -10740,7 +11091,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "571d4577-a23b-4171-aef6-ae7ffb7b4d79")
-		(property "Reference" "#PWR019"
+		(property "Reference" "#PWR054"
 			(at 160.02 147.32 0)
 			(hide yes)
 			(show_name no)
@@ -10800,7 +11151,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR019")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -10808,7 +11159,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 180.34 121.92 0)
+		(at 175.26 121.92 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10817,8 +11168,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5cd15933-1548-40fc-9a82-d22045de2ff8")
-		(property "Reference" "C39"
-			(at 174.244 126.238 90)
+		(property "Reference" "C37"
+			(at 169.164 126.238 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10829,7 +11180,7 @@
 			)
 		)
 		(property "Value" "47uF 35V"
-			(at 176.53 126.238 90)
+			(at 171.45 126.238 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10840,7 +11191,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:CP_Elec_6.3x5.8"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10851,7 +11202,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.mouser.com/ds/2/315/EEH-ZA_DataSheet.pdf-203159.pdf"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10862,7 +11213,7 @@
 			)
 		)
 		(property "Description" "CAP ALU POLY HYBRID 47uF 35V 20% 6.3x5.8 60mR; VSYS hot-plug damping (LTC4162 DS p.33) and TPSM53604 input bulk"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10873,7 +11224,7 @@
 			)
 		)
 		(property "Manufacturer" "Panasonic"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10884,7 +11235,7 @@
 			)
 		)
 		(property "MPN" "EEH-ZA1V470P"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10895,7 +11246,7 @@
 			)
 		)
 		(property "Mouser PN" "667-EEH-ZA1V470P"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10906,7 +11257,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/667-EEH-ZA1V470P"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10917,7 +11268,7 @@
 			)
 		)
 		(property "LCSC Part #" "C178639"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10928,7 +11279,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C178639.html"
-			(at 180.34 121.92 0)
+			(at 175.26 121.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10947,7 +11298,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C39")
+					(reference "C37")
 					(unit 1)
 				)
 			)
@@ -10955,7 +11306,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 226.06 119.38 0)
+		(at 219.71 119.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10964,8 +11315,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "5d1d92d1-9bd9-41c5-b078-f15bc54b8b6a")
-		(property "Reference" "R25"
-			(at 224.282 120.904 90)
+		(property "Reference" "R20"
+			(at 217.932 120.904 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10976,7 +11327,7 @@
 			)
 		)
 		(property "Value" "10kR"
-			(at 228.346 121.666 90)
+			(at 221.996 121.666 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10987,7 +11338,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10998,7 +11349,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/product-detail/C25804.html"
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11009,7 +11360,7 @@
 			)
 		)
 		(property "Description" "RES 10k 1% 1/10W 100ppm thick film 0603 (IC9 FB)"
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11020,7 +11371,7 @@
 			)
 		)
 		(property "Manufacturer" "UNI-ROYAL"
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11031,7 +11382,7 @@
 			)
 		)
 		(property "MPN" "0603WAF1002T5E"
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11042,7 +11393,7 @@
 			)
 		)
 		(property "Mouser PN" ""
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11053,7 +11404,7 @@
 			)
 		)
 		(property "Mouser" ""
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11064,7 +11415,7 @@
 			)
 		)
 		(property "LCSC Part #" "C25804"
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11075,7 +11426,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C25804.html"
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11086,7 +11437,7 @@
 			)
 		)
 		(property "Note" "JLCPCB Basic 1% part (2026-11-12). With R24 at 0.5% the +5V worst case widens from 5.00-5.23 V to about 4.98-5.25 V, at the CM5 5.25 V max before temperature drift; a 0.5% part (e.g. C706017 RT0603DRE0710KL) restores the margin."
-			(at 226.06 119.38 0)
+			(at 219.71 119.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11105,7 +11456,122 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "R25")
+					(reference "R20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:LED")
+		(at 271.78 134.62 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "5fca629e-06e1-41a3-b2b4-5e766461e946")
+		(property "Reference" "D8"
+			(at 275.59 132.3974 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "LED Red"
+			(at 275.59 134.9374 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "LED_SMD:LED_0805_2012Metric"
+			(at 271.78 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 271.78 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Sim.Pins" "1=K 2=A"
+			(at 271.78 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC Part" "C84256"
+			(at 275.59 137.4774 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Basic Part" "Y"
+			(at 275.59 140.0174 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "2"
+			(uuid "a8abfa1e-c401-4ac3-8276-6df039d1e2b6")
+		)
+		(pin "1"
+			(uuid "9fbf51c8-fb4b-4691-a1e4-62720c277736")
+		)
+		(instances
+			(project "manafish"
+				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
+					(reference "D8")
 					(unit 1)
 				)
 			)
@@ -11123,7 +11589,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "619ed2fb-0830-4455-b6b8-1d7a7a479ae0")
-		(property "Reference" "C21"
+		(property "Reference" "C32"
 			(at 130.81 48.26 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11251,7 +11717,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C21")
+					(reference "C32")
 					(unit 1)
 				)
 			)
@@ -11269,7 +11735,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "683e85d3-b0b0-4454-9ac1-0e8089c7e386")
-		(property "Reference" "C24"
+		(property "Reference" "C33"
 			(at 130.81 83.82 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11397,7 +11863,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C24")
+					(reference "C33")
 					(unit 1)
 				)
 			)
@@ -11405,7 +11871,7 @@
 	)
 	(symbol
 		(lib_id "Converter_DCDC:TPSM53604RDA")
-		(at 201.93 123.19 0)
+		(at 195.58 123.19 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11415,8 +11881,8 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "7140a36c-1dd1-482a-bff7-9dc8061bab42")
-		(property "Reference" "IC9"
-			(at 201.93 107.95 0)
+		(property "Reference" "IC13"
+			(at 195.58 107.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11426,7 +11892,7 @@
 			)
 		)
 		(property "Value" "TPSM53604RDA"
-			(at 201.93 110.49 0)
+			(at 195.58 110.49 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11436,7 +11902,7 @@
 			)
 		)
 		(property "Footprint" "Package_DFN_QFN:Texas_B3QFN-14-1EP_5x5.5mm_P0.65mm_ThermalVia"
-			(at 201.93 105.41 0)
+			(at 195.58 105.41 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11448,7 +11914,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpsm53604.pdf"
-			(at 204.47 107.95 0)
+			(at 198.12 107.95 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11459,7 +11925,7 @@
 			)
 		)
 		(property "Description" "36-V, 4A input, stepdown, DC/DC converter, Texas B3QFN-14"
-			(at 201.93 123.19 0)
+			(at 195.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11470,7 +11936,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 201.93 123.19 0)
+			(at 195.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11481,7 +11947,7 @@
 			)
 		)
 		(property "MPN" "TPSM53604RDAR"
-			(at 201.93 123.19 0)
+			(at 195.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11492,7 +11958,7 @@
 			)
 		)
 		(property "Mouser PN" "595-TPSM53604RDAR"
-			(at 201.93 123.19 0)
+			(at 195.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11503,7 +11969,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/595-TPSM53604RDAR"
-			(at 201.93 123.19 0)
+			(at 195.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11514,7 +11980,7 @@
 			)
 		)
 		(property "LCSC Part #" "C2868001"
-			(at 201.93 123.19 0)
+			(at 195.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11525,7 +11991,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C2868001.html"
-			(at 201.93 123.19 0)
+			(at 195.58 123.19 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11583,7 +12049,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "IC9")
+					(reference "IC13")
 					(unit 1)
 				)
 			)
@@ -11591,7 +12057,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 170.18 140.97 0)
+		(at 167.64 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11600,8 +12066,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "72ee735e-52a7-4936-8c20-921c60db8bc5")
-		(property "Reference" "#PWR018"
-			(at 170.18 147.32 0)
+		(property "Reference" "#PWR055"
+			(at 167.64 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11612,7 +12078,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 170.307 145.3642 0)
+			(at 167.767 145.3642 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11622,7 +12088,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 170.18 140.97 0)
+			(at 167.64 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11633,7 +12099,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 170.18 140.97 0)
+			(at 167.64 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11644,7 +12110,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 170.18 140.97 0)
+			(at 167.64 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11660,7 +12126,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR018")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)
@@ -11678,7 +12144,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "74aed419-e871-44c0-859f-0930e4aab33c")
-		(property "Reference" "D5"
+		(property "Reference" "D7"
 			(at 34.29 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11844,7 +12310,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "D5")
+					(reference "D7")
 					(unit 1)
 				)
 			)
@@ -11852,7 +12318,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 275.59 140.97 0)
+		(at 265.43 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11861,8 +12327,8 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "75ddd036-bcf6-43f7-b58e-af0b11245bd8")
-		(property "Reference" "#PWR0168"
-			(at 275.59 147.32 0)
+		(property "Reference" "#PWR063"
+			(at 265.43 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11873,7 +12339,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 275.59 144.78 0)
+			(at 265.43 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11883,7 +12349,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 275.59 140.97 0)
+			(at 265.43 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11894,7 +12360,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 275.59 140.97 0)
+			(at 265.43 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11905,7 +12371,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 275.59 140.97 0)
+			(at 265.43 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11921,7 +12387,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR0168")
+					(reference "#PWR063")
 					(unit 1)
 				)
 			)
@@ -11938,7 +12404,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "767b2c43-b232-4a98-a606-8a85a1834d50")
-		(property "Reference" "#PWR010"
+		(property "Reference" "#PWR069"
 			(at 74.93 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -11998,7 +12464,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR010")
+					(reference "#PWR069")
 					(unit 1)
 				)
 			)
@@ -12016,7 +12482,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "79614b3a-e96a-479c-a891-ccb49394eb9d")
-		(property "Reference" "R21"
+		(property "Reference" "R29"
 			(at 29.21 177.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12146,7 +12612,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "R21")
+					(reference "R29")
 					(unit 1)
 				)
 			)
@@ -12163,7 +12629,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "7d171d10-5653-4987-8455-5a7450d9f292")
-		(property "Reference" "FB6"
+		(property "Reference" "FB3"
 			(at 116.7892 29.21 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12291,7 +12757,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "FB6")
+					(reference "FB3")
 					(unit 1)
 				)
 			)
@@ -12308,7 +12774,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "812ad924-11f3-4104-a4bb-b753e0af2af8")
-		(property "Reference" "#PWR07"
+		(property "Reference" "#PWR050"
 			(at 138.43 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -12368,7 +12834,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR07")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -12385,7 +12851,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "82e712e3-b94d-4694-981d-05d0790cc331")
-		(property "Reference" "Q2"
+		(property "Reference" "Q3"
 			(at 130.302 134.366 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12539,7 +13005,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "Q2")
+					(reference "Q3")
 					(unit 1)
 				)
 			)
@@ -12547,7 +13013,7 @@
 	)
 	(symbol
 		(lib_id "TPS22965:TPS22965DSG")
-		(at 257.81 118.11 0)
+		(at 250.19 118.11 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12556,8 +13022,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "8a923dca-20bf-44cd-95c6-ce6ac0b6c299")
-		(property "Reference" "IC15"
-			(at 250.19 110.236 0)
+		(property "Reference" "IC12"
+			(at 242.57 110.236 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12568,7 +13034,7 @@
 			)
 		)
 		(property "Value" "TPS22965DSGR"
-			(at 250.19 112.776 0)
+			(at 242.57 112.776 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12579,7 +13045,7 @@
 			)
 		)
 		(property "Footprint" "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12590,7 +13056,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps22965.pdf"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12601,7 +13067,7 @@
 			)
 		)
 		(property "Description" "Load switch 5.7V 6A 16mOhm, adjustable rise time, WSON-8 2x2"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12612,7 +13078,7 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12623,7 +13089,7 @@
 			)
 		)
 		(property "MPN" "TPS22965DSGR"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12634,7 +13100,7 @@
 			)
 		)
 		(property "Mouser PN" "595-TPS22965DSGR"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12645,7 +13111,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/595-TPS22965DSGR"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12656,7 +13122,7 @@
 			)
 		)
 		(property "LCSC Part #" "C122837"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12667,7 +13133,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C122837.html"
-			(at 257.81 118.11 0)
+			(at 250.19 118.11 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12707,7 +13173,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "IC15")
+					(reference "IC12")
 					(unit 1)
 				)
 			)
@@ -12725,7 +13191,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "91970ddf-8d46-406b-bc5a-6743b7036ff8")
-		(property "Reference" "D1"
+		(property "Reference" "D5"
 			(at 50.8 53.3399 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12866,7 +13332,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "D1")
+					(reference "D5")
 					(unit 1)
 				)
 			)
@@ -12883,7 +13349,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "96b5410c-9a46-4135-9c32-588d6580533c")
-		(property "Reference" "C40"
+		(property "Reference" "C44"
 			(at 131.318 154.178 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13013,7 +13479,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C40")
+					(reference "C44")
 					(unit 1)
 				)
 			)
@@ -13166,7 +13632,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 232.41 127 0)
+		(at 226.06 127 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -13175,8 +13641,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "98d76278-ac76-4e10-aa96-ba161b324449")
-		(property "Reference" "C35"
-			(at 233.934 125.73 90)
+		(property "Reference" "C39"
+			(at 227.584 125.73 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13187,7 +13653,7 @@
 			)
 		)
 		(property "Value" "47uF 10V"
-			(at 233.934 137.668 90)
+			(at 227.584 137.668 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13198,7 +13664,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
-			(at 232.41 127 0)
+			(at 226.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13209,7 +13675,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM32ER71A476KE15-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 232.41 127 0)
+			(at 226.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13220,7 +13686,7 @@
 			)
 		)
 		(property "Description" "CAP CER 47uF 10V X7R 10% 1210"
-			(at 232.41 137.16 0)
+			(at 226.06 137.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13231,7 +13697,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 232.41 127 0)
+			(at 226.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13242,7 +13708,7 @@
 			)
 		)
 		(property "MPN" "GRM32ER71A476KE15L"
-			(at 232.41 127 0)
+			(at 226.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13253,7 +13719,7 @@
 			)
 		)
 		(property "Mouser PN" "81-GRM32ER71A476KE5L"
-			(at 232.41 127 0)
+			(at 226.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13264,7 +13730,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/81-GRM32ER71A476KE5L"
-			(at 232.41 127 0)
+			(at 226.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13275,7 +13741,7 @@
 			)
 		)
 		(property "LCSC Part #" "C84494"
-			(at 232.41 127 0)
+			(at 226.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13286,7 +13752,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C84494.html"
-			(at 232.41 127 0)
+			(at 226.06 127 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13305,7 +13771,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C35")
+					(reference "C39")
 					(unit 1)
 				)
 			)
@@ -13322,7 +13788,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9a06d469-3f71-47c1-b8c9-d274dfb18525")
-		(property "Reference" "#PWR024"
+		(property "Reference" "#PWR053"
 			(at 95.25 128.27 0)
 			(hide yes)
 			(show_name no)
@@ -13382,7 +13848,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR024")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -13399,7 +13865,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9a6150b4-bbb7-458a-91fa-35e953119e7c")
-		(property "Reference" "FB1"
+		(property "Reference" "FB4"
 			(at 73.6092 64.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13527,7 +13993,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "FB1")
+					(reference "FB4")
 					(unit 1)
 				)
 			)
@@ -13544,7 +14010,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "9ea76335-ccfe-4597-b0b9-232383e4a8dc")
-		(property "Reference" "FB3"
+		(property "Reference" "FB6"
 			(at 116.7892 64.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13672,7 +14138,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "FB3")
+					(reference "FB6")
 					(unit 1)
 				)
 			)
@@ -13690,7 +14156,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "a6d1edc6-449d-4ec9-84bf-de836a64a7ff")
-		(property "Reference" "IC7"
+		(property "Reference" "IC11"
 			(at 172.72 67.31 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13833,7 +14299,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "IC7")
+					(reference "IC11")
 					(unit 1)
 				)
 			)
@@ -13841,7 +14307,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 187.96 120.65 0)
+		(at 181.61 120.65 0)
 		(mirror y)
 		(unit 1)
 		(body_style 1)
@@ -13851,8 +14317,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a70d5d54-07f8-437a-9d27-cca4c7cfb1e2")
-		(property "Reference" "R22"
-			(at 185.928 122.174 90)
+		(property "Reference" "R21"
+			(at 179.578 122.174 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13863,7 +14329,7 @@
 			)
 		)
 		(property "Value" "100kR"
-			(at 189.992 123.698 90)
+			(at 183.642 123.698 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13874,7 +14340,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13885,7 +14351,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13896,7 +14362,7 @@
 			)
 		)
 		(property "Description" "RES 100k 1% 1/16W 0402"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13907,7 +14373,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13918,7 +14384,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07100KL"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13929,7 +14395,7 @@
 			)
 		)
 		(property "Mouser PN" "603-RC0402FR-07100KL"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13940,7 +14406,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/603-RC0402FR-07100KL"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13951,7 +14417,7 @@
 			)
 		)
 		(property "LCSC Part #" "C25741"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13962,7 +14428,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C25741.html"
-			(at 187.96 120.65 0)
+			(at 181.61 120.65 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13981,7 +14447,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "R22")
+					(reference "R21")
 					(unit 1)
 				)
 			)
@@ -13998,7 +14464,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "a962c6e1-7747-4546-894a-d535692fe21e")
-		(property "Reference" "#PWR012"
+		(property "Reference" "#PWR073"
 			(at 127 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -14058,7 +14524,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR012")
+					(reference "#PWR073")
 					(unit 1)
 				)
 			)
@@ -14076,7 +14542,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "af83d6c2-397c-4d8c-af44-3f778b7464aa")
-		(property "Reference" "C25"
+		(property "Reference" "C29"
 			(at 196.85 40.6399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14206,7 +14672,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C25")
+					(reference "C29")
 					(unit 1)
 				)
 			)
@@ -14224,7 +14690,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b31734e9-665a-41ac-8385-04b2e9e1a02b")
-		(property "Reference" "C27"
+		(property "Reference" "C46"
 			(at 45.72 177.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14354,7 +14820,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C27")
+					(reference "C46")
 					(unit 1)
 				)
 			)
@@ -14372,7 +14838,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "b67c6966-d338-464c-b804-497118667438")
-		(property "Reference" "IC5"
+		(property "Reference" "IC9"
 			(at 172.72 29.21 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14499,7 +14965,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "IC5")
+					(reference "IC9")
 					(unit 1)
 				)
 			)
@@ -14507,7 +14973,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 237.49 140.97 0)
+		(at 231.14 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14516,8 +14982,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b6e1e941-086f-4768-9f2e-6b48491647b9")
-		(property "Reference" "#PWR022"
-			(at 237.49 147.32 0)
+		(property "Reference" "#PWR060"
+			(at 231.14 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14528,7 +14994,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 237.617 145.3642 0)
+			(at 231.267 145.3642 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14538,7 +15004,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 237.49 140.97 0)
+			(at 231.14 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14549,7 +15015,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 237.49 140.97 0)
+			(at 231.14 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14560,7 +15026,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 237.49 140.97 0)
+			(at 231.14 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14576,7 +15042,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR022")
+					(reference "#PWR060")
 					(unit 1)
 				)
 			)
@@ -14594,7 +15060,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b87d1f0a-f801-4ea7-bd26-668eac573c5d")
-		(property "Reference" "D4"
+		(property "Reference" "D6"
 			(at 34.29 53.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14760,7 +15226,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "D4")
+					(reference "D6")
 					(unit 1)
 				)
 			)
@@ -14768,7 +15234,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 226.06 140.97 0)
+		(at 219.71 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14777,8 +15243,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b9399071-c8d2-4c1f-9318-7e85d903da2d")
-		(property "Reference" "#PWR020"
-			(at 226.06 147.32 0)
+		(property "Reference" "#PWR058"
+			(at 219.71 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14789,7 +15255,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 226.187 145.3642 0)
+			(at 219.837 145.3642 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14799,7 +15265,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 226.06 140.97 0)
+			(at 219.71 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14810,7 +15276,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 226.06 140.97 0)
+			(at 219.71 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14821,7 +15287,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 226.06 140.97 0)
+			(at 219.71 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14837,7 +15303,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR020")
+					(reference "#PWR058")
 					(unit 1)
 				)
 			)
@@ -14845,7 +15311,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 180.34 140.97 0)
+		(at 175.26 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -14854,8 +15320,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "b97457ff-325c-4b3e-b69e-65151c78545b")
-		(property "Reference" "#PWR157"
-			(at 180.34 147.32 0)
+		(property "Reference" "#PWR056"
+			(at 175.26 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14866,7 +15332,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 180.467 145.364 0)
+			(at 175.387 145.364 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14876,7 +15342,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 180.34 140.97 0)
+			(at 175.26 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14887,7 +15353,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 180.34 140.97 0)
+			(at 175.26 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14898,7 +15364,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 180.34 140.97 0)
+			(at 175.26 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14914,7 +15380,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR157")
+					(reference "#PWR056")
 					(unit 1)
 				)
 			)
@@ -14931,7 +15397,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "bc80b43c-3f90-45fc-8121-eff82770ce55")
-		(property "Reference" "#PWR015"
+		(property "Reference" "#PWR066"
 			(at 31.75 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -14991,7 +15457,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR015")
+					(reference "#PWR066")
 					(unit 1)
 				)
 			)
@@ -15009,7 +15475,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "c957571e-6d13-4c68-9832-c9d3488ba066")
-		(property "Reference" "C31"
+		(property "Reference" "C47"
 			(at 87.63 177.7999 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15139,7 +15605,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C31")
+					(reference "C47")
 					(unit 1)
 				)
 			)
@@ -15156,7 +15622,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "d4d72348-605c-4491-9e28-ee96a2aeccad")
-		(property "Reference" "#PWR023"
+		(property "Reference" "#PWR072"
 			(at 111.76 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -15216,7 +15682,84 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR023")
+					(reference "#PWR072")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 271.78 140.97 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "d883f116-e183-4a20-9c90-ff33c0208680")
+		(property "Reference" "#PWR064"
+			(at 271.78 147.32 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 271.78 144.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 271.78 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 271.78 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
+			(at 271.78 140.97 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1dd0d727-9c1f-4439-bb03-5474c899f6f8")
+		)
+		(instances
+			(project "manafish"
+				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
+					(reference "#PWR064")
 					(unit 1)
 				)
 			)
@@ -15233,7 +15776,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "db88181d-0f73-4211-bf03-ca7b8a6a5648")
-		(property "Reference" "FB5"
+		(property "Reference" "FB2"
 			(at 95.1992 29.21 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15361,7 +15904,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "FB5")
+					(reference "FB2")
 					(unit 1)
 				)
 			)
@@ -15378,7 +15921,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "de41e7bb-7394-479a-a0aa-acc9efb6ae74")
-		(property "Reference" "FB2"
+		(property "Reference" "FB5"
 			(at 95.1992 64.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15506,7 +16049,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "FB2")
+					(reference "FB5")
 					(unit 1)
 				)
 			)
@@ -15523,7 +16066,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "dea6d558-ae30-4c0d-892a-142476c1b05c")
-		(property "Reference" "FB4"
+		(property "Reference" "FB1"
 			(at 73.6092 29.21 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15651,7 +16194,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "FB4")
+					(reference "FB1")
 					(unit 1)
 				)
 			)
@@ -15668,7 +16211,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e04951cf-f5b5-4331-a6ed-fe1d75a70653")
-		(property "Reference" "#PWR08"
+		(property "Reference" "#PWR067"
 			(at 49.53 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -15728,7 +16271,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR08")
+					(reference "#PWR067")
 					(unit 1)
 				)
 			)
@@ -15736,7 +16279,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Small")
-		(at 275.59 125.73 0)
+		(at 265.43 125.73 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15745,8 +16288,8 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e1411c15-7a25-4795-8289-4282d6c070d8")
-		(property "Reference" "C48"
-			(at 272.796 127.762 90)
+		(property "Reference" "C38"
+			(at 262.636 127.762 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15757,7 +16300,7 @@
 			)
 		)
 		(property "Value" "10nF 50V"
-			(at 278.638 130.556 90)
+			(at 268.478 130.556 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15768,7 +16311,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 275.59 125.73 0)
+			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15779,7 +16322,7 @@
 			)
 		)
 		(property "Datasheet" "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R71H103KA88-01A-EN_PDF_CERAMICCAPACITORSMD"
-			(at 275.59 125.73 0)
+			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15790,7 +16333,7 @@
 			)
 		)
 		(property "Description" "CAP CER 10nF 50V X7R 10% 0402"
-			(at 275.59 135.89 0)
+			(at 265.43 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15801,7 +16344,7 @@
 			)
 		)
 		(property "Mouser PN" "81-GRM155R71H103KA88"
-			(at 275.59 125.73 0)
+			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15812,7 +16355,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/81-GRM155R71H103KA88"
-			(at 275.59 125.73 0)
+			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15823,7 +16366,7 @@
 			)
 		)
 		(property "LCSC Part #" "C15195"
-			(at 275.59 125.73 0)
+			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15834,7 +16377,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C15195.html"
-			(at 275.59 125.73 0)
+			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15845,7 +16388,7 @@
 			)
 		)
 		(property "Manufacturer" "Murata"
-			(at 275.59 125.73 0)
+			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15856,7 +16399,7 @@
 			)
 		)
 		(property "MPN" "GRM155R71H103KA88D"
-			(at 275.59 125.73 0)
+			(at 265.43 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15875,7 +16418,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C48")
+					(reference "C38")
 					(unit 1)
 				)
 			)
@@ -15893,7 +16436,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e387d944-a0b4-44a3-bec2-bcd9201a3342")
-		(property "Reference" "R20"
+		(property "Reference" "R26"
 			(at 120.65 140.97 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16021,7 +16564,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "R20")
+					(reference "R26")
 					(unit 1)
 				)
 			)
@@ -16038,7 +16581,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e6d7878a-e8f9-42db-8ed8-303ce7dcb559")
-		(property "Reference" "#PWR014"
+		(property "Reference" "#PWR071"
 			(at 107.95 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -16098,7 +16641,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR014")
+					(reference "#PWR071")
 					(unit 1)
 				)
 			)
@@ -16115,7 +16658,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "e84f258d-6d23-47d8-9286-af167cd05abf")
-		(property "Reference" "#PWR09"
+		(property "Reference" "#PWR068"
 			(at 69.85 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -16175,7 +16718,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR09")
+					(reference "#PWR068")
 					(unit 1)
 				)
 			)
@@ -16192,7 +16735,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ea59feaf-ef83-4162-8ca1-5aa361febd5e")
-		(property "Reference" "#PWR05"
+		(property "Reference" "#PWR052"
 			(at 231.14 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -16252,7 +16795,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR05")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -16269,7 +16812,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "ea757aae-3ebb-4a24-8418-7168fd0a2aae")
-		(property "Reference" "C29"
+		(property "Reference" "C42"
 			(at 92.456 132.08 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16397,7 +16940,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C29")
+					(reference "C42")
 					(unit 1)
 				)
 			)
@@ -16405,7 +16948,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 270.51 140.97 0)
+		(at 261.62 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16414,8 +16957,8 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "f337a90e-a662-4305-bbce-d7d1465479a4")
-		(property "Reference" "#PWR0167"
-			(at 270.51 147.32 0)
+		(property "Reference" "#PWR062"
+			(at 261.62 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16426,7 +16969,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 270.51 144.78 0)
+			(at 261.62 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16436,7 +16979,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 270.51 140.97 0)
+			(at 261.62 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16447,7 +16990,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 270.51 140.97 0)
+			(at 261.62 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16458,7 +17001,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 270.51 140.97 0)
+			(at 261.62 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16474,7 +17017,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR0167")
+					(reference "#PWR062")
 					(unit 1)
 				)
 			)
@@ -16492,7 +17035,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f4ef37d6-867c-4119-a18a-e3331580eecf")
-		(property "Reference" "C30"
+		(property "Reference" "C43"
 			(at 121.158 154.178 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16622,7 +17165,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C30")
+					(reference "C43")
 					(unit 1)
 				)
 			)
@@ -16639,7 +17182,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "f6013ee6-2378-43d3-ac31-498b6a3aea79")
-		(property "Reference" "#PWR06"
+		(property "Reference" "#PWR051"
 			(at 138.43 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -16699,7 +17242,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR06")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -16707,7 +17250,7 @@
 	)
 	(symbol
 		(lib_id "Device:R_Small")
-		(at 217.17 125.73 90)
+		(at 210.82 125.73 90)
 		(mirror x)
 		(unit 1)
 		(body_style 1)
@@ -16718,7 +17261,7 @@
 		(dnp no)
 		(uuid "f6f29756-54bc-4665-b0f7-b1ceaaac1622")
 		(property "Reference" "R23"
-			(at 215.9 127.254 0)
+			(at 209.55 127.254 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16729,7 +17272,7 @@
 			)
 		)
 		(property "Value" "100kR"
-			(at 218.44 127.254 0)
+			(at 212.09 127.254 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16740,7 +17283,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16751,7 +17294,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16762,7 +17305,7 @@
 			)
 		)
 		(property "Description" "RES 100k 1% 1/16W 0402"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16773,7 +17316,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16784,7 +17327,7 @@
 			)
 		)
 		(property "MPN" "RC0402FR-07100KL"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16795,7 +17338,7 @@
 			)
 		)
 		(property "Mouser PN" "603-RC0402FR-07100KL"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16806,7 +17349,7 @@
 			)
 		)
 		(property "Mouser" "https://www.mouser.com/ProductDetail/603-RC0402FR-07100KL"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16817,7 +17360,7 @@
 			)
 		)
 		(property "LCSC Part #" "C25741"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16828,7 +17371,7 @@
 			)
 		)
 		(property "LCSC" "https://www.lcsc.com/product-detail/C25741.html"
-			(at 217.17 125.73 0)
+			(at 210.82 125.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16865,7 +17408,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "f81626f0-af66-49b8-bd73-71f189ba6c6e")
-		(property "Reference" "C26"
+		(property "Reference" "C31"
 			(at 234.95 40.6399 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16995,7 +17538,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C26")
+					(reference "C31")
 					(unit 1)
 				)
 			)
@@ -17003,7 +17546,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 243.84 140.97 0)
+		(at 236.22 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17012,8 +17555,8 @@
 		(in_pos_files no)
 		(dnp no)
 		(uuid "fb15de90-026a-40fd-b0ba-e04c0f3c97b0")
-		(property "Reference" "#PWR0166"
-			(at 243.84 147.32 0)
+		(property "Reference" "#PWR061"
+			(at 236.22 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17024,7 +17567,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 243.84 144.78 0)
+			(at 236.22 144.78 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17034,7 +17577,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 243.84 140.97 0)
+			(at 236.22 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17045,7 +17588,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 243.84 140.97 0)
+			(at 236.22 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17056,7 +17599,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 243.84 140.97 0)
+			(at 236.22 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17072,7 +17615,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "#PWR0166")
+					(reference "#PWR061")
 					(unit 1)
 				)
 			)
@@ -17090,7 +17633,7 @@
 		(in_pos_files yes)
 		(dnp no)
 		(uuid "fcaf3eff-779f-44d9-ba87-7b6a3d4f7066")
-		(property "Reference" "C28"
+		(property "Reference" "C45"
 			(at 147.066 154.178 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17220,7 +17763,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "C28")
+					(reference "C45")
 					(unit 1)
 				)
 			)
@@ -17238,7 +17781,7 @@
 		(dnp no)
 		(fields_autoplaced yes)
 		(uuid "fe0b9aea-581e-4aae-8e9e-b23e1318fccf")
-		(property "Reference" "IC6"
+		(property "Reference" "IC10"
 			(at 172.72 52.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17381,7 +17924,7 @@
 		(instances
 			(project "manafish"
 				(path "/37283e3e-a087-4659-9b29-171eab26a1f6/89d7ac77-fa0c-4bb2-902c-6102b08b0cf6"
-					(reference "IC6")
+					(reference "IC10")
 					(unit 1)
 				)
 			)

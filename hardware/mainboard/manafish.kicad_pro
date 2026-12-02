@@ -709,7 +709,7 @@
       },
       {
         "netclass": "USB90",
-        "pattern": "Net-(IC4-USB_D*"
+        "pattern": "Net-(IC8-USB_D*"
       },
       {
         "netclass": "Primary",
@@ -717,7 +717,7 @@
       },
       {
         "netclass": "Primary",
-        "pattern": "Net-(D1-A*"
+        "pattern": "Net-(D5-A*"
       },
       {
         "netclass": "Primary",
@@ -725,11 +725,11 @@
       },
       {
         "netclass": "Primary",
-        "pattern": "Net-(IC5-VIN*"
+        "pattern": "Net-(IC9-VIN*"
       },
       {
         "netclass": "Primary",
-        "pattern": "Net-(IC5-TYP*"
+        "pattern": "Net-(IC9-TYP*"
       },
       {
         "netclass": "Power",
@@ -753,15 +753,15 @@
       },
       {
         "netclass": "Power",
-        "pattern": "Net-(IC8-CLP)"
+        "pattern": "Net-(IC14-CLP)"
       },
       {
         "netclass": "Power",
-        "pattern": "Net-(IC8-CSP)"
+        "pattern": "Net-(IC14-CSP)"
       },
       {
         "netclass": "Power",
-        "pattern": "Net-(C29-Pad2)"
+        "pattern": "Net-(C46-Pad2)"
       },
       {
         "netclass": "Power",
@@ -1034,7 +1034,7 @@
         "uuid": "37283e3e-a087-4659-9b29-171eab26a1f6"
       }
     ],
-    "used_designators": "#FLG1-4,#PWR1-73,#PWR101,#PWR109-111,#PWR130-159,#PWR171-174,#PWR177,C1-49,D1-7,FB1-6,IC1-14,J1-13,L1-2,Module1,Module1A1,Module1B1,ModuleB1,Q1-3,R1-28,U1-11,Y1-2",
+    "used_designators": "#FLG1-4,#PWR1-74,#PWR101,#PWR109-111,#PWR130-159,#PWR171-174,#PWR177,C1-49,D1-8,D19,FB1-6,IC1-14,J1-14,L1-2,Module1,Module1A1,Module1B1,ModuleB1,Q1-3,R1-29,R35,U1-11,Y1-2",
     "variants": []
   },
   "sheets": [
