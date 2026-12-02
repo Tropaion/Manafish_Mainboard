@@ -10,6 +10,7 @@ import threading
 import pytest
 
 from rov_firmware.models import config as config_module
+from rov_firmware.models.charger import PoeLimit
 from rov_firmware.models.config import (
     Camera,
     McuBoard,
@@ -176,3 +177,22 @@ def test_a_config_save_runs_off_the_event_loop_thread(
     assert threads[0] != loop_thread
     assert rov_state.rov_config is candidate
     assert json.loads(config_path.read_text())["rovName"] == "Off loop"
+
+
+def test_poe_limit_defaults_to_auto(config_path):
+    assert RovConfig().poe_limit is PoeLimit.AUTO
+    raw = RovConfig().model_dump(mode="json", by_alias=True)
+    del raw["poeLimit"]
+    config_path.write_text(json.dumps(raw))
+
+    assert RovConfig.load().poe_limit is PoeLimit.AUTO
+
+
+def test_poe_limit_round_trips(config_path):
+    RovConfig(poe_limit=PoeLimit.TYPE_4).save()
+
+    assert json.loads(config_path.read_text())["poeLimit"] == "type4"
+    assert RovConfig.load().poe_limit is PoeLimit.TYPE_4
+    assert PartialRovConfig.model_validate({"poeLimit": "type2"}).poe_limit is (
+        PoeLimit.TYPE_2
+    )

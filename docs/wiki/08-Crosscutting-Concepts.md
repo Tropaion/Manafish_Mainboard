@@ -132,6 +132,17 @@ With PoE present but the pins unreadable the type is `unknown` and gets the Type
 limit drops at once and rises only after the same type reads twice in a row, because the pins
 may change during PSE start-up or renegotiation **[done]** (Phase 4).
 
+A non-classifying PSE (one that skips the IEEE 802.3bt physical classification, like "plug
+and play" injectors) reads exactly like Type 1, so the board cannot tell it from a real
+Type 1 PSE. The operator then sets the type by hand: the overlay's PoE readout opens a menu
+(Auto, T1-T4), stored as `poeLimit` (`"auto"`, `"type1"` … `"type4"`) in `config.json`
+through the normal config path (action `rov.poeLimit.set`, reading `rov.poeLimit`). While PoE
+is present the chosen type replaces the detected one for the code above, higher or lower and
+at once; Auto keeps the detected type. Hull derating and the suspend still apply on top, and
+without PoE the setting does nothing. The readout shows a type set by hand as `T4*` in yellow.
+The journal logs each change of the effective type **[done]**; it acts on the charger only once
+charger writes are on **[bring-up]** (B9).
+
 The limit throttles only charge current. The VSYS load passes through unlimited, so the PSE
 stays safe only while that load alone fits the budget **[bring-up]** (B9, B10).
 
@@ -285,7 +296,7 @@ unplugged and hardware BOOTSEL recovers one that does not enumerate before the f
 `direction_input_valid()` for the battery monitor) and `pico_protocol.py` (0x26, health
 bits); `esc_firmware.py`;
 `esc_recovery.py`; `rov_state.py`; `models/config.py` (`pico` → `pico2`, camera defaults,
-fsync); `websocket/receive/config.py` (save in a worker thread); `tools/__init__.py` and
+fsync, the `poe_limit` field in `RovConfig` and `PartialRovConfig`); `websocket/receive/config.py` (save in a worker thread); `tools/__init__.py` and
 `tools/test_thrusters.py`; `nix/camera.nix` (1280×960 / 4500000 fallbacks, libav with
 `ffmpeg-headless`, camera index, `LIBCAMERA_LOG_LEVELS`, a `photo-$((CAMERA + 1)).sock` per camera, photo-1.sock and photo-2.sock) and
 `nix/firmware.nix` (`"$@"` in the tools wrapper); and the upstream tests and fixture they

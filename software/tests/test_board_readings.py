@@ -1,6 +1,7 @@
 """Mainboard rov.* readings, the ESC power actions and their catalog entries (8.5)."""
 
 import asyncio
+import json
 import time
 from typing import cast
 
@@ -23,8 +24,10 @@ from rov_firmware.models.charger import (
     NOT_READ_YET,
     ChargerStatus,
     ChargerTelemetry,
+    PoeLimit,
     PoeType,
 )
+from rov_firmware.models.config import RovConfig
 from rov_firmware.models.hull import HullData, PadsReading, Sht45Reading
 from rov_firmware.models.soc import SocStatus
 from rov_firmware.sensors import ltc4162
@@ -91,6 +94,7 @@ def test_board_readings_from_fresh_state(rov_state):
         "batteryCurrent": 0.512,
         "chargerState": "cc_cv_charge",
         "poeType": "type3",
+        "poeLimit": "auto",
         "poeInputVoltage": 24.12,
         "poeInputCurrent": 0.612,
         "chargerTemperature": 41.2,
@@ -107,6 +111,8 @@ def test_stale_or_missing_sources_read_unavailable(rov_state):
     fill_board_state(rov_state, now - 10)
     readings = board_readings(rov_state, now)
     assert readings.pop("escPower") == "unavailable"
+    # A setting, not a measurement: it never goes stale.
+    assert readings.pop("poeLimit") == "auto"
     assert set(readings.values()) == {None}
 
 
@@ -218,3 +224,57 @@ def test_board_faults(rov_state):
     }
     rov_state.soc = SocStatus(updated_at=now, throttled=0x50000)
     assert "soc_throttled" not in board_faults(rov_state, now)
+
+
+@pytest.fixture
+def config_path(monkeypatch, tmp_path):
+    path = tmp_path / "config.json"
+    monkeypatch.setattr(RovConfig, "_config_path", path)
+    return path
+
+
+def test_poe_limit_is_reported_from_the_config(rov_state):
+    assert board_readings(rov_state)["poeLimit"] == "auto"
+    assert READING_DEFINITIONS["poeLimit"] == ("PoE limit", "string", None)
+
+
+def test_poe_limit_action_is_a_string_once_action():
+    action = {action.id: action for action in builtins.actions()}["rov.poeLimit.set"]
+    assert action.input_type == "string"
+    assert action.modes == ["once"]
+
+
+def test_poe_limit_action_persists_and_reports(rov_state, tmp_path, config_path):
+    runtime = CustomActionRuntime(rov_state, tmp_path / "custom_actions")
+
+    asyncio.run(runtime.invoke("rov.poeLimit.set", "press", "type4"))
+
+    assert rov_state.rov_config.poe_limit is PoeLimit.TYPE_4
+    assert json.loads(config_path.read_text())["poeLimit"] == "type4"
+    assert board_readings(rov_state)["poeLimit"] == "type4"
+
+
+@pytest.mark.parametrize("value", ["type5", "", "TYPE4"])
+def test_poe_limit_action_refuses_other_values(rov_state, tmp_path, config_path, value):
+    runtime = CustomActionRuntime(rov_state, tmp_path / "custom_actions")
+
+    with pytest.raises(ValueError, match="not a valid PoeLimit"):
+        asyncio.run(runtime.invoke("rov.poeLimit.set", "press", value))
+
+    assert rov_state.rov_config.poe_limit is PoeLimit.AUTO
+    assert not config_path.exists()
+
+
+@pytest.mark.usefixtures("config_path")
+def test_quick_poe_limit_picks_keep_the_last_one(rov_state, tmp_path):
+    runtime = CustomActionRuntime(rov_state, tmp_path / "custom_actions")
+
+    async def scenario():
+        await asyncio.gather(
+            runtime.invoke("rov.poeLimit.set", "press", "type4"),
+            runtime.invoke("rov.poeLimit.set", "press", "auto"),
+        )
+
+    asyncio.run(scenario())
+
+    assert rov_state.rov_config.poe_limit is PoeLimit.AUTO

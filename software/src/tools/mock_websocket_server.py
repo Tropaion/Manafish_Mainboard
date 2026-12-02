@@ -19,6 +19,7 @@ from websockets import ServerConnection
 from rov_firmware.custom_actions.api import dispatch
 from rov_firmware.custom_actions.runtime import STATUS_PERIOD, CustomActionRuntime
 from rov_firmware.image_version import IMAGE_VERSION
+from rov_firmware.models.charger import PoeLimit
 from rov_firmware.models.config import CURRENT_FIRMWARE_VERSION, RovConfig
 from rov_firmware.models.system import SoftwareUpdate, SoftwareUpdatePhase
 from rov_firmware.rov_state import RovState
@@ -106,6 +107,8 @@ SYSTEM_STATUS: dict[str, Any] = {
     # Mainboard ESC power switch: requested state and when it last changed.
     "escPowerOn": False,
     "escPowerChangedAt": float("-inf"),
+    # Mainboard PoE menu (rov.poeLimit).
+    "poeLimit": "auto",
 }
 
 THRUSTER_TEST_TOAST_ID = "thruster-test"
@@ -179,6 +182,7 @@ def _board_readings(current_time: float) -> dict[str, Any]:
         "batteryCurrent": round(1.2 + 0.4 * math.sin(current_time / 20), 3),
         "chargerState": "cc_cv_charge",
         "poeType": "type3",
+        "poeLimit": SYSTEM_STATUS["poeLimit"],
         "poeInputVoltage": round(24.0 + 0.2 * math.sin(current_time / 7), 2),
         "poeInputCurrent": round(1.5 + 0.3 * math.sin(current_time / 9), 3),
         "chargerTemperature": round(45 + 3 * math.sin(current_time / 40), 1),
@@ -634,6 +638,9 @@ async def _handle_client(websocket: ServerConnection) -> None:  # noqa: C901,PLR
         elif identifier in {"rov.escPower.on", "rov.escPower.off"}:
             _set_esc_power(on=identifier.endswith(".on"))
             await send_log(f"ESC power {identifier.rsplit('.', 1)[1]} requested")
+        elif identifier == "rov.poeLimit.set":
+            SYSTEM_STATUS["poeLimit"] = PoeLimit(value).value
+            await send_log(f"PoE limit set to {SYSTEM_STATUS['poeLimit']}")
 
     try:
         await websocket.send(json.dumps(_config_message()))

@@ -9,7 +9,13 @@ table is datasheet V2.0 Table 5.
 from typing import Final
 
 from .models.battery import BatteryPresence
-from .models.charger import ChargerSettings, ChargerStatus, PoeType, ThermalLevel
+from .models.charger import (
+    ChargerSettings,
+    ChargerStatus,
+    PoeLimit,
+    PoeType,
+    ThermalLevel,
+)
 from .sensors import ltc4162
 
 
@@ -93,6 +99,13 @@ def poe_type(pins: tuple[int, int] | None, *, present: bool) -> PoeType:
     if pins is None:
         return PoeType.UNKNOWN
     return _PIN_TABLE[(int(pins[0] != 0), int(pins[1] != 0))]
+
+
+def limit_type(detected: PoeType, limit: PoeLimit) -> PoeType:
+    """The PSE type for the input limit: the overlay's choice while PoE is present."""
+    if limit == PoeLimit.AUTO or detected == PoeType.NONE:
+        return detected
+    return PoeType(limit.value)
 
 
 def halved_code(code: int) -> int:

@@ -213,3 +213,26 @@ def test_esc_power_actions_drive_the_simulated_switch(monkeypatch):
     assert mock_websocket_server._esc_power_reading() == "stopping"
     monkeypatch.setattr(mock_websocket_server.time, "monotonic", lambda: later + 3)
     assert mock_websocket_server._esc_power_reading() == "off"
+
+
+def test_poe_limit_action_drives_the_simulated_setting(monkeypatch):
+    monkeypatch.setitem(mock_websocket_server.SYSTEM_STATUS, "poeLimit", "auto")
+    assert mock_websocket_server._board_readings(0.0)["poeLimit"] == "auto"
+    connection = _PacedConnection(
+        [
+            _invoke("set", "rov.poeLimit.set", "type2"),
+            _invoke("bad", "rov.poeLimit.set", "type9"),
+        ]
+    )
+
+    asyncio.run(
+        mock_websocket_server._handle_client(cast(ServerConnection, connection))
+    )
+
+    responses = {
+        message["payload"]["requestId"]: message["payload"]
+        for message in connection.sent("capabilityResponse")
+    }
+    assert responses["set"]["ok"]
+    assert not responses["bad"]["ok"]
+    assert mock_websocket_server._board_readings(0.0)["poeLimit"] == "type2"

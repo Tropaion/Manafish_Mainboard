@@ -19,6 +19,7 @@ from pydantic import Field, field_validator, model_validator
 from ..esc_recovery import fsync_directory
 from ..version import compare_semver, match_semver
 from .base import CamelCaseModel
+from .charger import PoeLimit
 
 
 _ROV_NAME_HEX_LENGTH = 4
@@ -472,6 +473,9 @@ class RovConfig(CamelCaseModel):
     # The app's camera overlay layout for this ROV. The app owns its schema and
     # defaults, so it is stored as-is; None means the app's default layout.
     overlay: dict[str, Any] | None = None
+    # Mainboard: the PSE type the charger input limit is set for (overlay PoE
+    # menu); AUTO uses the type the TYP2/TYP3 pins report.
+    poe_limit: PoeLimit = PoeLimit.AUTO
 
     @field_validator("ip_address", mode="after")
     @classmethod
@@ -611,6 +615,8 @@ class PartialRovConfig(CamelCaseModel):
     ip_address: str | None = None
     websocket_port: int | None = None
     overlay: dict[str, Any] | None = None
+    # Mainboard: see RovConfig.poe_limit.
+    poe_limit: PoeLimit | None = None
 
     @field_validator("mcu_board", mode="before")
     @classmethod

@@ -48,12 +48,15 @@ from rov_firmware.mcu_usb import (
 from rov_firmware.models.charger import (
     ChargerSettings,
     ChargerTelemetry,
+    PoeLimit,
     PoeType,
     ThermalLevel,
 )
+from rov_firmware.models.config import RovConfig
 from rov_firmware.power_policy import (
     charger_targets,
     chemistry_mismatch,
+    limit_type,
     poe_present,
     poe_type,
 )
@@ -82,6 +85,8 @@ from .mcu_recovery import SERVICE, STOPPED_STATES, parse_systemctl_show
 
 SYS_ROOT: Final = Path("/sys")
 CONFIG_TXT: Final = Path("/boot/firmware/config.txt")
+# The service's config.json: board-check only reads poeLimit from it.
+ROV_CONFIG_JSON: Final = RovConfig._config_path
 CONFIG_TXT_LINES: Final = (
     "camera_auto_detect=0",
     "display_auto_detect=0",
@@ -220,6 +225,7 @@ class Board:
     bus_factory: Callable[[], I2cBus] = _open_bus
     ms5837_factory: Callable[[], Ms5837] = MS5837_30BA
     sleep: Callable[[float], None] = time.sleep
+    rov_config: Path = ROV_CONFIG_JSON
     _bus: I2cBus | None = field(default=None, init=False)
     _telemetry: ChargerTelemetry | None = field(default=None, init=False)
     _pins: dict[int, Pin] | None = field(default=None, init=False)
@@ -506,13 +512,29 @@ def _service_poe(board: Board) -> PoeType:
     return poe_type(levels, present=present)
 
 
-def settings_match(settings: ChargerSettings, poe: PoeType) -> str:
+def configured_poe_limit(path: Path) -> PoeLimit:
+    """The service's ``poeLimit`` from its config.json; AUTO if it cannot be read.
+
+    Read only: ``RovConfig.load`` would write a default file.
+    """
+    try:
+        raw = json.loads(path.read_text())
+        return PoeLimit(raw.get("poeLimit", PoeLimit.AUTO))
+    except (OSError, ValueError, AttributeError):
+        return PoeLimit.AUTO
+
+
+def settings_match(
+    settings: ChargerSettings, poe: PoeType, *, by_hand: bool = False
+) -> str:
     """Which known set ``settings`` equals: the defaults, a service target, neither.
 
     Before B9 the service sets only ``force_telemetry_on``, so after it has run
     the defaults read with that bit. From B9 it writes ``charger_targets`` for
     the PoE type and thermal level; "suspended" is heat or a chemistry fault.
+    ``by_hand``: ``poe`` is the overlay's PoE limit, not the detected type.
     """
+    label = f"{poe.value} set by hand" if by_hand else poe.value
     defaults = ltc4162.DEFAULT_SETTINGS
     known = {
         "power-on defaults": defaults,
@@ -521,10 +543,10 @@ def settings_match(settings: ChargerSettings, poe: PoeType) -> str:
         ),
     }
     for thermal in ThermalLevel:
-        name = f"service targets ({poe.value}, {thermal.name.lower()})"
+        name = f"service targets ({label}, {thermal.name.lower()})"
         known[name] = charger_targets(poe=poe, thermal=thermal, chemistry_fault=False)
     # A chemistry suspend with a hot hull reads like the heat suspend above.
-    known[f"service targets ({poe.value}, normal, chemistry fault)"] = charger_targets(
+    known[f"service targets ({label}, normal, chemistry fault)"] = charger_targets(
         poe=poe, thermal=ThermalLevel.NORMAL, chemistry_fault=True
     )
     return next((name for name, value in known.items() if value == settings), "neither")
@@ -532,7 +554,11 @@ def settings_match(settings: ChargerSettings, poe: PoeType) -> str:
 
 def _charger_settings(board: Board) -> Result:
     settings = ltc4162.Ltc4162(board.bus()).read_settings()
-    matches = settings_match(settings, _service_poe(board))
+    limit = configured_poe_limit(board.rov_config)
+    detected = _service_poe(board)
+    poe = limit_type(detected, limit)
+    by_hand = limit != PoeLimit.AUTO and detected != PoeType.NONE
+    matches = settings_match(settings, poe, by_hand=by_hand)
     charger_config = settings.charger_config_bits
     details: dict[str, object] = {
         "vcharge_setting": settings.vcharge_setting,
@@ -551,6 +577,7 @@ def _charger_settings(board: Board) -> Result:
         "en_jeita": bool(charger_config & ltc4162.EN_JEITA),
         "en_c_over_x_term": bool(charger_config & ltc4162.EN_C_OVER_X_TERM),
         "matches": matches,
+        "poe_limit": limit.value,
     }
     summary = f"{ltc4162.describe_settings(settings)}; matches {matches}"
     if matches == "neither":

@@ -912,6 +912,8 @@
   "overlay_mainboard_charger_full": "Full",
   "overlay_mainboard_charger_fault": "Fault",
   "overlay_mainboard_poe_short": "PoE",
+  "overlay_mainboard_poe_auto": "Auto (detected {detected})",
+  "overlay_mainboard_poe_set_by_hand": "Set by hand, detected {detected}",
   "overlay_mainboard_hull_short": "Hull",
   "overlay_mainboard_humidity_short": "Hum",
   "overlay_mainboard_pressure_short": "Pres",

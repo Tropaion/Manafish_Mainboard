@@ -11,6 +11,7 @@ from ms5837 import MS5837_30BA
 import pytest
 import smbus2
 
+from rov_firmware.models.charger import PoeLimit
 import tools
 from tools import board_check
 from tools.board_check import Status
@@ -150,6 +151,7 @@ def board(tmp_path, runner, i2c_bus, fake_ltc4162, fake_clock):
         bus_factory=lambda: i2c_bus,
         ms5837_factory=OkMs5837,
         sleep=fake_clock.sleep,
+        rov_config=tmp_path / "rov-config.json",  # absent: poeLimit auto
     )
 
 
@@ -775,6 +777,7 @@ def test_charger_settings_at_power_on_defaults(board, fake_ltc4162):
         "en_jeita": True,
         "en_c_over_x_term": False,
         "matches": "power-on defaults",
+        "poe_limit": "auto",
     }
     fake_ltc4162.present = False
     assert result_of(board, "charger.settings").status == Status.FAIL
@@ -807,6 +810,49 @@ def test_charger_settings_name_the_set_they_match(
 
     assert result.status == (Status.WARN if matches == "neither" else Status.PASS)
     assert result.details["matches"] == matches
+
+
+@pytest.mark.parametrize(
+    ("content", "expected"),
+    [
+        ('{"poeLimit": "type4"}', PoeLimit.TYPE_4),
+        ("{}", PoeLimit.AUTO),
+        ('{"poeLimit": "type9"}', PoeLimit.AUTO),
+        ("not json", PoeLimit.AUTO),
+        ("[1]", PoeLimit.AUTO),
+        (None, PoeLimit.AUTO),
+    ],
+)
+def test_configured_poe_limit(tmp_path, content, expected):
+    path = tmp_path / "config.json"
+    if content is not None:
+        path.write_text(content)
+
+    assert board_check.configured_poe_limit(path) is expected
+
+
+def test_charger_settings_follow_the_poe_limit_set_by_hand(board, runner, fake_ltc4162):
+    runner.outputs[PINCTRL] = pinctrl({6: " 6: ip pu | hi", 12: "12: ip pu | hi"})
+    board.rov_config.write_text('{"poeLimit": "type4"}')
+    fake_ltc4162.regs.update({0x29: 0, 0x1A: 19, 0x15: 41, 0x14: 0x04})
+
+    result = result_of(board, "charger.settings")
+
+    assert result.status == Status.PASS
+    assert result.details["matches"] == "service targets (type4 set by hand, normal)"
+    assert result.details["poe_limit"] == "type4"
+
+
+def test_charger_settings_name_a_poe_limit_equal_to_the_detected_type(
+    board, runner, fake_ltc4162
+):
+    runner.outputs[PINCTRL] = pinctrl({6: " 6: ip pu | hi", 12: "12: ip pu | hi"})
+    board.rov_config.write_text('{"poeLimit": "type1"}')
+    fake_ltc4162.regs.update({0x29: 0, 0x1A: 19, 0x15: 6, 0x14: 0x04})
+
+    result = result_of(board, "charger.settings")
+
+    assert result.details["matches"] == "service targets (type1 set by hand, normal)"
 
 
 # --- cameras ---

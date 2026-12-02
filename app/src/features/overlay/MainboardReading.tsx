@@ -1,6 +1,7 @@
-import type { Component } from 'solid-js';
+import type { Component, JSX } from 'solid-js';
 
 import { Badge } from '@manafishrov/ui/badge';
+import { Dynamic } from 'solid-js/web';
 import BatteryChargingIcon from '~icons/material-symbols/battery-charging-full';
 import BatteryIcon from '~icons/material-symbols/battery-full';
 import ThermometerIcon from '~icons/material-symbols/device-thermostat';
@@ -18,6 +19,7 @@ import * as m from '@/paraglide/messages';
 import { isActionAvailable } from '@/stores/capabilityAvailability';
 import { invokeAction } from '@/tauri/capabilities';
 
+import { PoeLimitMenu, poeLimit, poeReadout } from './PoeLimitMenu';
 import { CapabilityWidget, useCapabilityReading } from './widgets/CapabilityWidget';
 import { readingStateLabel } from './widgets/readingFreshness';
 
@@ -27,6 +29,8 @@ import { readingStateLabel } from './widgets/readingFreshness';
  * (DepthIndicator, TemperatureIndicator): icon, short label, value. The ESC
  * power readout is a button that switches ESC power on from "off" and off
  * from "on" or "ramping"; its value is green while on, yellow while ramping.
+ * The PoE readout opens a menu that sets the charger's input limit by PSE
+ * type (rov.poeLimit.set); a type set by hand shows with an asterisk in yellow.
  * Other readings and displays fall back to the generic CapabilityWidget.
  */
 const NONE = '—';
@@ -42,6 +46,13 @@ type Spec = {
   valueClass?: (value: unknown) => string;
   /** The action a click sends for this value, or '' when a click does nothing. */
   action?: (value: unknown) => string;
+  /** Wraps the readout in its own control (the PoE limit menu). */
+  Trigger?: Component<{
+    preview: () => boolean;
+    value: () => unknown;
+    title: () => string;
+    children: JSX.Element;
+  }>;
 };
 
 const stateText = (states: Record<string, () => string>, value: unknown): string => {
@@ -91,8 +102,6 @@ const CHARGER_STATES: Record<string, () => string> = {
 const chargerFault = (value: unknown): boolean =>
   typeof value === 'string' && value.endsWith('_fault');
 
-const POE_TYPES: Record<string, () => string> = { none: () => NONE, unknown: () => '?' };
-
 const SPECS = new Map<string, Spec>([
   [
     'rov.escPower',
@@ -122,10 +131,10 @@ const SPECS = new Map<string, Spec>([
     {
       label: m.overlay_mainboard_poe_short,
       Icon: EthernetIcon,
-      format: (value): string =>
-        typeof value === 'string' && value.startsWith('type')
-          ? `T${value.slice('type'.length)}`
-          : stateText(POE_TYPES, value),
+      format: (value): string => poeReadout(poeLimit(), value).text,
+      valueClass: (value): string =>
+        poeReadout(poeLimit(), value).overridden ? 'text-yellow-500' : '',
+      Trigger: PoeLimitMenu,
     },
   ],
   ['rov.hullTemperature', numeric(m.overlay_mainboard_hull_short, ThermometerIcon)],
@@ -182,25 +191,39 @@ const MainboardReading: Component<ReadoutProps> = (props) => {
       data-state={props.preview() ? 'preview' : props.reading.freshness.state()}
       title={props.reading.title()}
     >
-      <Show when={'action' in props.spec} fallback={<ReadoutBadge {...props} />}>
-        <button
-          type='button'
-          class='overlay-reading-action pointer-events-auto'
-          disabled={!props.preview() && !isActionAvailable(action())}
-          onClick={(event) => {
-            // Drop focus so Space or Enter for a bound control cannot click it again.
-            event.currentTarget.blur();
-            const id = action();
-            if (id !== '' && isActionAvailable(id)) {
-              invokeAction(id, 'press')
-                .then(() => invokeAction(id, 'release'))
-                .catch(logError);
-            }
-          }}
-        >
-          <ReadoutBadge {...props} />
-        </button>
-      </Show>
+      <Switch fallback={<ReadoutBadge {...props} />}>
+        <Match when={props.spec.Trigger}>
+          {(trigger) => (
+            <Dynamic
+              component={trigger()}
+              preview={props.preview}
+              value={props.reading.value}
+              title={props.reading.title}
+            >
+              <ReadoutBadge {...props} />
+            </Dynamic>
+          )}
+        </Match>
+        <Match when={'action' in props.spec}>
+          <button
+            type='button'
+            class='overlay-reading-action pointer-events-auto'
+            disabled={!props.preview() && !isActionAvailable(action())}
+            onClick={(event) => {
+              // Drop focus so Space or Enter for a bound control cannot click it again.
+              event.currentTarget.blur();
+              const id = action();
+              if (id !== '' && isActionAvailable(id)) {
+                invokeAction(id, 'press')
+                  .then(() => invokeAction(id, 'release'))
+                  .catch(logError);
+              }
+            }}
+          >
+            <ReadoutBadge {...props} />
+          </button>
+        </Match>
+      </Switch>
     </div>
   );
 };

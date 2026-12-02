@@ -29,6 +29,8 @@ BOARD_READING_DEFINITIONS: Final = {
     "batteryCurrent": ("Battery current", "number", "A"),
     "chargerState": ("Charger state", "string", None),
     "poeType": ("PoE type", "string", None),
+    # The overlay's choice for the input limit (models.charger.PoeLimit).
+    "poeLimit": ("PoE limit", "string", None),
     "poeInputVoltage": ("PoE input voltage", "number", "V"),
     "poeInputCurrent": ("PoE input current", "number", "A"),
     "chargerTemperature": ("Charger temperature", "number", "°C"),
@@ -64,6 +66,7 @@ def board_readings(state: "RovState", now: float | None = None) -> dict[str, obj
         "poeType": (
             charger.poe_type.value if fresh and charger.poe_type is not None else None
         ),
+        "poeLimit": state.rov_config.poe_limit.value,
         "poeInputVoltage": None if telemetry is None else round(telemetry.vin_v, 2),
         "poeInputCurrent": None if telemetry is None else round(telemetry.iin_a, 3),
         "chargerTemperature": (

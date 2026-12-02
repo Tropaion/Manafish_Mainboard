@@ -8,6 +8,7 @@ from rov_firmware.models.charger import (
     ChargerSettings,
     ChargerStatus,
     ChargerTelemetry,
+    PoeLimit,
     PoeType,
     ThermalLevel,
 )
@@ -17,6 +18,7 @@ from rov_firmware.power_policy import (
     chemistry_mismatch,
     halved_code,
     input_limit_code,
+    limit_type,
     poe_present,
     poe_type,
     thermal_level,
@@ -311,3 +313,17 @@ def test_only_bat_missing_fault_or_vbat_zero_is_a_fault_level_missing_pack():
 def test_battery_recovery_hysteresis_and_presence_threshold():
     assert pytest.approx(0.1) == power_policy.BATTERY_RECOVERY_HYSTERESIS_V_PER_CELL
     assert pytest.approx(12.0) == power_policy.BATTERY_PRESENT_MIN_V
+
+
+@pytest.mark.parametrize(
+    ("detected", "limit", "expected"),
+    [
+        (PoeType.TYPE_1, PoeLimit.AUTO, PoeType.TYPE_1),
+        (PoeType.TYPE_1, PoeLimit.TYPE_4, PoeType.TYPE_4),
+        (PoeType.TYPE_4, PoeLimit.TYPE_1, PoeType.TYPE_1),
+        (PoeType.UNKNOWN, PoeLimit.TYPE_3, PoeType.TYPE_3),
+        (PoeType.NONE, PoeLimit.TYPE_4, PoeType.NONE),
+    ],
+)
+def test_limit_type_overrides_only_with_poe(detected, limit, expected):
+    assert limit_type(detected, limit) == expected

@@ -5,7 +5,8 @@ from typing import Any, cast
 
 from ..board_readings import BOARD_READING_DEFINITIONS, board_readings
 from ..models.actions import DirectionVector
-from ..models.config import ThrusterTest
+from ..models.charger import PoeLimit
+from ..models.config import PartialRovConfig, ThrusterTest
 from ..motor_safety import motor_firmware_operation_blocker
 from ..photo import capture_photo
 from ..rov_state import RovState
@@ -14,6 +15,7 @@ from ..websocket.receive.actions import (
     handle_direction_vector,
     handle_start_thruster_test,
 )
+from ..websocket.receive.config import handle_set_config
 from ..websocket.receive.regulator import handle_set_desired_depth
 from ..websocket.receive.state import (
     handle_set_auto_stabilization,
@@ -78,6 +80,8 @@ ACTION_DEFINITIONS = [
     # rov.*; the app in app/ also lets keys bind these two.
     ("escPower.on", "ESC power on", "none"),
     ("escPower.off", "ESC power off", "none"),
+    # Mainboard: the overlay's PoE menu; the value is a models.charger.PoeLimit.
+    ("poeLimit.set", "Set PoE limit", "string"),
 ]
 
 
@@ -166,6 +170,10 @@ async def _invoke_special(state: RovState, identifier: str, value: object) -> No
         await capture_photo(1 if value is None else cast(int, value))
     elif identifier in {"rov.escPower.on", "rov.escPower.off"}:
         await _set_esc_power(state, on=identifier == "rov.escPower.on")
+    elif identifier == "rov.poeLimit.set":
+        # Saved and echoed like any setting; a refused save is toasted there.
+        # No "unchanged" shortcut: it would read the config outside the lock.
+        await handle_set_config(state, PartialRovConfig(poe_limit=PoeLimit(value)))
 
 
 async def _set_esc_power(state: RovState, *, on: bool) -> None:

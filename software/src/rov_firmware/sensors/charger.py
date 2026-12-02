@@ -48,6 +48,7 @@ from ..power_policy import (
     INPUT_LIMIT_CODES,
     charger_targets,
     chemistry_mismatch,
+    limit_type,
     poe_present,
     poe_type,
     thermal_level,
@@ -177,8 +178,11 @@ class ChargerMonitor:
             raw.die_temp_c if converting else None,
         )
         self._check_chemistry(raw)
+        effective = limit_type(
+            self._debounced_poe(poe), self._state.rov_config.poe_limit
+        )
         targets = charger_targets(
-            poe=self._limit_type(poe),
+            poe=effective,
             thermal=self._thermal,
             chemistry_fault=self._chemistry_fault,
         )
@@ -194,6 +198,7 @@ class ChargerMonitor:
             vbat_zero=converting and raw.vbat_v <= 0,
             poe_type=poe,
             poe_pins=pins,
+            limit_type=effective,
             thermal=self._thermal,
             writes_enabled=self._writes_enabled,
             targets=targets,
@@ -217,7 +222,7 @@ class ChargerMonitor:
             return "vbat reads 0 (no pack, or no conversion yet)"
         return None
 
-    def _limit_type(self, poe: PoeType) -> PoeType:
+    def _debounced_poe(self, poe: PoeType) -> PoeType:
         """The input limit drops at once but rises only after two equal reads."""
         if self._last_poe is None:
             return poe
@@ -293,6 +298,11 @@ class ChargerMonitor:
                 log_info(f"Charger telemetry invalid: {status.telemetry_problem}")
         if status.poe_type != previous.poe_type:
             log_info(f"PoE: {status.poe_type} (TYP2/TYP3 pins {status.poe_pins})")
+        if status.limit_type is not None and status.limit_type != previous.limit_type:
+            log_info(
+                f"PoE input limit for {status.limit_type} (detected "
+                f"{status.poe_type}, setting {self._state.rov_config.poe_limit})"
+            )
         if status.thermal != previous.thermal:
             message = f"Charger derating: {status.thermal.name.lower()}"
             if status.thermal > previous.thermal:

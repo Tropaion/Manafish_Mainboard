@@ -103,7 +103,7 @@ scp pi@10.10.10.10:board-check.json board-check-<board>-<step>.json
 | `gpio.camera2_enable` | GPIO14 from `pinctrl get` | `op dh` and high | FAIL: config.txt, or a short on camera 2 power (J11). |
 | `usb.mcu` | sysfs USB devices with idVendor 2e8a | exactly one 0009; details: sysfs USB path, product, whether `/dev/manafish-mcu` exists | WARN: product not "Manafish Mainboard" or no symlink (wrong firmware, udev), or a 000f next to the 0009. FAIL: no 0009 (blank, in BOOTSEL, unpowered, Y1, USB lines; flash at B7), or more than one 0009 (a second RP2 device on the USB). |
 | `charger.telemetry` | vbat, vin, vout, ibat, iin, die temperature, `charger_state`, `charge_status`, `system_status` flags, `telemetry_valid` | readable and `telemetry_valid` set | WARN `telemetry_valid` clear: on battery only the charger measures only after the service has set `force_telemetry_on`; start the service, wait 10 s, stop it, run again. FAIL: see `i2c.ltc4162`. Compare the values with the step. |
-| `charger.settings` | `vcharge_setting` (V/cell), `charge_current_setting` (A), `iin_limit_target` (A), `config_bits`, `charger_config_bits` (`en_jeita`, `en_c_over_x_term`); `matches` in the details names the set they equal | readable and a known set | FAIL: unreadable. WARN when `matches` is "neither": something other than the service wrote the charger. `matches`: "power-on defaults", "power-on defaults + force_telemetry_on", "service targets (<PoE type>, <thermal level>)" ("suspended" means heat or a chemistry mismatch; "normal, chemistry fault" when only the chemistry suspended it), or "neither". Before B9 expect the defaults, from B9 the service targets (both below). |
+| `charger.settings` | `vcharge_setting` (V/cell), `charge_current_setting` (A), `iin_limit_target` (A), `config_bits`, `charger_config_bits` (`en_jeita`, `en_c_over_x_term`); `matches` in the details names the set they equal | readable and a known set | FAIL: unreadable. WARN when `matches` is "neither": something other than the service wrote the charger. `matches`: "power-on defaults", "power-on defaults + force_telemetry_on", "service targets (<PoE type>, <thermal level>)" ("<PoE type> set by hand" while the overlay's PoE limit, `poeLimit` in the service's `config.json`, replaces the detected type; `poe_limit` in the details; "suspended" means heat or a chemistry mismatch; "normal, chemistry fault" when only the chemistry suspended it), or "neither". Before B9 expect the defaults, from B9 the service targets (both below). |
 | `camera.count` | `rpicam-hello --list-cameras` (20 s timeout) | 2 cameras | WARN 1: camera 2 cable, `pinctrl get 14`. FAIL 0 or error: cables, overlays. FAIL is expected before B8. |
 | `soc.temperature` | `/sys/class/thermal/thermal_zone0/temp` | below 75 °C | WARN 75-85 °C, FAIL from 85 °C: cooling. |
 | `soc.throttled` | `vcgencmd get_throttled` | 0x0 | FAIL: a "now" bit (mask 0xF). WARN: only "occurred" bits since boot. Flags named as in `soc_monitor`. Check `soc.ext5v`, `soc.rpi_volt` and the temperature. |
@@ -390,9 +390,10 @@ against the current ADI datasheet revision; the code follows Rev A
 | 10 | PoE off and on (full power cycle), then the journal | the service rewrites all five settings (`en_jeita` reads 1 after the reset) | |
 | 11 | Type 2 PSE, if available: repeat 3 and 9 | type 2 (GPIO6 low, GPIO12 high); `matches` "service targets (type2, normal)": input limit 0.9375 A (code 14) | `poe.type`, `charger.settings` |
 | 12 | iperf3 10 min each way on PoE, `ethtool -S eth0` before and after | the PSE does not trip; compare with row 1 | `eth0.errors` |
+| 13 | A non-classifying PSE (reads type 1 although it supplies more, 2026-12-02): in the app's overlay open the PoE readout and pick the type the PSE really supplies; then stop the service and run `tools board-check` | readout `T4*` in yellow; journal "PoE input limit for type4 (detected type1, setting type4)"; `matches` "service targets (type4 set by hand, normal)"; the PSE does not trip under charge load (B10) | `charger.settings` |
 
-The input limit halves while the hull reads above 45 °C or unknown
-([08](docs/wiki/08-Crosscutting-Concepts.md), 8.2). PoE type table and presence rule: same
+The input limit halves while the hull reads above 45 °C or unknown, also for a type set by
+hand ([08](docs/wiki/08-Crosscutting-Concepts.md), 8.2). PoE type table and presence rule: same
 page, "PoE type limits".
 
 ### B10 Charger with a real 5S pack
@@ -619,6 +620,7 @@ Copy this section once per board.
 | B9 | PSE trips | none | | | | |
 | B9 | iperf3 on PoE, each way | record | | Mbit/s | | |
 | B9 | `ethtool -S` with vs without PoE | compare | | | | |
+| B9 | Non-classifying PSE, type set by hand | `T4*`, "service targets (type4 set by hand, normal)" | | | | |
 | B10 | ibat max during CC | ≤ 2.0 | | A | | |
 | B10 | CC → CV, final vbat | ≈ 21.0 | | V | | |
 | B10 | Inductor / Q1 / Q2 / hull max | record | | °C | | |

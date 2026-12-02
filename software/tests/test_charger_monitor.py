@@ -5,7 +5,7 @@ import threading
 
 import pytest
 
-from rov_firmware.models.charger import PoeType, ThermalLevel
+from rov_firmware.models.charger import PoeLimit, PoeType, ThermalLevel
 from rov_firmware.models.hull import HullData, Sht45Reading
 from rov_firmware.rp1_gpio import Rp1Gpio, Rp1GpioError
 from rov_firmware.sensors import charger as charger_module, ltc4162
@@ -247,6 +247,65 @@ def test_the_input_limit_rises_only_after_two_equal_reads(
         limits.append(rig.tick().targets.iin_limit_target)
 
     assert limits == [6, 6, 41, 6, 6]
+
+
+def set_poe_limit(state, limit):
+    state.rov_config = state.rov_config.model_copy(update={"poe_limit": limit})
+
+
+def test_a_poe_limit_set_by_hand_raises_the_input_limit(rig, fake_ltc4162):
+    fake_ltc4162.regs[0x39] = POE  # Type 1 pins: both high
+    set_poe_limit(rig.state, PoeLimit.TYPE_4)
+
+    status = rig.tick()
+
+    assert status.poe_type is PoeType.TYPE_1
+    assert status.limit_type is PoeType.TYPE_4
+    assert status.targets.iin_limit_target == 41
+
+
+def test_a_poe_limit_set_by_hand_lowers_the_limit_at_once(
+    rig, fake_ltc4162, fake_lgpio
+):
+    fake_ltc4162.regs[0x39] = POE
+    fake_lgpio.levels.update({6: 0, 12: 0})
+    assert rig.tick(cycles=2).targets.iin_limit_target == 41
+
+    set_poe_limit(rig.state, PoeLimit.TYPE_1)
+
+    assert rig.tick().targets.iin_limit_target == 6
+
+
+def test_a_poe_limit_set_by_hand_keeps_the_thermal_derating(rig, fake_ltc4162):
+    fake_ltc4162.regs[0x39] = POE
+    set_poe_limit(rig.state, PoeLimit.TYPE_4)
+
+    assert rig.tick(hull_c=50.0).targets.iin_limit_target == 20
+    assert rig.tick(hull_c=60.0).targets.config_bits & SUSPEND
+
+
+def test_a_poe_limit_set_by_hand_does_nothing_without_poe(rig, fake_ltc4162):
+    fake_ltc4162.regs[0x39] = ltc4162.VIN_GT_VBAT | ltc4162.INTVCC_GT_2P8V
+    set_poe_limit(rig.state, PoeLimit.TYPE_4)
+
+    status = rig.tick()
+
+    assert status.limit_type is PoeType.NONE
+    assert status.targets.iin_limit_target == 6
+
+
+def test_a_change_of_the_effective_poe_limit_is_logged(rig, fake_ltc4162, logs):
+    fake_ltc4162.regs[0x39] = POE
+    rig.tick()
+    logs.clear()
+
+    set_poe_limit(rig.state, PoeLimit.TYPE_4)
+    rig.tick(cycles=2)
+
+    lines = [message for _, message in logs if "PoE input limit" in message]
+    assert len(lines) == 1
+    assert "type4" in lines[0]
+    assert "detected type1" in lines[0]
 
 
 def test_unreadable_pins_with_poe_get_the_type_1_limit(make_rig, fake_ltc4162, logs):

@@ -30,6 +30,20 @@ class PoeType(StrEnum):
     TYPE_4 = "type4"
 
 
+class PoeLimit(StrEnum):
+    """The PSE type the input limit is set for, chosen in the app's overlay.
+
+    AUTO uses the detected ``PoeType``; a type stands in for it whenever PoE is
+    present, also when the pins are unreadable. The values match ``PoeType``.
+    """
+
+    AUTO = "auto"
+    TYPE_1 = "type1"
+    TYPE_2 = "type2"
+    TYPE_3 = "type3"
+    TYPE_4 = "type4"
+
+
 class ThermalLevel(IntEnum):
     """Charger derating from hull (SHT45) and LTC4162 die temperature."""
 
@@ -94,6 +108,8 @@ class ChargerStatus:
     vbat_zero: bool = False
     poe_type: PoeType | None = None
     poe_pins: tuple[int, int] | None = None
+    # The type the input limit was set for: ``poe_type`` or the overlay's choice.
+    limit_type: PoeType | None = None
     thermal: ThermalLevel = ThermalLevel.NORMAL
     writes_enabled: bool = False
     targets: ChargerSettings | None = None
