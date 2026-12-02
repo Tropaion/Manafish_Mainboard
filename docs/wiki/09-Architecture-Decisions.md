@@ -125,9 +125,9 @@ from verified rulings that correct the plan. Status labels as in
 - **Consequences:** `ok_to_charge` and similar plan names do not exist and are not used.
 
 ### ADR-16 LTC4162 register write discipline
-- **Status:** accepted (ruling) **[done]** (Phase 4); writes stay off until B9 **[bring-up]**.
+- **Status:** accepted (ruling) **[done]** (Phase 4); writes were off until B9; enabled in code at B9 step 8 (2026-12-02), checked on the board **[bring-up]**.
 - **Context:** JEITA overwrites 0x1A/0x1B every 11 ms while `en_jeita = 1`; there is no pack NTC.
-- **Decision:** write 0x29 (`en_jeita = 0`) before 0x1A/0x1B; RMW of 0x14 clears `run_bsr`; never write 0x19; mask fields; sign-extend; do not port the Linux integer maths. Only `force_telemetry_on` is written before B9.
+- **Decision:** write 0x29 (`en_jeita = 0`) before 0x1A/0x1B; RMW of 0x14 clears `run_bsr`; never write 0x19; mask fields; sign-extend; do not port the Linux integer maths. While `CHARGER_WRITES_ENABLED` is False (bring-up B2-B8 of the first board) only `force_telemetry_on` is written.
 - **Consequences:** `en_jeita` reading 1 doubles as a chip-reset detector.
 
 ### ADR-17 Critical battery never cuts ESC power

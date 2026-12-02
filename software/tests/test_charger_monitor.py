@@ -70,7 +70,8 @@ def make_rig(rov_state, i2c_bus, fake_clock, fake_lgpio, gpio_dev):
 
 @pytest.fixture
 def rig(make_rig):
-    return make_rig()
+    """Writes disabled (bring-up B2-B8): only force_telemetry_on is written."""
+    return make_rig(writes_enabled=False)
 
 
 @pytest.fixture
@@ -82,11 +83,13 @@ def written(fake_ltc4162):
     return [register for register, _ in fake_ltc4162.writes]
 
 
-def test_charger_writes_stay_disabled_until_bring_up_b9():
-    assert CHARGER_WRITES_ENABLED is False
+def test_charger_writes_are_enabled_from_bring_up_b9():
+    assert CHARGER_WRITES_ENABLED is True
 
 
-def test_before_b9_only_force_telemetry_on_is_ever_written(rig, fake_ltc4162):
+def test_with_writes_disabled_only_force_telemetry_on_is_ever_written(
+    rig, fake_ltc4162
+):
     fake_ltc4162.set_telemetry()
     fake_ltc4162.regs[0x39] = POE
 
@@ -324,7 +327,7 @@ def test_unreadable_pins_with_poe_get_the_type_1_limit(make_rig, fake_ltc4162, l
     assert sum("pinctrl-rp1" in message for _, message in logs) == 1
 
 
-def test_from_b9_settings_are_written_jeita_off_first(writing_rig, fake_ltc4162):
+def test_with_writes_settings_are_written_jeita_off_first(writing_rig, fake_ltc4162):
     fake_ltc4162.regs[0x39] = POE
 
     status = writing_rig.tick()
@@ -338,7 +341,7 @@ def test_from_b9_settings_are_written_jeita_off_first(writing_rig, fake_ltc4162)
     assert settings.iin_limit_target == 6
 
 
-def test_from_b9_a_matching_read_back_writes_nothing(writing_rig, fake_ltc4162):
+def test_with_writes_a_matching_read_back_writes_nothing(writing_rig, fake_ltc4162):
     writing_rig.tick()
     fake_ltc4162.writes.clear()
 
@@ -347,7 +350,7 @@ def test_from_b9_a_matching_read_back_writes_nothing(writing_rig, fake_ltc4162):
     assert fake_ltc4162.writes == []
 
 
-def test_from_b9_a_drifted_register_is_rewritten(writing_rig, fake_ltc4162):
+def test_with_writes_a_drifted_register_is_rewritten(writing_rig, fake_ltc4162):
     writing_rig.tick()
     fake_ltc4162.writes.clear()
     fake_ltc4162.regs[0x15] = 63
@@ -357,7 +360,7 @@ def test_from_b9_a_drifted_register_is_rewritten(writing_rig, fake_ltc4162):
     assert fake_ltc4162.writes == [(0x15, 6)]
 
 
-def test_from_b9_a_chip_reset_rewrites_everything(writing_rig, fake_ltc4162, logs):
+def test_with_writes_a_chip_reset_rewrites_everything(writing_rig, fake_ltc4162, logs):
     writing_rig.tick()
     fake_ltc4162.writes.clear()
     fake_ltc4162.power_cycle()
@@ -369,7 +372,7 @@ def test_from_b9_a_chip_reset_rewrites_everything(writing_rig, fake_ltc4162, log
     assert any("en_jeita" in message for _, message in logs)
 
 
-def test_from_b9_heat_suspends_once_and_resumes_below_the_hysteresis(
+def test_with_writes_heat_suspends_once_and_resumes_below_the_hysteresis(
     writing_rig, fake_ltc4162
 ):
     fake_ltc4162.regs[0x39] = POE

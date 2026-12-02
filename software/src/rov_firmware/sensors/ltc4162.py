@@ -310,7 +310,7 @@ class Ltc4162:
     def ensure_force_telemetry_on(self) -> bool:
         """Read-modify-write ``force_telemetry_on`` = 1 in 0x14; True if it wrote.
 
-        The one write allowed before bring-up B9: without it the chip stops
+        The only write while charger writes are disabled: without it the chip stops
         measuring on battery-only power. The rest of the documented field is kept
         except ``run_bsr``, which is cleared; bit 0 and bits 15:6 are written 0.
         """

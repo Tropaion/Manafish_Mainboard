@@ -112,7 +112,7 @@ more, release GPIO25, wait for 2e8a:000f, `picotool load -v -x` without `-f`.
 |---|---|---|---|
 | 0x44 | SHT45 | Hull temperature and humidity: command 0xFD, wait 10 ms, 6 bytes in a separate read, CRC-8 (0x31, init 0xFF) | **[done]** (Phase 4, `sensors/hull.py`) |
 | 0x5C | WSEN-PADS | Hull pressure: DEVICE_ID (WHO_AM_I) 0xB3, CTRL_1 = 0x12 (1 Hz, BDU), 5 bytes from 0x28 | **[done]** (Phase 4, `sensors/hull.py`) |
-| 0x68 | LTC4162 charger | vbat, ibat, vin, iin, die temperature, `system_status`, charger settings; word access, low byte first | **[done]** (Phase 4, `sensors/ltc4162.py`, `sensors/charger.py`); writes from **[bring-up]** B9 |
+| 0x68 | LTC4162 charger | vbat, ibat, vin, iin, die temperature, `system_status`, charger settings; word access, low byte first | **[done]** (Phase 4, `sensors/ltc4162.py`, `sensors/charger.py`); writes enabled at B9 step 8 (2026-12-02); a later board writes from first boot |
 | 0x76 | MS5837 (on J1) | Depth and water temperature | **[upstream]** |
 
 No pull-ups on the board; the CM5 module has 1.8 kΩ. All four addresses and

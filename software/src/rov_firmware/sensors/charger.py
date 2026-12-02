@@ -4,15 +4,15 @@ Every cycle runs in a worker thread (``asyncio.to_thread``):
 
 1. Read GPIO6 (TYP2) and GPIO12 (TYP3) as inputs without a bias flag, so the
    pull-ups from config.txt stay.
-2. Read-modify-write ``force_telemetry_on`` = 1 in 0x14. This is the one write
-   allowed before bring-up B9: without it the chip stops measuring on
-   battery-only power, which is all of B2-B8. It never changes charging.
+2. Read-modify-write ``force_telemetry_on`` = 1 in 0x14. This is the only write
+   while ``CHARGER_WRITES_ENABLED`` is False (bring-up B2-B8): without it the
+   chip stops measuring on battery-only power. It never changes charging.
 3. Read the telemetry. It is valid only once ``telemetry_valid`` reads 1, one
    full conversion cycle has passed since step 2 last set the bit, and vbat is
    above 0; an I2C error makes the whole charger unreadable.
 4. Apply ``power_policy``: PoE presence and type, input limit, hull derating,
    chemistry check.
-5. Only with ``CHARGER_WRITES_ENABLED`` (from B9): read back the five settings
+5. Only with ``CHARGER_WRITES_ENABLED``: read back the five settings
    and rewrite what differs, 0x29 first; ``en_jeita`` reading 1 means the chip
    reset, so all of them are rewritten.
 6. Log state and fault changes and publish a new ``ChargerStatus`` in
@@ -62,9 +62,9 @@ if TYPE_CHECKING:
     from ..rov_state import RovState
 
 
-# False until bring-up B9 has checked the registers on the board. Until then the
-# only write is the force_telemetry_on read-modify-write.
-CHARGER_WRITES_ENABLED: Final = False
+# On since bring-up B9 step 8 (2026-12-02, owner); False is the B2-B8 mode of
+# step 2 above.
+CHARGER_WRITES_ENABLED: Final = True
 CHARGER_INTERVAL_S: Final = 1.0
 POE_TYP2_LINE: Final = 6
 POE_TYP3_LINE: Final = 12
@@ -248,7 +248,7 @@ class ChargerMonitor:
 
     def _apply(self, chip: Ltc4162, targets: ChargerSettings) -> None:
         if targets != self._last_targets:
-            suffix = "" if self._writes_enabled else " (writes disabled until B9)"
+            suffix = "" if self._writes_enabled else " (writes disabled)"
             log_info(f"Charger targets{suffix}: {ltc4162.describe_settings(targets)}")
             self._last_targets = targets
         if not self._writes_enabled:

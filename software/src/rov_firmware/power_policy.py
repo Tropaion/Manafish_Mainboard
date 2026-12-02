@@ -213,7 +213,7 @@ def battery_presence(charger: ChargerStatus, now: float) -> BatteryPresence:
 def charger_targets(
     *, poe: PoeType, thermal: ThermalLevel, chemistry_fault: bool
 ) -> ChargerSettings:
-    """The five LTC4162 settings the CM5 wants (written only from bring-up B9).
+    """The five LTC4162 settings the CM5 wants (written only while charger writes are enabled).
 
     en_jeita = 0 so that 0x1A/0x1B stick; config_bits keeps force_telemetry_on,
     low-speed telemetry (see ChargerMonitor) and MPPT off, and suspends charging

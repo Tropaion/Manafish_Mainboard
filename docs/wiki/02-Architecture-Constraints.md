@@ -48,7 +48,7 @@ schematic and netlist; the PCB is fixed for this board revision.
 | The owner runs every `sudo` on the workstation and every jumper and hardware step; on a Manafish device Claude runs `sudo` itself. | CLAUDE.md |
 | Never connect a board running a Manafish image to a LAN: it has static 10.10.10.10 and a DHCP server on eth0. Use a direct cable. | CLAUDE.md |
 | Prefer simple solutions. Report every pin remap. BOM changes are recommendations only. | CLAUDE.md |
-| LTC4162, WSEN-PADS and SHT45 addresses, scales and bits come from the datasheet, never from memory. Charger writes stay disabled until bring-up step B9, except the `force_telemetry_on` read-modify-write. | CLAUDE.md |
+| LTC4162, WSEN-PADS and SHT45 addresses, scales and bits come from the datasheet, never from memory. Charger writes were disabled until bring-up step B9 (only the `force_telemetry_on` read-modify-write); the owner enabled them at B9 step 8 (2026-12-02, `CHARGER_WRITES_ENABLED = True`). | CLAUDE.md |
 | AGPL lineage: both upstreams are AGPL-3.0-or-later, and so is the original work in this repo. Third-party parts keep their terms (Raspberry Pi CM5 IO Board files, Bosch BMI270 SensorAPI, Unity, Pico SDK, TinyUSB, `dshot.c` sources, the bundled AM32 binary). | [LICENSE](https://github.com/Tropaion/Manafish_Mainboard/blob/main/LICENSE), [NOTICE.md](https://github.com/Tropaion/Manafish_Mainboard/blob/main/NOTICE.md) |
 | The app contract stays unchanged: `RovConfig`, `RovStatus`, `SystemHealth` keep their shapes. The app is a separate repo. | Plan, Decision 5 |
 | Upstream version strings are never edited (`firmware/src/version.h`, `software/pyproject.toml`). This avoids merge conflicts and keeps the config-migration lineage. | CLAUDE.md, tags and releases |

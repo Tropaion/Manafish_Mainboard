@@ -529,9 +529,9 @@ def settings_match(
 ) -> str:
     """Which known set ``settings`` equals: the defaults, a service target, neither.
 
-    Before B9 the service sets only ``force_telemetry_on``, so after it has run
-    the defaults read with that bit. From B9 it writes ``charger_targets`` for
-    the PoE type and thermal level; "suspended" is heat or a chemistry fault.
+    With charger writes disabled the service sets only ``force_telemetry_on``,
+    so after it has run the defaults read with that bit. With writes on it
+    writes ``charger_targets`` for the PoE type and thermal level; "suspended" is heat or a chemistry fault.
     ``by_hand``: ``poe`` is the overlay's PoE limit, not the detected type.
     """
     label = f"{poe.value} set by hand" if by_hand else poe.value
@@ -581,7 +581,7 @@ def _charger_settings(board: Board) -> Result:
     }
     summary = f"{ltc4162.describe_settings(settings)}; matches {matches}"
     if matches == "neither":
-        # Before B9 only force_telemetry_on may be written (owner rule).
+        # The service only sets force_telemetry_on (writes off) or writes a target set.
         summary += ": written outside the service?"
         return Result(Status.WARN, summary, details)
     return Result(Status.PASS, summary, details)

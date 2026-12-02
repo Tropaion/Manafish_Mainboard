@@ -16,7 +16,7 @@ arrive, 6 record sheet.
 | Never connect PoE while a non-sinking bench supply is on J6. | With PoE present the LTC4162 charges into J6. |
 | ESCs stay unplugged until B12. B11 uses a dummy load on J14. | The switch and the ESC power firmware are untested before B11. |
 | Plug cameras in only while the board is unpowered. The HQ camera needs the 22-to-15 cable. | [07 Deployment View](docs/wiki/07-Deployment-View.md), 7.2. |
-| Charger writes start at B9. Until then `CHARGER_WRITES_ENABLED = False` (`software/src/rov_firmware/sensors/charger.py`): the service writes only `force_telemetry_on`, and `tools board-check` writes nothing. | Owner rule; registers are verified first ([08 Crosscutting Concepts](docs/wiki/08-Crosscutting-Concepts.md), 8.2). |
+| Charger writes start at B9. With `CHARGER_WRITES_ENABLED = False` (`software/src/rov_firmware/sensors/charger.py`) the service writes only `force_telemetry_on`, and `tools board-check` never writes. It is True since the first board's B9 step 8 (2026-12-02), so a later board's image writes the service targets from first boot (B4): the B9 check covered the code's register facts, which every board shares, and the targets are at or below the power-on defaults (same 4.20 V/cell, lower charge current and input limit). On a later board, the steps that expect "the defaults (3.1)" from the service expect the service targets instead, and B9 step 8 is skipped. | Owner rule; registers are verified first ([08 Crosscutting Concepts](docs/wiki/08-Crosscutting-Concepts.md), 8.2). |
 | The owner runs every workstation `sudo`, every jumper and every hardware step. On the CM5, `sudo` takes the password `manafish`. | Owner rule (CLAUDE.md). |
 | MCU tools and scripts run only while `manafish-firmware` is stopped. `tools mcu-reset` and `tools mcu-recover` refuse until it has been stopped for 35 s. | The service owns the MCU port and re-flashes on a version mismatch ([06 Runtime View](docs/wiki/06-Runtime-View.md), 6.2). |
 | Never drive GPIO24 or GPIO25 high. GPIO25 goes low only while GPIO24 holds the MCU in reset. | GPIO25 is the MCU's flash chip select ([06 Runtime View](docs/wiki/06-Runtime-View.md), 6.3). |
@@ -103,7 +103,7 @@ scp pi@10.10.10.10:board-check.json board-check-<board>-<step>.json
 | `gpio.camera2_enable` | GPIO14 from `pinctrl get` | `op dh` and high | FAIL: config.txt, or a short on camera 2 power (J11). |
 | `usb.mcu` | sysfs USB devices with idVendor 2e8a | exactly one 0009; details: sysfs USB path, product, whether `/dev/manafish-mcu` exists | WARN: product not "Manafish Mainboard" or no symlink (wrong firmware, udev), or a 000f next to the 0009. FAIL: no 0009 (blank, in BOOTSEL, unpowered, Y1, USB lines; flash at B7), or more than one 0009 (a second RP2 device on the USB). |
 | `charger.telemetry` | vbat, vin, vout, ibat, iin, die temperature, `charger_state`, `charge_status`, `system_status` flags, `telemetry_valid` | readable and `telemetry_valid` set | WARN `telemetry_valid` clear: on battery only the charger measures only after the service has set `force_telemetry_on`; start the service, wait 10 s, stop it, run again. FAIL: see `i2c.ltc4162`. Compare the values with the step. |
-| `charger.settings` | `vcharge_setting` (V/cell), `charge_current_setting` (A), `iin_limit_target` (A), `config_bits`, `charger_config_bits` (`en_jeita`, `en_c_over_x_term`); `matches` in the details names the set they equal | readable and a known set | FAIL: unreadable. WARN when `matches` is "neither": something other than the service wrote the charger. `matches`: "power-on defaults", "power-on defaults + force_telemetry_on", "service targets (<PoE type>, <thermal level>)" ("<PoE type> set by hand" while the overlay's PoE limit, `poeLimit` in the service's `config.json`, replaces the detected type; `poe_limit` in the details; "suspended" means heat or a chemistry mismatch; "normal, chemistry fault" when only the chemistry suspended it), or "neither". Before B9 expect the defaults, from B9 the service targets (both below). |
+| `charger.settings` | `vcharge_setting` (V/cell), `charge_current_setting` (A), `iin_limit_target` (A), `config_bits`, `charger_config_bits` (`en_jeita`, `en_c_over_x_term`); `matches` in the details names the set they equal | readable and a known set | FAIL: unreadable. WARN when `matches` is "neither": something other than the service wrote the charger. `matches`: "power-on defaults", "power-on defaults + force_telemetry_on", "service targets (<PoE type>, <thermal level>)" ("<PoE type> set by hand" while the overlay's PoE limit, `poeLimit` in the service's `config.json`, replaces the detected type; `poe_limit` in the details; "suspended" means heat or a chemistry mismatch; "normal, chemistry fault" when only the chemistry suspended it), or "neither". Before B9 expect the defaults, from B9 (on a later board from B4) the service targets (both below). |
 | `camera.count` | `rpicam-hello --list-cameras` (20 s timeout) | 2 cameras | WARN 1: camera 2 cable, `pinctrl get 14`. FAIL 0 or error: cables, overlays. FAIL is expected before B8. |
 | `soc.temperature` | `/sys/class/thermal/thermal_zone0/temp` | below 75 °C | WARN 75-85 °C, FAIL from 85 °C: cooling. |
 | `soc.throttled` | `vcgencmd get_throttled` | 0x0 | FAIL: a "now" bit (mask 0xF). WARN: only "occurred" bits since boot. Flags named as in `soc_monitor`. Check `soc.ext5v`, `soc.rpi_volt` and the temperature. |
@@ -118,7 +118,7 @@ Charger settings; the steps refer to them as "the defaults (3.1)" and "the servi
 
 - Power-on defaults (`ltc4162.DEFAULT_SETTINGS`): vcharge 31 = 4.20 V/cell, charge current
   31 = 3.2 A, input limit 63 = 4.0 A, `en_jeita` 1, C/x 0, `config_bits` empty. Once the
-  service has run, `config_bits` also has `force_telemetry_on` (its one write before B9), so
+  service has run, `config_bits` also has `force_telemetry_on` (its only write while charger writes are disabled), so
   `matches` reads "power-on defaults + force_telemetry_on". Both count as the defaults.
 - Service targets from B9 (`power_policy.charger_targets`): 4.20 V/cell, 2.0 A, the PSE
   type's input limit (halved while the hull reads above 45 °C or unknown), `en_jeita` 0,
@@ -292,7 +292,7 @@ after 5 failed port lookups, runs its first-boot flash of the bundled UF2
 | 4 | `tools board-check --json` (3.1), save as `board-check-<board>-B4.json` | every check PASS except: `camera.count` FAIL (no cameras until B8), `i2c.ltc4162` WARN (cell_count 0 without PoE), `i2c.ms5837` FAIL if J1 is empty, `usb.mcu` FAIL if the first-boot flash failed (then do the B7 flash before B5). The PASSes include the failed units (`service.failed`), the link (`eth0.link`) and throttling (`soc.throttled`) | all |
 | 5 | +5V cold, multimeter; compare with EXT5V | at most 5.25 V (R25 is 1 %); `soc.ext5v` PASS | `soc.ext5v` |
 | 6 | `cat /proc/cmdline` | contains `console=ttyAMA10,115200n8` | |
-| 7 | `charger.telemetry` and `charger.settings` details | vbat matches the bench supply; `charger.settings` shows the defaults (3.1) | `charger.*` |
+| 7 | `charger.telemetry` and `charger.settings` details | vbat matches the bench supply; `charger.settings` shows the defaults (3.1), on a later board the service targets | `charger.*` |
 | 8 | J9 header overlays: `pinctrl get 4,18,19`, `ls /dev/spidev*`, `ls /sys/bus/w1/devices` | 18 and 19 in their PWM0 function (channels 2/3), 4 held by 1-Wire (`w1_bus_master1` listed); no `/dev/spidev*`, so SPI0 keeps GPIO8/11 (SWD, I6) free ([07](docs/wiki/07-Deployment-View.md), 7.2) | |
 
 ### B5 GPIO24/25
@@ -373,8 +373,8 @@ Camera order and encoder load: [08](docs/wiki/08-Crosscutting-Concepts.md), 8.11
 
 Preconditions: J6 empty (no bench supply, no pack). The PoE injector or switch connects
 only the workstation and the board. Before enabling writes, re-check the LTC4162 facts
-against the current ADI datasheet revision; the code follows Rev A
-([11 Risks](docs/wiki/11-Risks-and-Technical-Debt.md), 11.2).
+against the current ADI datasheet revision; the code follows Rev A (compared 2026-12-02: still
+Rev A, 10/18; [11 Risks](docs/wiki/11-Risks-and-Technical-Debt.md), 11.2).
 
 | # | Action | Pass | board-check |
 |---|---|---|---|
@@ -383,9 +383,9 @@ against the current ADI datasheet revision; the code follows Rev A
 | 3 | `tools board-check --json`, save as `board-check-<board>-B9-before.json` | type 4 (GPIO6 low, GPIO12 low) | `poe.type` |
 | 4 | vin in the details | about 24 V (Ag59824: 23.25-24.8 V) | `charger.telemetry` |
 | 5 | `chem_cells` | LAD and 5 cells (PASS) while the charger is enabled (`en_chg`, `system_status` bit 8). Without a pack it may stay at 0 cells (WARN); then check at B10 | `i2c.ltc4162` |
-| 6 | Register check | the defaults (3.1) | `charger.settings` |
+| 6 | Register check | the defaults (3.1), on a later board the service targets | `charger.settings` |
 | 7 | Optional: VOL on GPIO6 and GPIO12 with the Type 4 PSE | record | |
-| 8 | Owner: set `CHARGER_WRITES_ENABLED = True` in `software/src/rov_firmware/sensors/charger.py`, run the software gate, sync with the dev loop (CLAUDE.md), restart the service. Commit it (owner) so the next image keeps it | the journal logs the rewrites; the PSE does not trip | |
+| 8 | First board only (done 2026-12-02): owner: set `CHARGER_WRITES_ENABLED = True` in `software/src/rov_firmware/sensors/charger.py`, run the software gate, sync with the dev loop (CLAUDE.md), restart the service. Commit it (owner) so the next image keeps it | the journal logs the rewrites; the PSE does not trip | |
 | 9 | Stop the service; `tools board-check --json`, save as `board-check-<board>-B9-after.json` | `matches` "service targets (type4, normal)": input limit 2.625 A (code 41) | `charger.settings` |
 | 10 | PoE off and on (full power cycle), then the journal | the service rewrites all five settings (`en_jeita` reads 1 after the reset) | |
 | 11 | Type 2 PSE, if available: repeat 3 and 9 | type 2 (GPIO6 low, GPIO12 high); `matches` "service targets (type2, normal)": input limit 0.9375 A (code 14) | `poe.type`, `charger.settings` |
@@ -573,7 +573,7 @@ Copy this section once per board.
 | B4 | +5V cold (meter) | ≤ 5.25 | | V | | |
 | B4 | EXT5V_V (`soc.ext5v`) | PASS | | V | | |
 | B4 | `/proc/cmdline` console | ttyAMA10 | | | | |
-| B4 | Charger settings | the defaults (3.1) | | | | |
+| B4 | Charger settings | the defaults (3.1); later board: the service targets | | | | |
 | B4 | `pinctrl get 4,18,19`, no `/dev/spidev*` | as B4 row 8 | | | | |
 | B5 | GPIO24 low events, 10 cold boots | 0 | | | | |
 | B5 | GPIO25 low events, 10 cold boots | 0 | | | | |
@@ -612,7 +612,7 @@ Copy this section once per board.
 | B9 | Type 4: GPIO6 / GPIO12 | low / low | | | | |
 | B9 | vin | ≈ 24 | | V | | |
 | B9 | chem / cell_count | LAD / 5 (or 0 without pack) | | | | |
-| B9 | Settings before writes | the defaults (3.1) | `board-check-<board>-B9-before.json` | | | |
+| B9 | Settings before writes | the defaults (3.1); later board: the service targets | `board-check-<board>-B9-before.json` | | | |
 | B9 | GPIO6 / GPIO12 VOL (optional) | record | | V | | |
 | B9 | Settings after writes, Type 4 | service targets (type4, normal) | `board-check-<board>-B9-after.json` | | | |
 | B9 | Rewrite after power cycle | all five | | | | |

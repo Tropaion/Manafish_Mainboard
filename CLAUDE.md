@@ -49,8 +49,9 @@ install and rollback over the tether (wiki 7.7).
   recommendations only.
 - LTC4162, WSEN-PADS and SHT45 addresses, scales and bits come from the
   datasheet (LTC4162 also cross-checked against Linux `ltc4162-l-charger.c`),
-  never from memory. Charger writes stay disabled until bring-up step B9,
-  except the `force_telemetry_on` read-modify-write.
+  never from memory. Charger writes were disabled until bring-up step B9
+  (only the `force_telemetry_on` read-modify-write); the owner enabled them
+  at B9 step 8 (2026-12-02, `CHARGER_WRITES_ENABLED = True`).
 - Commit messages: plain capitalised sentences, imperative, no type prefix; the
   body says why.
 

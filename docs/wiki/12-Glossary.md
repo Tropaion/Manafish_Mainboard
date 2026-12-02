@@ -49,7 +49,7 @@ Terms and abbreviations used across these docs. Status labels are explained on
 | ESC power switch (GP14 / ESC_PWR_EN) | Q3 driven by the photovoltaic MOSFET driver IC16 from GP14. Connects the battery to J14 (both ESCs). Static, no current limit. |
 | ESC_POWER | MCU request 0x26, payload u32 0/1 **[done]**. Never answered with NOT_READY. |
 | FRD | Forward-right-down body frame of the IMU data. Level means acceleration of about (0, 0, -9.81) m/s². |
-| `force_telemetry_on` | LTC4162 `config_bits` (0x14) bit 2. Keeps the measurement system running on battery only. The one charger write allowed before B9. |
+| `force_telemetry_on` | LTC4162 `config_bits` (0x14) bit 2. Keeps the measurement system running on battery only. The only charger write while `CHARGER_WRITES_ENABLED` is False. |
 | go2rtc | Streaming server on the CM5. Streams `cam` (camera 1) **[upstream]** and `cam2` (camera 2) **[done]**, each started by its first viewer; API :1984, WebRTC :8555. |
 | health bits | ATTITUDE `health_flags`: bit 0 IMU healthy, bit 1 pressure healthy, bit 2 output permitted by all gates, bit 3 raw override **[upstream]**. Bits 4-6: ESC power state 0 absent, 1 off (hold), 2 off (ready), 3 starting or arming, 4 on, 5 stopping **[done]**. The host reads only bits 0 and 3 today. |
 | HELLO | Host frame 0x01 that opens a session. The MCU neutralizes outputs and needs a settings commit before control. |

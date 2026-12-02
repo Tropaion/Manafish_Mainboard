@@ -266,7 +266,7 @@ sequenceDiagram
     CM->>L: read 0x3A-0x3F, 0x34, 0x35, 0x39, 0x43, 0x4A
     CM->>P: pins, system_status, die and hull temperature, chem_cells
     P-->>CM: PoE type, derating, targets (en_jeita 0, vcharge 31, icharge 19, input code, suspend)
-    alt CHARGER_WRITES_ENABLED, from B9
+    alt CHARGER_WRITES_ENABLED (on since B9 step 8)
       CM->>L: read back 0x29 first, then 0x1B, 0x1A, 0x15, 0x14, rewrite on mismatch
       Note over CM,L: en_jeita reads 1 = chip reset, rewrite all five in this order
     end
