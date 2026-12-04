@@ -19,7 +19,15 @@ import * as m from '@/paraglide/messages';
 import { isActionAvailable } from '@/stores/capabilityAvailability';
 import { invokeAction } from '@/tauri/capabilities';
 
+import {
+  ChargeLimitMenu,
+  chargeLimit,
+  chargerFault,
+  chargerReadout,
+  NO_BATTERY,
+} from './ChargeLimitMenu';
 import { PoeLimitMenu, poeLimit, poeReadout } from './PoeLimitMenu';
+import { NONE, stateText } from './readoutText';
 import { CapabilityWidget, useCapabilityReading } from './widgets/CapabilityWidget';
 import { readingStateLabel } from './widgets/readingFreshness';
 
@@ -31,9 +39,11 @@ import { readingStateLabel } from './widgets/readingFreshness';
  * from "on" or "ramping"; its value is green while on, yellow while ramping.
  * The PoE readout opens a menu that sets the charger's input limit by PSE
  * type (rov.poeLimit.set); a type set by hand shows with an asterisk in yellow.
+ * The charger readout opens a menu that caps the charge current
+ * (rov.chargeLimit.set); below 2.0 A it shows an asterisk in yellow, and a
+ * missing pack shows as "No pack" in grey.
  * Other readings and displays fall back to the generic CapabilityWidget.
  */
-const NONE = '—';
 const never = (): boolean => false;
 const noClass = (): string => '';
 const noAction = (): string => '';
@@ -46,21 +56,13 @@ type Spec = {
   valueClass?: (value: unknown) => string;
   /** The action a click sends for this value, or '' when a click does nothing. */
   action?: (value: unknown) => string;
-  /** Wraps the readout in its own control (the PoE limit menu). */
+  /** Wraps the readout in its own control (the PoE or charge limit menu). */
   Trigger?: Component<{
     preview: () => boolean;
     value: () => unknown;
     title: () => string;
     children: JSX.Element;
   }>;
-};
-
-const stateText = (states: Record<string, () => string>, value: unknown): string => {
-  if (typeof value !== 'string') {
-    return NONE;
-  }
-  const state = states[value];
-  return state ? state() : value;
 };
 
 const lookup = (table: Record<string, string>, value: unknown): string =>
@@ -90,17 +92,12 @@ const ESC_POWER_ACTIONS: Record<string, string> = {
   on: 'rov.escPower.off',
 };
 
-const CHARGER_STATES: Record<string, () => string> = {
-  charger_suspended: () => NONE,
-  battery_detection: m.overlay_mainboard_charger_detecting,
-  precharge: m.overlay_mainboard_charger_precharge,
-  cc_cv_charge: m.overlay_mainboard_charger_charging,
-  ntc_pause: m.overlay_mainboard_charger_paused,
-  timer_term: m.overlay_mainboard_charger_full,
-  c_over_x_term: m.overlay_mainboard_charger_full,
+const chargerClass = (value: unknown): string => {
+  if (value === NO_BATTERY) {
+    return 'text-muted-foreground';
+  }
+  return chargerReadout(value, chargeLimit()).limited ? 'text-yellow-500' : '';
 };
-const chargerFault = (value: unknown): boolean =>
-  typeof value === 'string' && value.endsWith('_fault');
 
 const SPECS = new Map<string, Spec>([
   [
@@ -119,11 +116,10 @@ const SPECS = new Map<string, Spec>([
     {
       label: m.overlay_mainboard_charger_short,
       Icon: BatteryChargingIcon,
-      format: (value): string =>
-        chargerFault(value)
-          ? m.overlay_mainboard_charger_fault()
-          : stateText(CHARGER_STATES, value),
+      format: (value): string => chargerReadout(value, chargeLimit()).text,
       critical: chargerFault,
+      valueClass: chargerClass,
+      Trigger: ChargeLimitMenu,
     },
   ],
   [

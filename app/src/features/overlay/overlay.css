@@ -107,6 +107,25 @@
 .overlay-control:hover {
   background: color-mix(in oklab, var(--color-muted) 25%, transparent);
 }
+/* Mainboard: clickable readouts (ESC power, PoE, depth) show the hand cursor
+   and a stronger hover than the built-in controls; disabled ones keep neither.
+   :not(:disabled) also matches the depth readout, which is a div. */
+.overlay-reading-action:not(:disabled) {
+  cursor: pointer;
+}
+.overlay-reading-action:not(:disabled):hover {
+  background: color-mix(in oklab, var(--color-muted) 45%, transparent);
+}
+.overlay-reading-action:disabled:hover {
+  background: transparent;
+}
+.overlay-reading-menu-arrow {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin: 0 4px 0 -6px;
+  color: var(--color-muted-foreground);
+}
 .overlay-value {
   font-family: var(--font-mono);
   font-size: 14px;

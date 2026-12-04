@@ -1,14 +1,10 @@
 import type { Component, JSX } from 'solid-js';
 
-import { Menu, MenuContent, MenuItem, MenuPositioner, MenuTrigger } from '@manafishrov/ui/menu';
-import { Portal } from 'solid-js/web';
-import CheckIcon from '~icons/material-symbols/check';
-
-import { logError } from '@/lib/log';
 import * as m from '@/paraglide/messages';
 import { capabilityStore } from '@/stores/capabilities';
-import { isActionAvailable } from '@/stores/capabilityAvailability';
-import { invokeAction } from '@/tauri/capabilities';
+
+import { ReadingMenu } from './ReadingMenu';
+import { NONE } from './readoutText';
 
 /*
  * Mainboard: the PoE readout's menu. It sets the PSE type the charger's input
@@ -19,12 +15,12 @@ import { invokeAction } from '@/tauri/capabilities';
  */
 const POE_LIMIT_READING = 'rov.poeLimit';
 const POE_LIMIT_ACTION = 'rov.poeLimit.set';
-const POE_STATES: Record<string, string> = { none: '—', unknown: '?' };
+const POE_STATES: Record<string, string> = { none: NONE, unknown: '?' };
 
 /** "type3" as "T3"; no PoE as a dash, unreadable pins as "?". */
 const poeTypeText = (value: unknown): string => {
   if (typeof value !== 'string') {
-    return '—';
+    return NONE;
   }
   return value.startsWith('type') ? `T${value.slice('type'.length)}` : (POE_STATES[value] ?? value);
 };
@@ -61,69 +57,27 @@ export const poeReadout = (
     ? { text: `${poeTypeText(limit)}*`, overridden: true }
     : { text: poeTypeText(detected), overridden: false };
 
-const PoeLimitItems: Component<{ value: () => unknown }> = (props) => (
-  <Portal>
-    <MenuPositioner>
-      <MenuContent>
-        <For each={POE_LIMIT_OPTIONS}>
-          {(option) => (
-            <MenuItem value={option.value}>
-              <CheckIcon class={`mr-2 size-4 ${option.value === poeLimit() ? '' : 'invisible'}`} />
-              {option.label(poeTypeText(props.value()))}
-            </MenuItem>
-          )}
-        </For>
-      </MenuContent>
-    </MenuPositioner>
-  </Portal>
-);
-
 /** The readout's trigger: ``value`` is rov.poeType, ``title`` the reading's own. */
 export const PoeLimitMenu: Component<{
   preview: () => boolean;
   value: () => unknown;
   title: () => string;
   children: JSX.Element;
-}> = (props) => {
-  let trigger: HTMLButtonElement | null = null;
-  const title = (): string =>
-    isSetByHand(poeLimit())
-      ? m.overlay_mainboard_poe_set_by_hand({ detected: poeTypeText(props.value()) })
-      : props.title();
-  return (
-    <Menu
-      onSelect={(details) => {
-        invokeAction(POE_LIMIT_ACTION, 'press', details.value).catch(logError);
-      }}
-      onOpenChange={(details) => {
-        /* The menu hands focus back to the button; drop it so Space or Enter
-           for a bound control cannot open the menu again. */
-        if (!details.open) {
-          requestAnimationFrame(() => {
-            if (trigger) {
-              trigger.blur();
-            }
-          });
-        }
-      }}
-    >
-      <MenuTrigger
-        asChild={(triggerProps) => (
-          <button
-            {...triggerProps()}
-            ref={(element) => {
-              trigger = element;
-            }}
-            type='button'
-            class='overlay-reading-action pointer-events-auto'
-            title={title()}
-            disabled={props.preview() || !isActionAvailable(POE_LIMIT_ACTION)}
-          >
-            {props.children}
-          </button>
-        )}
-      />
-      <PoeLimitItems value={props.value} />
-    </Menu>
-  );
-};
+}> = (props) => (
+  <ReadingMenu
+    actionId={POE_LIMIT_ACTION}
+    options={POE_LIMIT_OPTIONS.map((option) => ({
+      value: option.value,
+      label: () => option.label(poeTypeText(props.value())),
+    }))}
+    selected={() => String(poeLimit())}
+    preview={props.preview}
+    title={() =>
+      isSetByHand(poeLimit())
+        ? m.overlay_mainboard_poe_set_by_hand({ detected: poeTypeText(props.value()) })
+        : props.title()
+    }
+  >
+    {props.children}
+  </ReadingMenu>
+);

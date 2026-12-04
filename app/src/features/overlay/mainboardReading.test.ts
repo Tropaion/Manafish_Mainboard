@@ -19,6 +19,7 @@ const shown = (sourceId: string, value: unknown, unit = ''): string =>
   specOf(sourceId).format(value, unit);
 const never = (): boolean => false;
 const noAction = (): string => '';
+const noClass = (): string => '';
 
 describe('mainboard readouts', () => {
   it('cover only the mainboard readings', () => {
@@ -49,6 +50,14 @@ describe('mainboard readouts', () => {
     const { critical = never } = specOf('rov.chargerState');
     expect(critical('bat_short_fault')).toBe(true);
     expect(critical('precharge')).toBe(false);
+    expect(critical('no_battery')).toBe(false);
+  });
+
+  it('show a missing pack in grey', () => {
+    const { valueClass = noClass } = specOf('rov.chargerState');
+    expect(shown('rov.chargerState', 'no_battery')).toBe('No pack');
+    expect(valueClass('no_battery')).toBe('text-muted-foreground');
+    expect(valueClass('cc_cv_charge')).toBe('');
   });
 
   it('switch ESC power only from a definite state', () => {

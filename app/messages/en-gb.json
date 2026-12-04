@@ -911,6 +911,8 @@
   "overlay_mainboard_charger_paused": "Temp",
   "overlay_mainboard_charger_full": "Full",
   "overlay_mainboard_charger_fault": "Fault",
+  "overlay_mainboard_charger_no_pack": "No pack",
+  "overlay_mainboard_charge_limited": "Charge current limited to {amps} A",
   "overlay_mainboard_poe_short": "PoE",
   "overlay_mainboard_poe_auto": "Auto (detected {detected})",
   "overlay_mainboard_poe_set_by_hand": "Set by hand, detected {detected}",
