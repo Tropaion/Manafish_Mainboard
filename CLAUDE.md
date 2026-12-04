@@ -253,8 +253,8 @@ git subtree pull --prefix=app --squash upstream-app main -m "Update app/ to mana
   camera argument in `photo.py` and `custom_actions/sdk.py`, the `mallopt` line
   in `software/camera/manafish_camerad.cpp`, and the `imageVersion` sample in
   `software/tests/conftest.py` and `software/tests/fixtures/capability-catalog.json`;
-  the `poe_limit` field in `RovConfig` and `PartialRovConfig` (`models/config.py`, overlay PoE
-  menu, wiki 8.2);
+  the `poe_limit` and `charge_limit` fields in `RovConfig` and `PartialRovConfig`
+  (`models/config.py`, overlay PoE and charger menus, wiki 8.2);
   the in-app update's edits (wiki 8.9: the `SoftwareUpdate` models and the
   `previousImageVersion`/`rollbackAvailable`/`systemPath` DeviceInfo fields, the
   `rollbackSoftwareUpdate` message, the `softwareUpdate` status field and reading, the

@@ -31,6 +31,8 @@ RSNSB_OHM: Final = 0.010
 RSNSI_OHM: Final = 0.008
 
 # Settings, R/W.
+THERMAL_REG_START_TEMP: Final = 0x10
+THERMAL_REG_END_TEMP: Final = 0x11
 CONFIG_BITS: Final = 0x14
 IIN_LIMIT_TARGET: Final = 0x15
 CHARGE_CURRENT_SETTING: Final = 0x1A
@@ -73,6 +75,7 @@ CONFIG_BITS_FLAGS: Final = {
 IIN_LIMIT_FIELD: Final = 0x3F  # [5:0]
 CHARGE_CURRENT_FIELD: Final = 0x1F  # [4:0]
 VCHARGE_FIELD: Final = 0x1F  # [4:0]
+DIE_TEMP_CODE_FIELD: Final = 0xFFFF  # [15:0], signed like die_temp
 
 # system_status 0x39, field [8:0]; bit 6 is not documented.
 EN_CHG: Final = 1 << 8
@@ -158,16 +161,20 @@ SETTING_FIELDS: Final = {
     CHARGER_CONFIG_BITS: CHARGER_CONFIG_FIELD,
     VCHARGE_SETTING: VCHARGE_FIELD,
     CHARGE_CURRENT_SETTING: CHARGE_CURRENT_FIELD,
+    THERMAL_REG_START_TEMP: DIE_TEMP_CODE_FIELD,
+    THERMAL_REG_END_TEMP: DIE_TEMP_CODE_FIELD,
     IIN_LIMIT_TARGET: IIN_LIMIT_FIELD,
     CONFIG_BITS: CONFIG_BITS_FIELD & ~RUN_BSR,
 }
-# Power-on defaults of the five settings (DS pp.39-42): en_jeita 1, C/x 0,
-# vcharge 31 = 4.20 V/cell, charge current 31 = 3.2 A, input limit 63 = 4.0 A,
-# config_bits 0.
+# Power-on defaults of the seven settings (DS pp.39-42): en_jeita 1, C/x 0,
+# vcharge 31 = 4.20 V/cell, charge current 31 = 3.2 A, thermal regulation
+# 17897 = 120 C to 18130 = 125 C, input limit 63 = 4.0 A, config_bits 0.
 DEFAULT_SETTINGS: Final = ChargerSettings(
     charger_config_bits=EN_JEITA,
     vcharge_setting=31,
     charge_current_setting=31,
+    thermal_reg_start_temp=17897,
+    thermal_reg_end_temp=18130,
     iin_limit_target=63,
     config_bits=0,
 )
@@ -207,6 +214,21 @@ def charge_current_amps(code: int) -> float:
     return (code + 1) * CHARGE_CURRENT_V_PER_STEP / RSNSB_OHM
 
 
+def charge_current_code(amps: float) -> int:
+    """Amps to the nearest ``charge_current_setting`` code (inverse of the above)."""
+    return round(amps * RSNSB_OHM / CHARGE_CURRENT_V_PER_STEP) - 1
+
+
+def die_temp_code(celsius: float) -> int:
+    """Degrees C to the nearest die_temp code (the unit of 0x10/0x11)."""
+    return round((celsius - DIE_C_OFFSET) / DIE_C_PER_LSB)
+
+
+def die_temp_celsius(code: int) -> float:
+    """A die_temp code to degrees C."""
+    return code * DIE_C_PER_LSB + DIE_C_OFFSET
+
+
 def charge_voltage_per_cell(code: int) -> float:
     """``vcharge_setting`` code to volts per cell (31 = 4.2 V, 23 = 4.1 V)."""
     return VCHARGE_BASE_V + code * VCHARGE_STEP_V
@@ -218,13 +240,16 @@ def flag_names(value: int, names: dict[int, str]) -> list[str]:
 
 
 def describe_settings(settings: ChargerSettings) -> str:
-    """The five settings as codes and units, for logs and board-check."""
+    """The seven settings as codes and units, for logs and board-check."""
     suspended = bool(settings.config_bits & SUSPEND_CHARGER)
     return (
         f"vcharge code {settings.vcharge_setting} = "
         f"{charge_voltage_per_cell(settings.vcharge_setting):.4f} V/cell, "
         f"charge code {settings.charge_current_setting} = "
         f"{charge_current_amps(settings.charge_current_setting):.1f} A, "
+        "thermal regulation "
+        f"{die_temp_celsius(settings.thermal_reg_start_temp):.1f}-"
+        f"{die_temp_celsius(settings.thermal_reg_end_temp):.1f} C, "
         f"input code {settings.iin_limit_target} = "
         f"{input_limit_amps(settings.iin_limit_target):.4f} A, "
         f"en_jeita {settings.charger_config_bits & EN_JEITA}, "
@@ -273,7 +298,7 @@ class Ltc4162:
             vout_v=self._signed(VOUT) * VOUT_V_PER_LSB,
             ibat_a=self._signed(IBAT) * SENSE_V_PER_LSB / RSNSB_OHM,
             iin_a=self._signed(IIN) * SENSE_V_PER_LSB / RSNSI_OHM,
-            die_temp_c=self._signed(DIE_TEMP) * DIE_C_PER_LSB + DIE_C_OFFSET,
+            die_temp_c=die_temp_celsius(self._signed(DIE_TEMP)),
             charger_state=self._read(CHARGER_STATE) & CHARGER_STATE_FIELD,
             charge_status=self._read(CHARGE_STATUS) & CHARGE_STATUS_FIELD,
             system_status=self._read(SYSTEM_STATUS) & SYSTEM_STATUS_FIELD,
@@ -287,11 +312,13 @@ class Ltc4162:
         return self._read(register) & SETTING_FIELDS[register]
 
     def read_settings(self) -> ChargerSettings:
-        """Read the five settings registers, each masked to its writable field."""
+        """Read the seven settings registers, each masked to its writable field."""
         return ChargerSettings(
             charger_config_bits=self._read_setting(CHARGER_CONFIG_BITS),
             vcharge_setting=self._read_setting(VCHARGE_SETTING),
             charge_current_setting=self._read_setting(CHARGE_CURRENT_SETTING),
+            thermal_reg_start_temp=self._read_setting(THERMAL_REG_START_TEMP),
+            thermal_reg_end_temp=self._read_setting(THERMAL_REG_END_TEMP),
             iin_limit_target=self._read_setting(IIN_LIMIT_TARGET),
             config_bits=self._read_setting(CONFIG_BITS),
         )
@@ -325,12 +352,15 @@ class Ltc4162:
 
         0x29 is handled first. ``en_jeita`` reading 1 means the chip reset (or was
         never configured), so every register is rewritten in order: 0x29, 0x1B,
-        0x1A, 0x15, 0x14. ``run_bsr`` is ignored in the 0x14 comparison.
+        0x1A, 0x10, 0x11, 0x15, 0x14. ``run_bsr`` is ignored in the 0x14
+        comparison.
         """
         wanted = {
             CHARGER_CONFIG_BITS: targets.charger_config_bits,
             VCHARGE_SETTING: targets.vcharge_setting,
             CHARGE_CURRENT_SETTING: targets.charge_current_setting,
+            THERMAL_REG_START_TEMP: targets.thermal_reg_start_temp,
+            THERMAL_REG_END_TEMP: targets.thermal_reg_end_temp,
             IIN_LIMIT_TARGET: targets.iin_limit_target,
             CONFIG_BITS: targets.config_bits,
         }

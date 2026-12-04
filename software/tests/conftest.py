@@ -262,7 +262,7 @@ class FakeLtc4162:
 
     Settings reset to their defaults on ``power_cycle``. While en_jeita (0x29
     bit 0) is set, JEITA overwrites 0x1A/0x1B every 11 ms, so a write there is
-    lost at once. Only the five settings registers the CM5 may write are
+    lost at once. Only the seven settings registers the CM5 may write are
     accepted; anything else fails the test.
     """
 
@@ -271,6 +271,8 @@ class FakeLtc4162:
         0x15: DEFAULT_SETTINGS.iin_limit_target,  # 63
         0x1A: DEFAULT_SETTINGS.charge_current_setting,  # 31
         0x1B: DEFAULT_SETTINGS.vcharge_setting,  # 31
+        0x10: DEFAULT_SETTINGS.thermal_reg_start_temp,  # 17897 = 120 C
+        0x11: DEFAULT_SETTINGS.thermal_reg_end_temp,  # 18130 = 125 C
         0x29: DEFAULT_SETTINGS.charger_config_bits,  # en_jeita
     }
     WRITABLE = frozenset(DEFAULTS)
@@ -309,6 +311,8 @@ class FakeLtc4162:
             charger_config_bits=regs[0x29] & 0b101,
             vcharge_setting=regs[0x1B] & 0x1F,
             charge_current_setting=regs[0x1A] & 0x1F,
+            thermal_reg_start_temp=regs[0x10] & 0xFFFF,
+            thermal_reg_end_temp=regs[0x11] & 0xFFFF,
             iin_limit_target=regs[0x15] & 0x3F,
             config_bits=regs[0x14] & 0x2E,
         )

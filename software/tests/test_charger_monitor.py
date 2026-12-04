@@ -332,11 +332,11 @@ def test_with_writes_settings_are_written_jeita_off_first(writing_rig, fake_ltc4
 
     status = writing_rig.tick()
 
-    assert written(fake_ltc4162) == [0x14, 0x29, 0x1B, 0x1A, 0x15, 0x14]
+    assert written(fake_ltc4162) == [0x14, 0x29, 0x1B, 0x1A, 0x10, 0x11, 0x15, 0x14]
     settings = fake_ltc4162.settings()
     assert settings == status.targets
     assert settings.charge_current_setting == 19
-    assert settings.vcharge_setting == 31
+    assert settings.vcharge_setting == 23
     assert settings.charger_config_bits == 0
     assert settings.iin_limit_target == 6
 
@@ -367,9 +367,14 @@ def test_with_writes_a_chip_reset_rewrites_everything(writing_rig, fake_ltc4162,
 
     status = writing_rig.tick()
 
-    assert written(fake_ltc4162) == [0x14, 0x29, 0x1B, 0x1A, 0x15, 0x14]
+    assert written(fake_ltc4162) == [0x14, 0x29, 0x1B, 0x1A, 0x10, 0x11, 0x15, 0x14]
     assert fake_ltc4162.settings() == status.targets
-    assert any("en_jeita" in message for _, message in logs)
+    # The journal names every register written: BRINGUP B10 reads it.
+    assert any(
+        "en_jeita" in message
+        and message.endswith("rewrote 0x29, 0x1b, 0x1a, 0x10, 0x11, 0x15, 0x14")
+        for _, message in logs
+    )
 
 
 def test_with_writes_heat_suspends_once_and_resumes_below_the_hysteresis(

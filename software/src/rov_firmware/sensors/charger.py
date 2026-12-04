@@ -12,7 +12,7 @@ Every cycle runs in a worker thread (``asyncio.to_thread``):
    above 0; an I2C error makes the whole charger unreadable.
 4. Apply ``power_policy``: PoE presence and type, input limit, hull derating,
    chemistry check.
-5. Only with ``CHARGER_WRITES_ENABLED``: read back the five settings
+5. Only with ``CHARGER_WRITES_ENABLED``: read back the seven settings
    and rewrite what differs, 0x29 first; ``en_jeita`` reading 1 means the chip
    reset, so all of them are rewritten.
 6. Log state and fault changes and publish a new ``ChargerStatus`` in
@@ -185,6 +185,7 @@ class ChargerMonitor:
             poe=effective,
             thermal=self._thermal,
             chemistry_fault=self._chemistry_fault,
+            charge_limit_a=self._state.rov_config.charge_limit,
         )
         self._last_poe = poe
         self._apply(chip, targets)
@@ -254,13 +255,13 @@ class ChargerMonitor:
         if not self._writes_enabled:
             return
         result = chip.apply_settings(targets)
+        registers = ", ".join(f"{register:#04x}" for register in result.written)
         if result.reset_detected:
             log_warn(
                 "LTC4162 en_jeita reads 1 (chip reset or not configured yet): "
-                "rewrote 0x29, 0x1B, 0x1A, 0x15, 0x14"
+                f"rewrote {registers}"
             )
         elif result.written:
-            registers = ", ".join(f"{register:#04x}" for register in result.written)
             log_warn(f"LTC4162 read-back differed; rewrote {registers}")
 
     def _log_raw(self, raw: ChargerTelemetry) -> None:

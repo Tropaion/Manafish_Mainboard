@@ -7,6 +7,7 @@ from pathlib import Path
 import stat
 import threading
 
+from pydantic import ValidationError
 import pytest
 
 from rov_firmware.models import config as config_module
@@ -196,3 +197,37 @@ def test_poe_limit_round_trips(config_path):
     assert PartialRovConfig.model_validate({"poeLimit": "type2"}).poe_limit is (
         PoeLimit.TYPE_2
     )
+
+
+def test_charge_limit_defaults_to_2_a(config_path):
+    assert RovConfig().charge_limit == 2.0
+    raw = RovConfig().model_dump(mode="json", by_alias=True)
+    del raw["chargeLimit"]
+    config_path.write_text(json.dumps(raw))
+
+    assert RovConfig.load().charge_limit == 2.0
+
+
+def test_charge_limit_round_trips_as_a_float(config_path):
+    RovConfig(charge_limit=1.5).save()
+
+    assert json.loads(config_path.read_text())["chargeLimit"] == 1.5
+    assert RovConfig.load().charge_limit == 1.5
+    # JSON from the app may carry 1 for 1.0; it is stored as 1.0.
+    limit = PartialRovConfig.model_validate({"chargeLimit": 1}).charge_limit
+    assert limit == 1.0
+    assert isinstance(limit, float)
+
+
+@pytest.mark.parametrize("value", [3.0, 0.0, 0.7, -1.0])
+def test_charge_limit_refuses_other_values(value):
+    with pytest.raises(ValidationError, match="charge limit"):
+        PartialRovConfig(charge_limit=value)
+    with pytest.raises(ValidationError, match="charge limit"):
+        RovConfig(charge_limit=value)
+
+
+@pytest.mark.parametrize("raw", ["true", '"1.0"'])
+def test_charge_limit_refuses_booleans_and_strings(raw):
+    with pytest.raises(ValidationError):
+        PartialRovConfig.model_validate_json(f'{{"chargeLimit": {raw}}}')

@@ -1,6 +1,7 @@
 """Mainboard rov.* readings, the ESC power actions and their catalog entries (8.5)."""
 
 import asyncio
+from dataclasses import replace
 import json
 import time
 from typing import cast
@@ -95,6 +96,7 @@ def test_board_readings_from_fresh_state(rov_state):
         "chargerState": "cc_cv_charge",
         "poeType": "type3",
         "poeLimit": "auto",
+        "chargeLimit": 2.0,
         "poeInputVoltage": 24.12,
         "poeInputCurrent": 0.612,
         "chargerTemperature": 41.2,
@@ -113,6 +115,7 @@ def test_stale_or_missing_sources_read_unavailable(rov_state):
     assert readings.pop("escPower") == "unavailable"
     # A setting, not a measurement: it never goes stale.
     assert readings.pop("poeLimit") == "auto"
+    assert readings.pop("chargeLimit") == 2.0
     assert set(readings.values()) == {None}
 
 
@@ -278,3 +281,87 @@ def test_quick_poe_limit_picks_keep_the_last_one(rov_state, tmp_path):
     asyncio.run(scenario())
 
     assert rov_state.rov_config.poe_limit is PoeLimit.AUTO
+
+
+def test_charge_limit_is_reported_from_the_config(rov_state):
+    assert board_readings(rov_state)["chargeLimit"] == 2.0
+    assert READING_DEFINITIONS["chargeLimit"] == ("Charge limit", "number", "A")
+
+
+def test_charge_limit_action_is_a_number_once_action():
+    actions = {action.id: action for action in builtins.actions()}
+    action = actions["rov.chargeLimit.set"]
+    assert action.input_type == "number"
+    assert action.modes == ["once"]
+
+
+def test_charge_limit_action_persists_and_reports(rov_state, tmp_path, config_path):
+    runtime = CustomActionRuntime(rov_state, tmp_path / "custom_actions")
+
+    asyncio.run(runtime.invoke("rov.chargeLimit.set", "press", 1))
+
+    assert rov_state.rov_config.charge_limit == 1.0
+    assert json.loads(config_path.read_text())["chargeLimit"] == 1.0
+    assert board_readings(rov_state)["chargeLimit"] == 1.0
+
+
+@pytest.mark.parametrize("value", [3.0, 0.7, "fast", None])
+def test_charge_limit_action_refuses_other_values(
+    rov_state, tmp_path, config_path, value
+):
+    runtime = CustomActionRuntime(rov_state, tmp_path / "custom_actions")
+
+    with pytest.raises(ValueError):
+        asyncio.run(runtime.invoke("rov.chargeLimit.set", "press", value))
+
+    assert rov_state.rov_config.charge_limit == 2.0
+    assert not config_path.exists()
+
+
+@pytest.mark.parametrize(
+    "chip_state", [ltc4162.BAT_MISSING_FAULT, ltc4162.BATTERY_DETECTION]
+)
+def test_readings_show_no_battery_while_the_pack_is_missing_on_poe(
+    rov_state, chip_state
+):
+    now = time.monotonic()
+    fill_board_state(rov_state, now)
+    rov_state.charger = replace(rov_state.charger, charger_state=chip_state)
+    rov_state.battery = BatteryStatus(updated_at=now, pack_missing=True)
+
+    readings = board_readings(rov_state, now)
+
+    assert readings["chargerState"] == "no_battery"
+    assert readings["batteryVoltage"] is None
+    assert readings["batteryCurrent"] is None
+    # The charger's own measurements stay.
+    assert readings["poeInputVoltage"] == 24.12
+
+
+@pytest.mark.parametrize(
+    ("case", "chip_state", "shown"),
+    [
+        ("no latch", ltc4162.BAT_MISSING_FAULT, "bat_missing_fault"),
+        ("stale", ltc4162.BAT_MISSING_FAULT, "bat_missing_fault"),
+        ("no poe", ltc4162.BAT_MISSING_FAULT, "bat_missing_fault"),
+        # A real fault, or a pack plugged in whose detection fails, never hides.
+        ("latched", ltc4162.BAT_SHORT_FAULT, "bat_short_fault"),
+        ("latched", ltc4162.BAT_DETECT_FAILED_FAULT, "bat_detect_failed_fault"),
+        ("latched", 64, "cc_cv_charge"),
+    ],
+)
+def test_readings_show_the_chip_state_otherwise(rov_state, case, chip_state, shown):
+    now = time.monotonic()
+    fill_board_state(rov_state, now)
+    rov_state.charger = replace(
+        rov_state.charger, charger_state=chip_state, poe_present=case != "no poe"
+    )
+    rov_state.battery = BatteryStatus(
+        updated_at=now - 10 if case == "stale" else now,
+        pack_missing=case != "no latch",
+    )
+
+    readings = board_readings(rov_state, now)
+
+    assert readings["chargerState"] == shown
+    assert readings["batteryVoltage"] == 19.06

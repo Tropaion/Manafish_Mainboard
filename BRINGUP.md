@@ -16,7 +16,7 @@ arrive, 6 record sheet.
 | Never connect PoE while a non-sinking bench supply is on J6. | With PoE present the LTC4162 charges into J6. |
 | ESCs stay unplugged until B12. B11 uses a dummy load on J14. | The switch and the ESC power firmware are untested before B11. |
 | Plug cameras in only while the board is unpowered. The HQ camera needs the 22-to-15 cable. | [07 Deployment View](docs/wiki/07-Deployment-View.md), 7.2. |
-| Charger writes start at B9. With `CHARGER_WRITES_ENABLED = False` (`software/src/rov_firmware/sensors/charger.py`) the service writes only `force_telemetry_on`, and `tools board-check` never writes. It is True since the first board's B9 step 8 (2026-12-02), so a later board's image writes the service targets from first boot (B4): the B9 check covered the code's register facts, which every board shares, and the targets are at or below the power-on defaults (same 4.20 V/cell, lower charge current and input limit). On a later board, the steps that expect "the defaults (3.1)" from the service expect the service targets instead, and B9 step 8 is skipped. | Owner rule; registers are verified first ([08 Crosscutting Concepts](docs/wiki/08-Crosscutting-Concepts.md), 8.2). |
+| Charger writes start at B9. With `CHARGER_WRITES_ENABLED = False` (`software/src/rov_firmware/sensors/charger.py`) the service writes only `force_telemetry_on`, and `tools board-check` never writes. It is True since the first board's B9 step 8 (2026-12-02), so a later board's image writes the service targets from first boot (B4): the B9 check covered the code's register facts, which every board shares, and the targets are at or below the power-on defaults (4.10 instead of 4.20 V/cell, lower charge current and input limit, an earlier thermal regulation). On a later board, the steps that expect "the defaults (3.1)" from the service expect the service targets instead, and B9 step 8 is skipped. | Owner rule; registers are verified first ([08 Crosscutting Concepts](docs/wiki/08-Crosscutting-Concepts.md), 8.2). |
 | The owner runs every workstation `sudo`, every jumper and every hardware step. On the CM5, `sudo` takes the password `manafish`. | Owner rule (CLAUDE.md). |
 | MCU tools and scripts run only while `manafish-firmware` is stopped. `tools mcu-reset` and `tools mcu-recover` refuse until it has been stopped for 35 s. | The service owns the MCU port and re-flashes on a version mismatch ([06 Runtime View](docs/wiki/06-Runtime-View.md), 6.2). |
 | Never drive GPIO24 or GPIO25 high. GPIO25 goes low only while GPIO24 holds the MCU in reset. | GPIO25 is the MCU's flash chip select ([06 Runtime View](docs/wiki/06-Runtime-View.md), 6.3). |
@@ -103,7 +103,7 @@ scp pi@10.10.10.10:board-check.json board-check-<board>-<step>.json
 | `gpio.camera2_enable` | GPIO14 from `pinctrl get` | `op dh` and high | FAIL: config.txt, or a short on camera 2 power (J11). |
 | `usb.mcu` | sysfs USB devices with idVendor 2e8a | exactly one 0009; details: sysfs USB path, product, whether `/dev/manafish-mcu` exists | WARN: product not "Manafish Mainboard" or no symlink (wrong firmware, udev), or a 000f next to the 0009. FAIL: no 0009 (blank, in BOOTSEL, unpowered, Y1, USB lines; flash at B7), or more than one 0009 (a second RP2 device on the USB). |
 | `charger.telemetry` | vbat, vin, vout, ibat, iin, die temperature, `charger_state`, `charge_status`, `system_status` flags, `telemetry_valid` | readable and `telemetry_valid` set | WARN `telemetry_valid` clear: on battery only the charger measures only after the service has set `force_telemetry_on`; start the service, wait 10 s, stop it, run again. FAIL: see `i2c.ltc4162`. Compare the values with the step. |
-| `charger.settings` | `vcharge_setting` (V/cell), `charge_current_setting` (A), `iin_limit_target` (A), `config_bits`, `charger_config_bits` (`en_jeita`, `en_c_over_x_term`); `matches` in the details names the set they equal | readable and a known set | FAIL: unreadable. WARN when `matches` is "neither": something other than the service wrote the charger. `matches`: "power-on defaults", "power-on defaults + force_telemetry_on", "service targets (<PoE type>, <thermal level>)" ("<PoE type> set by hand" while the overlay's PoE limit, `poeLimit` in the service's `config.json`, replaces the detected type; `poe_limit` in the details; "suspended" means heat or a chemistry mismatch; "normal, chemistry fault" when only the chemistry suspended it), or "neither". Before B9 expect the defaults, from B9 (on a later board from B4) the service targets (both below). |
+| `charger.settings` | `vcharge_setting` (V/cell), `charge_current_setting` (A), `thermal_reg_start_c`/`thermal_reg_end_c` (°C), `iin_limit_target` (A), `config_bits`, `charger_config_bits` (`en_jeita`, `en_c_over_x_term`); `matches` in the details names the set they equal | readable and a known set | FAIL: unreadable. WARN when `matches` is "neither": something other than the service wrote the charger. `matches`: "power-on defaults", "power-on defaults + force_telemetry_on", "service targets (<PoE type>, <thermal level>)" ("<PoE type> set by hand" while the overlay's PoE limit, `poeLimit` in the service's `config.json`, replaces the detected type; `poe_limit` in the details; a charge limit below 2.0 A, `chargeLimit` there, adds ", 1.0 A" and is `charge_limit_a` in the details; "suspended" means heat or a chemistry mismatch; "normal, chemistry fault" when only the chemistry suspended it), or "neither". Before B9 expect the defaults, from B9 (on a later board from B4) the service targets (both below). |
 | `camera.count` | `rpicam-hello --list-cameras` (20 s timeout) | 2 cameras | WARN 1: camera 2 cable, `pinctrl get 14`. FAIL 0 or error: cables, overlays. FAIL is expected before B8. |
 | `soc.temperature` | `/sys/class/thermal/thermal_zone0/temp` | below 75 °C | WARN 75-85 °C, FAIL from 85 °C: cooling. |
 | `soc.throttled` | `vcgencmd get_throttled` | 0x0 | FAIL: a "now" bit (mask 0xF). WARN: only "occurred" bits since boot. Flags named as in `soc_monitor`. Check `soc.ext5v`, `soc.rpi_volt` and the temperature. |
@@ -117,11 +117,13 @@ scp pi@10.10.10.10:board-check.json board-check-<board>-<step>.json
 Charger settings; the steps refer to them as "the defaults (3.1)" and "the service targets":
 
 - Power-on defaults (`ltc4162.DEFAULT_SETTINGS`): vcharge 31 = 4.20 V/cell, charge current
-  31 = 3.2 A, input limit 63 = 4.0 A, `en_jeita` 1, C/x 0, `config_bits` empty. Once the
+  31 = 3.2 A, thermal regulation 120-125 °C (0x10 = 17897, 0x11 = 18130), input limit
+  63 = 4.0 A, `en_jeita` 1, C/x 0, `config_bits` empty. Once the
   service has run, `config_bits` also has `force_telemetry_on` (its only write while charger writes are disabled), so
   `matches` reads "power-on defaults + force_telemetry_on". Both count as the defaults.
-- Service targets from B9 (`power_policy.charger_targets`): 4.20 V/cell, 2.0 A, the PSE
-  type's input limit (halved while the hull reads above 45 °C or unknown), `en_jeita` 0,
+- Service targets from B9 (`power_policy.charger_targets`): 4.10 V/cell (code 23), the
+  charge limit (2.0 A by default), thermal regulation 90-100 °C (0x10 = 16484,
+  0x11 = 16949), the PSE type's input limit (halved while the hull reads above 45 °C or unknown), `en_jeita` 0,
   C/x 0, `config_bits` = `force_telemetry_on`.
 
 On the CM5 IO Board (section 5) exit code 1 is normal: `i2c.sht45`, `i2c.pads`,
@@ -387,7 +389,7 @@ Rev A, 10/18; [11 Risks](docs/wiki/11-Risks-and-Technical-Debt.md), 11.2).
 | 7 | Optional: VOL on GPIO6 and GPIO12 with the Type 4 PSE | record | |
 | 8 | First board only (done 2026-12-02): owner: set `CHARGER_WRITES_ENABLED = True` in `software/src/rov_firmware/sensors/charger.py`, run the software gate, sync with the dev loop (CLAUDE.md), restart the service. Commit it (owner) so the next image keeps it | the journal logs the rewrites; the PSE does not trip | |
 | 9 | Stop the service; `tools board-check --json`, save as `board-check-<board>-B9-after.json` | `matches` "service targets (type4, normal)": input limit 2.625 A (code 41) | `charger.settings` |
-| 10 | PoE off and on (full power cycle), then the journal | the service rewrites all five settings (`en_jeita` reads 1 after the reset) | |
+| 10 | PoE off and on (full power cycle), then the journal | the service rewrites all seven settings (`en_jeita` reads 1 after the reset) | |
 | 11 | Type 2 PSE, if available: repeat 3 and 9 | type 2 (GPIO6 low, GPIO12 high); `matches` "service targets (type2, normal)": input limit 0.9375 A (code 14) | `poe.type`, `charger.settings` |
 | 12 | iperf3 10 min each way on PoE, `ethtool -S eth0` before and after | the PSE does not trip; compare with row 1 | `eth0.errors` |
 | 13 | A non-classifying PSE (reads type 1 although it supplies more, 2026-12-02): in the app's overlay open the PoE readout and pick the type the PSE really supplies; then stop the service and run `tools board-check` | readout `T4*` in yellow; journal "PoE input limit for type4 (detected type1, setting type4)"; `matches` "service targets (type4 set by hand, normal)"; the PSE does not trip under charge load (B10) | `charger.settings` |
@@ -398,22 +400,25 @@ page, "PoE type limits".
 
 ### B10 Charger with a real 5S pack
 
-Preconditions: writes enabled (B9); the pack's charge limits checked against 4.2 V/cell
+Preconditions: writes enabled (B9); the pack's charge limits checked against 4.10 V/cell
 and 2.0 A; J14 open.
 
 | # | Action | Pass | board-check |
 |---|---|---|---|
-| 1 | Pack and PoE, magnet on: charge | CC then CV (`charge_status` constant_current, then constant_voltage); ibat at most 2.0 A; vbat towards 21.0 V | `charger.telemetry` |
+| 1 | Pack and PoE, magnet on: charge | CC then CV (`charge_status` constant_current, then constant_voltage); ibat at most 2.0 A; vbat towards 20.5 V (4.10 V/cell); with the pack well charged the die settles near 95 °C without `charger_suspended` (thermal regulation) | `charger.telemetry` |
 | 2 | Watch the inductor, Q1/Q2 and the hull (SHT45) temperatures | record; README R1 note: "limit if hull gets too hot". The service halves the limit above 45 °C and suspends above 55 °C (die above 100 °C) | |
 | 3 | `chem_cells` with pack and PoE | LAD and 5 cells | `i2c.ltc4162` |
 | 4 | Pull and replug PoE, then the pack | charging resumes each time | |
 | 5 | PoE on, pack out: `rov.escPower.on` in the app | refused: "No battery on the charger" | |
+| 5a | PoE on, pack out, 2 minutes: the overlay's charger and battery readouts | charger "No pack" in grey, steady (no Fault/Detect flip), battery "—"; no "Battery critical" or "Battery voltage unknown" toast | |
+| 5b | Pack and PoE: set the charge limit to 1.0 A in the charger readout's menu | "Charge*" in yellow; ibat about 1.0 A within a few seconds; back to 2.0 A clears the asterisk | `charger.settings` ("…, 1.0 A" while set) |
 | 6 | Pack pulled on PoE: vbat, `charger_state`, time until the pack counts as missing; with ESC power on (J14 open) it must switch off with one warning toast | record | |
 | 7 | Magnet OFF, no PoE, after the CM5 has set `force_telemetry_on`: pack drain | record; compare with B2 | |
-| 8 | Defaults window: (1) unplug the pack with no PoE, replug it; (2) leave the magnet OFF, so the CM5 never configures the charger (the defaults (3.1)); (3) connect PoE to a part-discharged pack; (4) clamp-measure iin and ibat | a Type 4 PSE, and a Type 2/3 if available, does not trip | |
+| 7a | Do the charger settings survive a magnet cycle? Pack fitted, service ran with writes on (journal shows the targets written). Magnet OFF for 30 s, pack stays in, then magnet ON; after boot: `journalctl -b -u manafish-firmware \| grep LTC4162` | no "en_jeita reads 1 … rewrote 0x29, 0x1b, 0x1a, 0x10, 0x11, 0x15, 0x14" line: the chip kept 4.10 V/cell, the charge limit and the 90-100 °C thermal regulation while the CM5 was off. Record either way; a rewrite means the chip regulates at its defaults (120-125 °C, 3.2 A, 4.20 V/cell) whenever the CM5 is off (wiki 11) | `charger.settings` matches the service targets |
+| 8 | Defaults window: (1) unplug the pack with no PoE, replug it; (2) leave the magnet OFF, so the CM5 never configures the charger (the defaults (3.1)); (3) connect PoE to a part-discharged pack; (4) clamp-measure iin and ibat | a Type 4 PSE, and a Type 2/3 if available, does not trip; record whether the pack protection cuts at the end of the charge (the defaults charge to 4.20 V/cell, its trip point) | |
 
-If a PSE trips in row 8, or 3.2 A exceeds the pack limit, recommend R1 16 mΩ (2.0 A input
-default) and/or R20 16 mΩ (2.0 A charge default). The owner decides. Background:
+If a PSE trips in row 8, recommend R1 16 mΩ (2.0 A input default); the owner decides. R20
+stays 10 mΩ: the pack datasheet allows 4 A charge, above the 3.2 A default (2026-12-04). Background:
 [06](docs/wiki/06-Runtime-View.md) 6.6, [11](docs/wiki/11-Risks-and-Technical-Debt.md) 11.1.
 
 ### B11 ESC switch with a dummy load on J14
@@ -622,7 +627,7 @@ Copy this section once per board.
 | B9 | `ethtool -S` with vs without PoE | compare | | | | |
 | B9 | Non-classifying PSE, type set by hand | `T4*`, "service targets (type4 set by hand, normal)" | | | | |
 | B10 | ibat max during CC | ≤ 2.0 | | A | | |
-| B10 | CC → CV, final vbat | ≈ 21.0 | | V | | |
+| B10 | CC → CV, final vbat | ≈ 20.5 | | V | | |
 | B10 | Inductor / Q1 / Q2 / hull max | record | | °C | | |
 | B10 | chem / cell_count | LAD / 5 | | | | |
 | B10 | PoE replug / pack replug: charging resumes | yes / yes | | | | |

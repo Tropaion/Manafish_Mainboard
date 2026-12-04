@@ -82,6 +82,8 @@ ACTION_DEFINITIONS = [
     ("escPower.off", "ESC power off", "none"),
     # Mainboard: the overlay's PoE menu; the value is a models.charger.PoeLimit.
     ("poeLimit.set", "Set PoE limit", "string"),
+    # Mainboard: the overlay's charger menu; amps, one of CHARGE_LIMITS_A.
+    ("chargeLimit.set", "Set charge limit", "number"),
 ]
 
 
@@ -174,6 +176,11 @@ async def _invoke_special(state: RovState, identifier: str, value: object) -> No
         # Saved and echoed like any setting; a refused save is toasted there.
         # No "unchanged" shortcut: it would read the config outside the lock.
         await handle_set_config(state, PartialRovConfig(poe_limit=PoeLimit(value)))
+    elif identifier == "rov.chargeLimit.set":
+        # As above; PartialRovConfig refuses anything but CHARGE_LIMITS_A.
+        await handle_set_config(
+            state, PartialRovConfig(charge_limit=cast(float, value))
+        )
 
 
 async def _set_esc_power(state: RovState, *, on: bool) -> None:

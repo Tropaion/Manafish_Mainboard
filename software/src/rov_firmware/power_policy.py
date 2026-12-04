@@ -19,13 +19,21 @@ from .models.charger import (
 from .sensors import ltc4162
 
 
-# Pack limits and battery behaviour confirmed by the owner on 2026-11-14 (wiki
-# 8.2): vcharge code 31 = 4.20 V/cell (21.0 V for 5S; 23 = 4.10); charge code
-# 19 = 2.0 A (0.5 C at 4000 mAh); 3.4 / 3.2 / 3.0 V/cell with automatic power-off;
-# critical never cuts thrusters. The hysteresis and the presence threshold below
-# are Phase 4 choices.
-CHARGE_VOLTAGE_CODE: Final = 31
-CHARGE_CURRENT_CODE: Final = 19
+# Pack limits and battery behaviour confirmed by the owner (wiki 8.2): vcharge
+# code 23 = 4.10 V/cell (20.5 V for 5S; 2026-12-04: the pack's protection board
+# cuts at 4.20 +- 0.03 V/cell and the chip is +-1.5 % over temperature); the
+# charge current is the overlay's charge limit, at most 2.0 A (0.5 C at
+# 4000 mAh); 3.4 / 3.2 / 3.0 V/cell with automatic power-off; critical never cuts
+# thrusters (2026-11-14). The hysteresis and the presence threshold below are
+# Phase 4 choices.
+CHARGE_VOLTAGE_CODE: Final = 23
+# The chip's own thermal regulation (0x10/0x11, owner 2026-12-04): it lowers the
+# charge current linearly from the start to zero at the end die temperature, so
+# at 2.0 A the die settles near 95 C, below the 100 C suspend in thermal_level.
+THERMAL_REG_START_C: Final = 90.0
+THERMAL_REG_END_C: Final = 100.0
+_THERMAL_REG_START_CODE: Final = ltc4162.die_temp_code(THERMAL_REG_START_C)
+_THERMAL_REG_END_CODE: Final = ltc4162.die_temp_code(THERMAL_REG_END_C)
 BATTERY_WARN_V_PER_CELL: Final = 3.4
 BATTERY_CRITICAL_V_PER_CELL: Final = 3.2
 BATTERY_SHUTDOWN_V_PER_CELL: Final = 3.0
@@ -176,6 +184,19 @@ def pack_missing_by_fault(charger: ChargerStatus) -> bool:
     )
 
 
+def shows_no_pack(charger: ChargerStatus) -> bool:
+    """One of the two states a charger without a pack alternates on PoE.
+
+    ``bat_missing_fault`` and ``battery_detection`` (about every 30 s). Only
+    while the chip shows one of them does ``BatteryStatus.pack_missing`` count:
+    any other state, a fault or a failed detection, speaks for itself.
+    """
+    return charger.charger_state in (
+        ltc4162.BAT_MISSING_FAULT,
+        ltc4162.BATTERY_DETECTION,
+    )
+
+
 def detection_failed(charger: ChargerStatus) -> bool:
     """``bat_detect_failed_fault``: no detection current (input limit or UVCL)."""
     return bool((charger.charger_state or 0) & ltc4162.BAT_DETECT_FAILED_FAULT)
@@ -211,13 +232,18 @@ def battery_presence(charger: ChargerStatus, now: float) -> BatteryPresence:
 
 
 def charger_targets(
-    *, poe: PoeType, thermal: ThermalLevel, chemistry_fault: bool
+    *,
+    poe: PoeType,
+    thermal: ThermalLevel,
+    chemistry_fault: bool,
+    charge_limit_a: float,
 ) -> ChargerSettings:
-    """The five LTC4162 settings the CM5 wants (written only while charger writes are enabled).
+    """The seven LTC4162 settings the CM5 wants (written only while charger writes are enabled).
 
     en_jeita = 0 so that 0x1A/0x1B stick; config_bits keeps force_telemetry_on,
     low-speed telemetry (see ChargerMonitor) and MPPT off, and suspends charging
-    only for heat or a confirmed chemistry mismatch.
+    only for heat or a confirmed chemistry mismatch. ``charge_limit_a`` is the
+    overlay's charge limit (``RovConfig.charge_limit``).
     """
     suspend = thermal == ThermalLevel.SUSPENDED or chemistry_fault
     config_bits = ltc4162.FORCE_TELEMETRY_ON
@@ -226,7 +252,9 @@ def charger_targets(
     return ChargerSettings(
         charger_config_bits=0,
         vcharge_setting=CHARGE_VOLTAGE_CODE,
-        charge_current_setting=CHARGE_CURRENT_CODE,
+        charge_current_setting=ltc4162.charge_current_code(charge_limit_a),
+        thermal_reg_start_temp=_THERMAL_REG_START_CODE,
+        thermal_reg_end_temp=_THERMAL_REG_END_CODE,
         iin_limit_target=input_limit_code(poe, thermal),
         config_bits=config_bits,
     )

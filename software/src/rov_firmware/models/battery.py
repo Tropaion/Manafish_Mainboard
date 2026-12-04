@@ -39,6 +39,9 @@ class BatteryStatus:
     ``voltage_ema_v`` is the 10 s EMA of the LTC4162 pack voltage (None while the
     telemetry is invalid). ``cell_voltage_v`` is the last vbat per cell that the
     level logic evaluated, that is with the motors neutral for 2 s.
+    ``pack_missing`` latches the last definite answer on PoE: set when the pack
+    reads absent (a fault, a vbat of 0 or a low vbat with the motors settled),
+    cleared only when it reads present, so battery detection does not clear it.
     """
 
     updated_at: float = 0.0
@@ -48,6 +51,7 @@ class BatteryStatus:
     voltage_ema_v: float | None = None
     cell_voltage_v: float | None = None
     evaluating: bool = False
+    pack_missing: bool = False
 
     def is_fresh(self, now: float, max_age_s: float = BATTERY_STALE_S) -> bool:
         """The monitor published this status no longer than ``max_age_s`` ago."""

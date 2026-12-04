@@ -107,13 +107,14 @@ Forced-low DShot is signal inhibition, not proof that an ESC accepts neutral. Se
 | Magnet switch | Hard cut of +5V to everything except the LTC4162 charger. The system comes up OFF after a battery or PoE connect | **[upstream]** hardware |
 | LTC4162 charger access | Userspace smbus2 on I2C1 at 0x68, at most 400 kHz; 16-bit SMBus words, low byte first; sign-extend every telemetry word; pack voltage = vbat × 192.4 µV × 5 cells. `Ltc4162` in [sensors/ltc4162.py](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/src/rov_firmware/sensors/ltc4162.py); every address, bit and scale from datasheet Rev A, cross-checked with Linux `ltc4162-l-charger.c`. I2C runs in a worker thread | **[done]** (Phase 4); on the board **[bring-up]** (B6) |
 | Charger write gate | `CHARGER_WRITES_ENABLED` in `sensors/charger.py` was False until B9 step 8 (True since 2026-12-02); with False nothing is written except the read-modify-write of `force_telemetry_on = 1` (0x14 bit 2), needed for telemetry on battery only: each cycle reads 0x14 and writes it only when the bit reads 0 | **[done]** (Phase 4); enabled in code at B9 step 8 (2026-12-02), on the board **[bring-up]** (B9) |
-| Register discipline | Write `en_jeita = 0` (0x29) before 0x1A/0x1B, else JEITA overwrites them every 11 ms. RMW of 0x14 clears `run_bsr` (bit 4). Never write 0x19 (ship mode) or undocumented addresses. Mask fields [4:0]/[5:0]. `en_jeita` reading 1 = chip reset: rewrite 0x29, 0x1B, 0x1A, 0x15, 0x14. `Ltc4162.write_setting` refuses every register but those five and any value outside its field (so neither 0x19 nor `run_bsr` can be written); the Linux integer maths is not ported (its iin wraps; a test reads code 5457 as 1.0 A) | **[done]** (Phase 4) |
+| Register discipline | Write `en_jeita = 0` (0x29) before 0x1A/0x1B, else JEITA overwrites them every 11 ms. RMW of 0x14 clears `run_bsr` (bit 4). Never write 0x19 (ship mode) or undocumented addresses. Mask fields [4:0]/[5:0]. `en_jeita` reading 1 = chip reset: rewrite 0x29, 0x1B, 0x1A, 0x10, 0x11, 0x15, 0x14. `Ltc4162.write_setting` refuses every register but those seven and any value outside its field (so neither 0x19 nor `run_bsr` can be written); the Linux integer maths is not ported (its iin wraps; a test reads code 5457 as 1.0 A) | **[done]** (Phase 4) |
 | 1 Hz read-back | `ChargerMonitor` reads back each setting and rewrites only what differs (`apply_settings`, covers a charger power loss); it logs charger state, charge status, `thermal_shutdown`/`vin_ovlo`, PoE type, derating, targets and every rewrite | **[done]** (Phase 4); active from **[bring-up]** (B9) |
 | Telemetry validity | Valid only when `telemetry_valid` (0x4A bit 0) reads 1, one slow conversion cycle (5 s plus 1 s margin) has passed since `force_telemetry_on` was set, and vbat > 0; an I2C error makes the charger unreadable; a status older than 3 s counts as unreadable (`ChargerStatus.fresh_telemetry`). Pack scaling uses a fixed 5 cells. `chem`/`cell_count` are checked only while `en_chg = 1` and `cell_count` ≠ 0: three mismatching reads in a row suspend charging until the service restarts; they never release a suspend (they read 0 without input power) | **[done]** (Phase 4) |
 | Telemetry speed | `tel_low_speed` (0x14 bit 3 = 0, the reset value, which the RMW keeps). While charging the chip converts every ~11 ms anyway; off-charge every ~5 s is enough for the 10 s and 30 s battery windows and the 10 s EMA. `tel_high_speed` costs about 2.5 mA from the pack, also while the magnet switch has the CM5 off. The cost is the 6 s wait after `force_telemetry_on` is set | **[done]** (Phase 4) |
 | PoE present | `system_status` `vin_gt_4p2v` (0x39 bit 1); `vin_gt_vbat` (bit 2) is secondary ("can charge"). Known whenever the chip answers, also without valid telemetry | **[done]** (Phase 4); **[bring-up]** (B9) |
 | PoE type | Ag59800 PoE module TYP2/TYP3 on CM5 GPIO6/GPIO12, opto, active low, `gpio=6,12=ip,pu`; read every cycle with `Rp1Gpio.read_input` (no bias flag, so the config.txt pull-ups stay) | config.txt **[done]** (Phase 3), decoding **[done]** (Phase 4); truth table on the board **[bring-up]** (B9) |
-| Charge targets | 4.2 V/cell (code 31, 21.0 V) and 2.0 A (code 19, 0.5 C at 4000 mAh), `en_jeita` = 0; named constants in [power_policy.py](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/src/rov_firmware/power_policy.py) next to the battery thresholds. 4.2 V/cell and 2.0 A confirmed by the owner (2026-11-14) | constants **[done]** (Phase 4); written from **[bring-up]** (B9) |
+| Charge targets | 4.10 V/cell (code 23, 20.5 V), the charge limit (2.0 A = code 19 by default, see below), `en_jeita` = 0; named constants in [power_policy.py](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/src/rov_firmware/power_policy.py) next to the battery thresholds. 2.0 A (0.5 C at 4000 mAh) confirmed by the owner 2026-11-14; 4.10 V/cell instead of 4.20 V on 2026-12-04: the pack (Defond DF-C1617, 21700-5S1P, INR21700-40T) has a protection board that cuts charging at 4.20 ± 0.03 V/cell, and the chip is ±0.5 % at 25 °C, ±1.5 % over temperature, so a 4.20 V target could trip it. RSNSB (R20) stays 10 mΩ: the pack allows 4 A, above the chip's 3.2 A default | constants **[done]**; 4.10 V written on the board **[bring-up]** |
+| Thermal regulation | The chip's own die limit, 0x10 `thermal_reg_start_temp` = 16484 (90.0 °C) and 0x11 `thermal_reg_end_temp` = 16949 (100.0 °C), written and read back with the other targets (defaults 17897 = 120 °C, 18130 = 125 °C; code = (T + 264.4 °C) / 0.0215 °C, the die_temp scale, datasheet Rev A). Between them the chip lowers `icharge_dac` linearly from 31 to 0, so at 2.0 A (code 19) it starts to cut near 94 °C and the die settles near 95 °C instead of reaching the service's 100 °C suspend (owner 2026-12-04, after the first 2 A charge cycled suspend and resume every minute). The Linux driver does not set these registers | **[done]**; on the board **[bring-up]** |
 | Defaults window | With the magnet OFF the CM5 never configures the charger: 4.0 A input and 3.2 A charge apply | **[bring-up]** (B10) |
 
 ### PoE type limits
@@ -145,6 +146,36 @@ charger writes are on **[bring-up]** (B9).
 
 The limit throttles only charge current. The VSYS load passes through unlimited, so the PSE
 stays safe only while that load alone fits the budget **[bring-up]** (B9, B10).
+
+### Charge limit
+
+The overlay's charger readout opens a menu (0.5, 1.0, 1.5, 2.0 A) that caps the charge
+current, for example to charge cooler on the bench. It is stored as `chargeLimit` (amps, a
+JSON number) in `config.json` through the normal config path (action `rov.chargeLimit.set`,
+input type number; reading `rov.chargeLimit`, unit A); `RovConfig` refuses any other value.
+The default 2.0 A is the owner's limit above. The target code is amps / 0.1 A − 1 (4, 9, 14,
+19; `ltc4162.charge_current_code`). A heat or chemistry suspend still wins, and the input
+limit still throttles below it. Below 2.0 A the readout shows an asterisk in yellow
+("Charge*") with the tooltip "Charge current limited to 1.0 A" **[done]**; on the charger from
+**[bring-up]**.
+
+### Missing pack on PoE
+
+With PoE and no pack the charger retries battery detection about every 30 s, so its state
+alternates `bat_missing_fault` and `battery_detection`, and vbat reads 0 or the detection
+voltage (about 21 V). `LowBatteryMonitor` latches a missing pack
+(`BatteryStatus.pack_missing`): set when the pack reads absent for sure (`bat_missing_fault`,
+a vbat of 0, or a low vbat with the motors settled; a low vbat under thrust is sag),
+cleared only when it reads present, so detection does not clear it. The latch counts only
+while the chip shows one of those two states (`power_policy.shows_no_pack`); then vbat does
+not count and "Battery voltage unknown" is not toasted. Any other unknown presence, such as
+a failed detection with a pack fitted, keeps the low-battery levels running. A missing pack
+drops any low-battery level to normal without a toast (the journal logs it). While it is latched and PoE is present,
+`rov.chargerState` reads `no_battery` in place of `bat_missing_fault` and
+`battery_detection` (the overlay shows "No pack" in grey), and `rov.batteryVoltage` and `rov.batteryCurrent` are null.
+Every other state shows as is, so a real fault, or a pack whose detection fails, stays red
+"Fault"; the ESC power refusal also names the missing pack through detection **[done]**; on
+the board **[bring-up]**.
 
 ### Derating and low battery
 
@@ -296,7 +327,7 @@ unplugged and hardware BOOTSEL recovers one that does not enumerate before the f
 `direction_input_valid()` for the battery monitor) and `pico_protocol.py` (0x26, health
 bits); `esc_firmware.py`;
 `esc_recovery.py`; `rov_state.py`; `models/config.py` (`pico` → `pico2`, camera defaults,
-fsync, the `poe_limit` field in `RovConfig` and `PartialRovConfig`); `websocket/receive/config.py` (save in a worker thread); `tools/__init__.py` and
+fsync, the `poe_limit` and `charge_limit` fields in `RovConfig` and `PartialRovConfig`); `websocket/receive/config.py` (save in a worker thread); `tools/__init__.py` and
 `tools/test_thrusters.py`; `nix/camera.nix` (1280×960 / 4500000 fallbacks, libav with
 `ffmpeg-headless`, camera index, `LIBCAMERA_LOG_LEVELS`, a `photo-$((CAMERA + 1)).sock` per camera, photo-1.sock and photo-2.sock) and
 `nix/firmware.nix` (`"$@"` in the tools wrapper); and the upstream tests and fixture they

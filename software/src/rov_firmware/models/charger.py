@@ -44,6 +44,12 @@ class PoeLimit(StrEnum):
     TYPE_4 = "type4"
 
 
+# The charge currents the overlay's charger menu offers, in amps (RSNSB 10 mOhm,
+# 100 mA per code). 2.0 A = 0.5 C at 4000 mAh, the owner's limit (wiki 8.2).
+CHARGE_LIMITS_A = (0.5, 1.0, 1.5, 2.0)
+DEFAULT_CHARGE_LIMIT_A = 2.0
+
+
 class ThermalLevel(IntEnum):
     """Charger derating from hull (SHT45) and LTC4162 die temperature."""
 
@@ -77,11 +83,18 @@ class ChargerTelemetry:
 
 @dataclass(frozen=True, slots=True)
 class ChargerSettings:
-    """The five LTC4162 settings registers as field-masked codes (policy targets)."""
+    """The seven LTC4162 settings registers as field-masked codes (policy targets).
+
+    ``thermal_reg_start_temp``/``thermal_reg_end_temp`` are die_temp codes
+    (``ltc4162.die_temp_code``): the chip caps ``icharge_dac`` from 31 at the
+    start to 0 at the end temperature.
+    """
 
     charger_config_bits: int
     vcharge_setting: int
     charge_current_setting: int
+    thermal_reg_start_temp: int
+    thermal_reg_end_temp: int
     iin_limit_target: int
     config_bits: int
 

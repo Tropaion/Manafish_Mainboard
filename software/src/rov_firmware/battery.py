@@ -58,6 +58,7 @@ from .power_policy import (
     battery_presence,
     detection_failed,
     pack_missing_by_fault,
+    shows_no_pack,
 )
 
 
@@ -83,6 +84,10 @@ AUTO_OFF_RETRY_S: Final = 10.0
 SHUTDOWN_RETRY_S: Final = 60.0
 BATTERY_TOAST_ID: Final = "battery"
 CHARGER_UNREADABLE: Final = "Charger unreadable, ESC power blocked"
+NO_BATTERY: Final = (
+    "No battery on the charger: with PoE alone ESC power stays off. "
+    "Plug in the battery."
+)
 DETECTION_FAILED: Final = (
     "The charger cannot source power for battery detection (input limit or input "
     "undervoltage); it retries every 30 s."
@@ -237,6 +242,7 @@ class LowBatteryMonitor:
         self._evaluated_at: float | None = None
         self._neutral_since: float | None = None
         self._present_since: float | None = None
+        self._pack_missing = False
         self._ema_v: float | None = None
         self._ema_sample_at = 0.0
         self._cell_v: float | None = None
@@ -269,10 +275,7 @@ class LowBatteryMonitor:
             BatteryPresence.ABSENT
         ):
             return None
-        return (
-            "No battery on the charger: with PoE alone ESC power stays off. "
-            "Plug in the battery."
-        )
+        return NO_BATTERY
 
     def charger_blocker(self) -> str | None:
         """Block while the LTC4162 telemetry is not valid and fresh."""
@@ -293,11 +296,14 @@ class LowBatteryMonitor:
         if not battery.is_fresh(now):
             return "The battery monitor has not reported recently."
         presence = battery_presence(self._state.charger, now)
-        if presence == BatteryPresence.ABSENT:
-            return self.pack_blocker()
-        if presence == BatteryPresence.UNKNOWN:
-            if detection_failed(self._state.charger):
-                return DETECTION_FAILED
+        unknown = presence == BatteryPresence.UNKNOWN
+        if unknown and detection_failed(self._state.charger):
+            return DETECTION_FAILED
+        # Detection between two bat_missing_fault reads leaves the pack missing.
+        no_pack = battery.pack_missing and shows_no_pack(self._state.charger)
+        if presence == BatteryPresence.ABSENT or (unknown and no_pack):
+            return NO_BATTERY
+        if unknown:
             return "Battery presence is not known yet (battery detection running)."
         present_for = battery.present_for(now)
         if present_for < BATTERY_PRESENT_HOLD_S:
@@ -332,7 +338,9 @@ class LowBatteryMonitor:
             self._present_since = None
         elif self._present_since is None:
             self._present_since = now
-        evaluating = self._evaluate(now, telemetry, charger, power)
+        evaluating = self._evaluate(now, telemetry, charger, power, presence)
+        gone = self._pack_gone(now, presence)
+        self._track_pack(presence, gone=gone)
         self._track_invalid(now, telemetry, charger)
         state.battery = BatteryStatus(
             updated_at=now,
@@ -342,8 +350,9 @@ class LowBatteryMonitor:
             voltage_ema_v=self._ema_v,
             cell_voltage_v=self._cell_v,
             evaluating=evaluating,
+            pack_missing=self._pack_missing,
         )
-        await self._act(now, telemetry, presence, power)
+        await self._act(now, telemetry, power, pack_gone=gone)
 
     def _update_ema(self, telemetry: ChargerTelemetry | None, sample_at: float) -> None:
         if telemetry is None:
@@ -362,8 +371,14 @@ class LowBatteryMonitor:
         telemetry: ChargerTelemetry | None,
         charger: ChargerStatus,
         power: EscPowerState,
+        presence: BatteryPresence,
     ) -> bool:
-        """Advance the vbat windows and the level; False when vbat does not count."""
+        """Advance the vbat windows and the level; False when vbat does not count.
+
+        vbat does not count without a pack (absent, or latched missing while
+        the chip shows a no-pack state): it is 0 or the detection voltage. An
+        unknown presence with a pack, such as a failed detection, still counts.
+        """
         neutral = motor_commands_neutral(
             self._state, wall_now=self._wall_clock(), power=power
         )
@@ -371,7 +386,12 @@ class LowBatteryMonitor:
             self._neutral_since = None
         elif self._neutral_since is None:
             self._neutral_since = now
-        if telemetry is None or not self._settled(now):
+        if (
+            telemetry is None
+            or not self._settled(now)
+            or presence == BatteryPresence.ABSENT
+            or self._no_pack_now()
+        ):
             # Keep the level; every window starts again from the next sample.
             self._windows.reset()
             self._evaluated_at = None
@@ -387,6 +407,30 @@ class LowBatteryMonitor:
         if self._level != previous:
             self._level_changed(previous, telemetry)
         return True
+
+    def _no_pack_now(self) -> bool:
+        """The latch from earlier cycles, while the chip still shows no pack."""
+        return self._pack_missing and shows_no_pack(self._state.charger)
+
+    def _pack_gone(self, now: float, presence: BatteryPresence) -> bool:
+        """The pack reads absent for sure: a low vbat under thrust is sag (wiki 8.1)."""
+        return presence == BatteryPresence.ABSENT and (
+            self._settled(now) or pack_missing_by_fault(self._state.charger)
+        )
+
+    def _track_pack(self, presence: BatteryPresence, *, gone: bool) -> None:
+        """Latch a missing pack; a missing pack has no low-battery level."""
+        if presence == BatteryPresence.PRESENT:
+            self._pack_missing = False
+            return
+        if not gone:
+            return
+        self._pack_missing = True
+        if self._level != BatteryLevel.NORMAL:
+            # No toast: the operator pulled the pack, or sees "No pack".
+            log_info("Battery back to normal: no pack on the charger")
+            self._level = BatteryLevel.NORMAL
+            self._critical_toast_at = float("-inf")
 
     def _settled(self, now: float) -> bool:
         """Motors neutral for MOTORS_NEUTRAL_SETTLE_S: vbat shows the pack, no sag."""
@@ -422,7 +466,7 @@ class LowBatteryMonitor:
     def _track_invalid(
         self, now: float, telemetry: ChargerTelemetry | None, charger: ChargerStatus
     ) -> None:
-        if telemetry is not None:
+        if telemetry is not None or self._no_pack_now():
             if self._invalid_warned:
                 log_info("Battery voltage measured again")
             self._invalid_since = None
@@ -447,25 +491,22 @@ class LowBatteryMonitor:
         self,
         now: float,
         telemetry: ChargerTelemetry | None,
-        presence: BatteryPresence,
         power: EscPowerState,
+        *,
+        pack_gone: bool,
     ) -> None:
-        await self._pack_pulled_on_poe(now, presence, power)
+        await self._pack_pulled_on_poe(now, power, pack_gone=pack_gone)
         if self._level >= BatteryLevel.CRITICAL:
             self._critical(now)
         if self._level == BatteryLevel.SHUTDOWN and telemetry is not None:
             await self._shutdown(now, telemetry)
 
     async def _pack_pulled_on_poe(
-        self, now: float, presence: BatteryPresence, power: EscPowerState
+        self, now: float, power: EscPowerState, *, pack_gone: bool
     ) -> None:
         esc_power = self._state.esc_power
-        # A low vbat under thrust is sag, not a pulled pack (wiki 8.1).
-        pulled = presence == BatteryPresence.ABSENT and (
-            self._settled(now) or pack_missing_by_fault(self._state.charger)
-        )
         if (
-            not pulled
+            not pack_gone
             or power not in (EscPowerState.RAMPING, EscPowerState.ON)
             or esc_power is None
         ):

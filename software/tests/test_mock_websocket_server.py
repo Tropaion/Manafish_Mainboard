@@ -236,3 +236,42 @@ def test_poe_limit_action_drives_the_simulated_setting(monkeypatch):
     assert responses["set"]["ok"]
     assert not responses["bad"]["ok"]
     assert mock_websocket_server._board_readings(0.0)["poeLimit"] == "type2"
+
+
+def test_charge_limit_action_drives_the_simulated_setting(monkeypatch):
+    monkeypatch.setitem(mock_websocket_server.SYSTEM_STATUS, "chargeLimit", 2.0)
+    assert mock_websocket_server._board_readings(0.0)["chargeLimit"] == 2.0
+    connection = _PacedConnection(
+        [
+            _invoke("set", "rov.chargeLimit.set", 0.5),
+            _invoke("bad", "rov.chargeLimit.set", 3.0),
+        ]
+    )
+
+    asyncio.run(
+        mock_websocket_server._handle_client(cast(ServerConnection, connection))
+    )
+
+    responses = {
+        message["payload"]["requestId"]: message["payload"]
+        for message in connection.sent("capabilityResponse")
+    }
+    assert responses["set"]["ok"]
+    assert not responses["bad"]["ok"]
+    assert mock_websocket_server._board_readings(0.0)["chargeLimit"] == 0.5
+
+
+def test_charge_limit_action_without_a_value_is_refused(monkeypatch):
+    monkeypatch.setitem(mock_websocket_server.SYSTEM_STATUS, "chargeLimit", 2.0)
+    connection = _PacedConnection([_invoke("none", "rov.chargeLimit.set")])
+
+    asyncio.run(
+        mock_websocket_server._handle_client(cast(ServerConnection, connection))
+    )
+
+    responses = {
+        message["payload"]["requestId"]: message["payload"]
+        for message in connection.sent("capabilityResponse")
+    }
+    assert not responses["none"]["ok"]
+    assert mock_websocket_server._board_readings(0.0)["chargeLimit"] == 2.0

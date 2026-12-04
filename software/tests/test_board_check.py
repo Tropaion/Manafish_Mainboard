@@ -659,7 +659,7 @@ def test_unreadable_pins_match_the_targets_the_service_writes_for_unknown_poe(
     board, runner, fake_ltc4162
 ):
     runner.outputs[PINCTRL] = subprocess.CompletedProcess([], 1, "", "no gpio")
-    fake_ltc4162.regs.update({0x29: 0, 0x1A: 19, 0x15: 6, 0x14: 0x04})  # PoE present
+    fake_ltc4162.regs.update({**TARGET, 0x1A: 19, 0x15: 6, 0x14: 0x04})  # PoE present
 
     result = result_of(board, "charger.settings")
 
@@ -771,6 +771,8 @@ def test_charger_settings_at_power_on_defaults(board, fake_ltc4162):
         "vcharge_v_per_cell": 4.2,
         "charge_current_setting": 31,
         "charge_current_a": 3.2,
+        "thermal_reg_start_c": 120.4,
+        "thermal_reg_end_c": 125.4,
         "iin_limit_target": 63,
         "iin_limit_a": 4.0,
         "config_bits": [],
@@ -778,26 +780,32 @@ def test_charger_settings_at_power_on_defaults(board, fake_ltc4162):
         "en_c_over_x_term": False,
         "matches": "power-on defaults",
         "poe_limit": "auto",
+        "charge_limit_a": 2.0,
     }
     fake_ltc4162.present = False
     assert result_of(board, "charger.settings").status == Status.FAIL
+
+
+# The registers every service target set shares: JEITA off, 4.10 V/cell and the
+# 90-100 C thermal regulation window.
+TARGET = {0x29: 0, 0x1B: 23, 0x10: 16484, 0x11: 16949}
 
 
 @pytest.mark.parametrize(
     ("regs", "matches"),
     [
         ({0x14: 0x04}, "power-on defaults + force_telemetry_on"),
-        ({0x29: 0, 0x1A: 19, 0x15: 41, 0x14: 0x04}, "service targets (type4, normal)"),
-        ({0x29: 0, 0x1A: 19, 0x15: 20, 0x14: 0x04}, "service targets (type4, halved)"),
+        ({**TARGET, 0x1A: 19, 0x15: 41, 0x14: 0x04}, "service targets (type4, normal)"),
+        ({**TARGET, 0x1A: 19, 0x15: 20, 0x14: 0x04}, "service targets (type4, halved)"),
         (
-            {0x29: 0, 0x1A: 19, 0x15: 20, 0x14: 0x24},
+            {**TARGET, 0x1A: 19, 0x15: 20, 0x14: 0x24},
             "service targets (type4, suspended)",
         ),
         (
-            {0x29: 0, 0x1A: 19, 0x15: 41, 0x14: 0x24},
+            {**TARGET, 0x1A: 19, 0x15: 41, 0x14: 0x24},
             "service targets (type4, normal, chemistry fault)",
         ),
-        ({0x29: 0, 0x1A: 19, 0x15: 6, 0x14: 0x04}, "neither"),  # Type 1 limit
+        ({**TARGET, 0x1A: 19, 0x15: 6, 0x14: 0x04}, "neither"),  # Type 1 limit
     ],
 )
 def test_charger_settings_name_the_set_they_match(
@@ -834,7 +842,7 @@ def test_configured_poe_limit(tmp_path, content, expected):
 def test_charger_settings_follow_the_poe_limit_set_by_hand(board, runner, fake_ltc4162):
     runner.outputs[PINCTRL] = pinctrl({6: " 6: ip pu | hi", 12: "12: ip pu | hi"})
     board.rov_config.write_text('{"poeLimit": "type4"}')
-    fake_ltc4162.regs.update({0x29: 0, 0x1A: 19, 0x15: 41, 0x14: 0x04})
+    fake_ltc4162.regs.update({**TARGET, 0x1A: 19, 0x15: 41, 0x14: 0x04})
 
     result = result_of(board, "charger.settings")
 
@@ -848,11 +856,44 @@ def test_charger_settings_name_a_poe_limit_equal_to_the_detected_type(
 ):
     runner.outputs[PINCTRL] = pinctrl({6: " 6: ip pu | hi", 12: "12: ip pu | hi"})
     board.rov_config.write_text('{"poeLimit": "type1"}')
-    fake_ltc4162.regs.update({0x29: 0, 0x1A: 19, 0x15: 6, 0x14: 0x04})
+    fake_ltc4162.regs.update({**TARGET, 0x1A: 19, 0x15: 6, 0x14: 0x04})
 
     result = result_of(board, "charger.settings")
 
     assert result.details["matches"] == "service targets (type1 set by hand, normal)"
+
+
+@pytest.mark.parametrize(
+    ("content", "expected"),
+    [
+        ('{"chargeLimit": 1.5}', 1.5),
+        ('{"chargeLimit": 1}', 1.0),
+        ("{}", 2.0),
+        ('{"chargeLimit": 3.0}', 2.0),
+        ('{"chargeLimit": "fast"}', 2.0),
+        ("not json", 2.0),
+        ("[1]", 2.0),
+        (None, 2.0),
+    ],
+)
+def test_configured_charge_limit(tmp_path, content, expected):
+    path = tmp_path / "config.json"
+    if content is not None:
+        path.write_text(content)
+
+    assert board_check.configured_charge_limit(path) == expected
+
+
+def test_charger_settings_follow_the_stored_charge_limit(board, runner, fake_ltc4162):
+    runner.outputs[PINCTRL] = pinctrl({6: " 6: ip pu | lo", 12: "12: ip pu | lo"})
+    board.rov_config.write_text('{"chargeLimit": 1.0}')
+    fake_ltc4162.regs.update({**TARGET, 0x1A: 9, 0x15: 41, 0x14: 0x04})
+
+    result = result_of(board, "charger.settings")
+
+    assert result.status == Status.PASS
+    assert result.details["matches"] == "service targets (type4, normal, 1.0 A)"
+    assert result.details["charge_limit_a"] == 1.0
 
 
 # --- cameras ---

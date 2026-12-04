@@ -34,13 +34,15 @@ NORMAL, HALVED, SUSPENDED = (
 
 
 def test_owner_confirmable_values_are_the_wiki_defaults():
-    assert power_policy.CHARGE_VOLTAGE_CODE == 31
+    # 4.10 V/cell: the pack's protection board cuts at 4.20 +- 0.03 V (owner,
+    # 2026-12-04).
+    assert power_policy.CHARGE_VOLTAGE_CODE == 23
     assert ltc4162.charge_voltage_per_cell(power_policy.CHARGE_VOLTAGE_CODE) == (
-        pytest.approx(4.2)
+        pytest.approx(4.1)
     )
-    assert power_policy.CHARGE_CURRENT_CODE == 19
-    assert ltc4162.charge_current_amps(power_policy.CHARGE_CURRENT_CODE) == (
-        pytest.approx(2.0)
+    assert (power_policy.THERMAL_REG_START_C, power_policy.THERMAL_REG_END_C) == (
+        90.0,
+        100.0,
     )
     assert power_policy.BATTERY_WARN_V_PER_CELL == 3.4
     assert power_policy.BATTERY_CRITICAL_V_PER_CELL == 3.2
@@ -187,15 +189,35 @@ def test_chemistry_is_checked_only_while_the_charger_runs():
     assert chemistry_mismatch(en_chg, chem=4, cell_count=5) is True
 
 
-def test_targets_charge_to_4v2_per_cell_at_2a_with_jeita_off():
-    targets = charger_targets(poe=PoeType.TYPE_4, thermal=NORMAL, chemistry_fault=False)
+def test_targets_charge_to_4v1_per_cell_at_2a_with_jeita_off():
+    targets = charger_targets(
+        poe=PoeType.TYPE_4, thermal=NORMAL, chemistry_fault=False, charge_limit_a=2.0
+    )
     assert targets == ChargerSettings(
         charger_config_bits=0,
-        vcharge_setting=31,
+        vcharge_setting=23,
         charge_current_setting=19,
+        thermal_reg_start_temp=16484,
+        thermal_reg_end_temp=16949,
         iin_limit_target=41,
         config_bits=ltc4162.FORCE_TELEMETRY_ON,
     )
+
+
+@pytest.mark.parametrize(("amps", "code"), [(0.5, 4), (1.0, 9), (1.5, 14), (2.0, 19)])
+def test_the_charge_limit_sets_the_charge_current(amps, code):
+    targets = charger_targets(
+        poe=PoeType.TYPE_2, thermal=NORMAL, chemistry_fault=False, charge_limit_a=amps
+    )
+    assert targets.charge_current_setting == code
+
+
+def test_a_charge_limit_survives_a_heat_suspend():
+    targets = charger_targets(
+        poe=PoeType.TYPE_4, thermal=SUSPENDED, chemistry_fault=False, charge_limit_a=0.5
+    )
+    assert targets.config_bits & ltc4162.SUSPEND_CHARGER
+    assert targets.charge_current_setting == 4
 
 
 @pytest.mark.parametrize(
@@ -209,7 +231,7 @@ def test_targets_charge_to_4v2_per_cell_at_2a_with_jeita_off():
 )
 def test_suspend_only_on_heat_or_a_chemistry_fault(thermal, fault, suspended):
     targets = charger_targets(
-        poe=PoeType.TYPE_2, thermal=thermal, chemistry_fault=fault
+        poe=PoeType.TYPE_2, thermal=thermal, chemistry_fault=fault, charge_limit_a=2.0
     )
     assert bool(targets.config_bits & ltc4162.SUSPEND_CHARGER) is suspended
     assert targets.config_bits & ltc4162.FORCE_TELEMETRY_ON

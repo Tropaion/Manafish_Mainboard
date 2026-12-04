@@ -20,7 +20,11 @@ from rov_firmware.custom_actions.api import dispatch
 from rov_firmware.custom_actions.runtime import STATUS_PERIOD, CustomActionRuntime
 from rov_firmware.image_version import IMAGE_VERSION
 from rov_firmware.models.charger import PoeLimit
-from rov_firmware.models.config import CURRENT_FIRMWARE_VERSION, RovConfig
+from rov_firmware.models.config import (
+    CURRENT_FIRMWARE_VERSION,
+    PartialRovConfig,
+    RovConfig,
+)
 from rov_firmware.models.system import SoftwareUpdate, SoftwareUpdatePhase
 from rov_firmware.rov_state import RovState
 from tools.mock_esc_firmware import MockEscFirmware
@@ -109,6 +113,8 @@ SYSTEM_STATUS: dict[str, Any] = {
     "escPowerChangedAt": float("-inf"),
     # Mainboard PoE menu (rov.poeLimit).
     "poeLimit": "auto",
+    # Mainboard charger menu (rov.chargeLimit), amps.
+    "chargeLimit": 2.0,
 }
 
 THRUSTER_TEST_TOAST_ID = "thruster-test"
@@ -175,6 +181,19 @@ def _set_esc_power(*, on: bool) -> None:
         SYSTEM_STATUS["escPowerChangedAt"] = time.monotonic()
 
 
+def _set_mainboard_limit(identifier: str, value: Any) -> str:  # noqa: ANN401 - action JSON
+    """Store the overlay's PoE or charge limit as the ROV would; return the log line."""
+    if identifier == "rov.poeLimit.set":
+        SYSTEM_STATUS["poeLimit"] = PoeLimit(value).value
+        return f"PoE limit set to {SYSTEM_STATUS['poeLimit']}"
+    amps = PartialRovConfig(charge_limit=value).charge_limit
+    if amps is None:
+        msg = "A charge limit is required"
+        raise ValueError(msg)
+    SYSTEM_STATUS["chargeLimit"] = amps
+    return f"Charge limit set to {amps} A"
+
+
 def _board_readings(current_time: float) -> dict[str, Any]:
     """Simulate the mainboard readings: a 5S pack charging on PoE type 3."""
     return {
@@ -183,6 +202,7 @@ def _board_readings(current_time: float) -> dict[str, Any]:
         "chargerState": "cc_cv_charge",
         "poeType": "type3",
         "poeLimit": SYSTEM_STATUS["poeLimit"],
+        "chargeLimit": SYSTEM_STATUS["chargeLimit"],
         "poeInputVoltage": round(24.0 + 0.2 * math.sin(current_time / 7), 2),
         "poeInputCurrent": round(1.5 + 0.3 * math.sin(current_time / 9), 3),
         "chargerTemperature": round(45 + 3 * math.sin(current_time / 40), 1),
@@ -638,9 +658,8 @@ async def _handle_client(websocket: ServerConnection) -> None:  # noqa: C901,PLR
         elif identifier in {"rov.escPower.on", "rov.escPower.off"}:
             _set_esc_power(on=identifier.endswith(".on"))
             await send_log(f"ESC power {identifier.rsplit('.', 1)[1]} requested")
-        elif identifier == "rov.poeLimit.set":
-            SYSTEM_STATUS["poeLimit"] = PoeLimit(value).value
-            await send_log(f"PoE limit set to {SYSTEM_STATUS['poeLimit']}")
+        elif identifier in {"rov.poeLimit.set", "rov.chargeLimit.set"}:
+            await send_log(_set_mainboard_limit(identifier, value))
 
     try:
         await websocket.send(json.dumps(_config_message()))

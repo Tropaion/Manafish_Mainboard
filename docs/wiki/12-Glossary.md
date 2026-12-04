@@ -33,6 +33,7 @@ Terms and abbreviations used across these docs. Status labels are explained on
 | capability catalog | The dynamic list of readings and actions the rov_firmware service offers the app. New mainboard values (`rov.*` readings, the actions `rov.escPower.on` and `rov.escPower.off`) use it, so the app contract stays unchanged. |
 | CC/CV | Constant-current then constant-voltage charging. |
 | CDC | USB communications device class (serial). The CM5 to MCU link; Linux driver `cdc_acm`. |
+| Charge limit | The charge current cap the operator picks in the overlay's charger menu: 0.5, 1.0, 1.5 or 2.0 A (`chargeLimit` in `config.json`, 8.2). |
 | CM5 | Raspberry Pi Compute Module 5: BCM2712 SoC, RP1 I/O chip, eMMC, EEPROM bootloader. |
 | CM5 IO Board | Raspberry Pi's carrier board. Reference design for parts of the mainboard; test platform for the phase 3 spike. |
 | CM5 Lite | CM5 without eMMC, booting from an SD card. Not supported: the mainboard has no SD card slot. |
@@ -71,6 +72,7 @@ Terms and abbreviations used across these docs. Status labels are explained on
 | mock WebSocket server | `uv run tools`, "Run Mock Websocket Server Locally": app work without hardware **[upstream]**. |
 | MS5837 | Depth (pressure and temperature) sensor module on J1, I2C 0x76, read at 15 Hz **[upstream]**. |
 | nixos-raspberrypi | Flake with NixOS modules for Raspberry Pi boards; the CM5 image uses `raspberry-pi-5.base` **[done]**. |
+| No pack | The overlay's charger readout while no pack is on the charger with PoE (`rov.chargerState` = `no_battery`, latched by the battery monitor, 8.2). |
 | NOT_READY | ACK result 5. The host drops the whole session when it gets one. |
 | nRPIBOOT | CM5 pin that forces boot from USB. Jumper J7 pins 9-10. |
 | PD | Powered device: the PoE receiving side, here the Ag59800 PoE module. |

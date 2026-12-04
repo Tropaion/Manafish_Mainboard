@@ -14,8 +14,10 @@ def chip(i2c_bus):
 
 TARGETS = ChargerSettings(
     charger_config_bits=0,
-    vcharge_setting=31,
+    vcharge_setting=23,
     charge_current_setting=19,
+    thermal_reg_start_temp=16484,
+    thermal_reg_end_temp=16949,
     iin_limit_target=14,
     config_bits=ltc4162.FORCE_TELEMETRY_ON,
 )
@@ -30,6 +32,10 @@ def test_register_map_matches_the_datasheet():
         ltc4162.VCHARGE_SETTING,
         ltc4162.CHARGER_CONFIG_BITS,
     ) == (0x14, 0x15, 0x1A, 0x1B, 0x29)
+    assert (ltc4162.THERMAL_REG_START_TEMP, ltc4162.THERMAL_REG_END_TEMP) == (
+        0x10,
+        0x11,
+    )
     assert (
         ltc4162.CHARGER_STATE,
         ltc4162.CHARGE_STATUS,
@@ -122,8 +128,16 @@ def test_settings_codes_convert_with_the_board_sense_resistors():
 
 
 def test_apply_compares_only_each_writable_field(fake_ltc4162, chip):
+    # 0x10/0x11 are full 16-bit fields: nothing outside them to ignore.
     fake_ltc4162.regs.update(
-        {0x29: 0xFFFA, 0x1B: 0xFFE0 | 31, 0x1A: 0xFFE0 | 19, 0x15: 0xFFC0 | 14}
+        {
+            0x29: 0xFFFA,
+            0x1B: 0xFFE0 | 23,
+            0x1A: 0xFFE0 | 19,
+            0x10: 16484,
+            0x11: 16949,
+            0x15: 0xFFC0 | 14,
+        }
     )
     fake_ltc4162.regs[0x14] = 0xFFC1 | ltc4162.RUN_BSR | ltc4162.FORCE_TELEMETRY_ON
 
@@ -214,12 +228,14 @@ def test_apply_clears_en_jeita_first_then_writes_in_order(fake_ltc4162, chip):
     assert result.reset_detected
     assert fake_ltc4162.writes == [
         (0x29, 0x0000),
-        (0x1B, 31),
+        (0x1B, 23),
         (0x1A, 19),
+        (0x10, 16484),
+        (0x11, 16949),
         (0x15, 14),
         (0x14, ltc4162.FORCE_TELEMETRY_ON),
     ]
-    assert result.written == (0x29, 0x1B, 0x1A, 0x15, 0x14)
+    assert result.written == (0x29, 0x1B, 0x1A, 0x10, 0x11, 0x15, 0x14)
     assert fake_ltc4162.settings() == TARGETS
 
 
@@ -257,15 +273,18 @@ def test_en_jeita_reading_one_means_a_reset_and_rewrites_everything(fake_ltc4162
     chip.apply_settings(TARGETS)
     fake_ltc4162.writes.clear()
     fake_ltc4162.power_cycle()
+    fake_ltc4162.regs[0x10] = TARGETS.thermal_reg_start_temp
 
     result = chip.apply_settings(TARGETS)
 
     assert result.reset_detected
-    # 0x1B already reads its default 31 but is rewritten all the same.
+    # 0x10 already reads its target but is rewritten all the same.
     assert [register for register, _ in fake_ltc4162.writes] == [
         0x29,
         0x1B,
         0x1A,
+        0x10,
+        0x11,
         0x15,
         0x14,
     ]
@@ -275,8 +294,10 @@ def test_en_jeita_reading_one_means_a_reset_and_rewrites_everything(fake_ltc4162
 def test_targets_with_en_jeita_set_are_refused(chip, i2c_bus):
     targets = ChargerSettings(
         charger_config_bits=ltc4162.EN_JEITA,
-        vcharge_setting=31,
+        vcharge_setting=23,
         charge_current_setting=19,
+        thermal_reg_start_temp=16484,
+        thermal_reg_end_temp=16949,
         iin_limit_target=14,
         config_bits=ltc4162.FORCE_TELEMETRY_ON,
     )
@@ -294,3 +315,27 @@ def test_state_names_decode_one_hot_words():
     assert ltc4162.charge_status_name(0) == "charger_off"
     assert ltc4162.charge_status_name(2) == "constant_current"
     assert ltc4162.CHARGER_STATE_FAULTS == 4096 | 4 | 2 | 1
+
+
+def test_die_temp_code_matches_the_datasheet_defaults():
+    # DS Rev A: 17897 = 120 C (0x10 default), 18130 = 125 C (0x11 default).
+    assert ltc4162.die_temp_code(17897 * 0.0215 - 264.4) == 17897
+    assert ltc4162.die_temp_code(18130 * 0.0215 - 264.4) == 18130
+    assert ltc4162.die_temp_code(90.0) == 16484
+    assert ltc4162.die_temp_code(100.0) == 16949
+
+
+def test_charge_current_code_inverts_charge_current_amps():
+    assert [ltc4162.charge_current_code(a) for a in (0.5, 1.0, 1.5, 2.0)] == [
+        4,
+        9,
+        14,
+        19,
+    ]
+    for code in range(32):
+        assert ltc4162.charge_current_code(ltc4162.charge_current_amps(code)) == code
+
+
+def test_defaults_include_the_thermal_regulation_window():
+    assert ltc4162.DEFAULT_SETTINGS.thermal_reg_start_temp == 17897
+    assert ltc4162.DEFAULT_SETTINGS.thermal_reg_end_temp == 18130

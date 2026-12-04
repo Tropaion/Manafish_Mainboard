@@ -14,12 +14,12 @@ from typing import Annotated, Any, ClassVar
 import numpy as np
 from numpy.typing import NDArray as NumpyNDArray
 from numpydantic import NDArraySchema
-from pydantic import Field, field_validator, model_validator
+from pydantic import AfterValidator, Field, Strict, field_validator, model_validator
 
 from ..esc_recovery import fsync_directory
 from ..version import compare_semver, match_semver
 from .base import CamelCaseModel
-from .charger import PoeLimit
+from .charger import CHARGE_LIMITS_A, DEFAULT_CHARGE_LIMIT_A, PoeLimit
 
 
 _ROV_NAME_HEX_LENGTH = 4
@@ -414,6 +414,17 @@ class PartialCamera(CamelCaseModel):
         return self
 
 
+def _check_charge_limit(amps: float) -> float:
+    if amps not in CHARGE_LIMITS_A:
+        msg = f"charge limit must be one of {CHARGE_LIMITS_A} A, not {amps}"
+        raise ValueError(msg)
+    return amps
+
+
+# Mainboard: amps; strict, so true or "1.0" are refused, but a JSON 1 is 1.0.
+ChargeLimit = Annotated[float, Strict(), AfterValidator(_check_charge_limit)]
+
+
 class RovConfig(CamelCaseModel):
     """Main ROV configuration."""
 
@@ -476,6 +487,8 @@ class RovConfig(CamelCaseModel):
     # Mainboard: the PSE type the charger input limit is set for (overlay PoE
     # menu); AUTO uses the type the TYP2/TYP3 pins report.
     poe_limit: PoeLimit = PoeLimit.AUTO
+    # Mainboard: the charge current cap in amps (overlay charger menu).
+    charge_limit: ChargeLimit = DEFAULT_CHARGE_LIMIT_A
 
     @field_validator("ip_address", mode="after")
     @classmethod
@@ -617,6 +630,8 @@ class PartialRovConfig(CamelCaseModel):
     overlay: dict[str, Any] | None = None
     # Mainboard: see RovConfig.poe_limit.
     poe_limit: PoeLimit | None = None
+    # Mainboard: see RovConfig.charge_limit.
+    charge_limit: ChargeLimit | None = None
 
     @field_validator("mcu_board", mode="before")
     @classmethod

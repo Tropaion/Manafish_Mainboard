@@ -699,3 +699,114 @@ def test_run_survives_a_failing_cycle(rov_state, monkeypatch, logs):
         asyncio.run(monitor.run())
     assert ("error", "Battery monitor cycle failed: boom") in logs
     assert len(sleeps) == 2
+
+
+# No pack on PoE: the charger retries detection about every 30 s.
+
+DETECTION_CELL_V = 4.23  # 21.15 V on BAT while the charger looks for a pack
+NO_PACK = {"poe": True, "charger_state": ltc4162.BAT_MISSING_FAULT, "cell_v": 0.0}
+DETECTING = {
+    "poe": True,
+    "charger_state": ltc4162.BATTERY_DETECTION,
+    "cell_v": DETECTION_CELL_V,
+}
+
+
+def test_no_pack_on_poe_never_counts_vbat(rig):
+    rig.report(wire.ESC_POWER_OFF_READY)
+    for _ in range(4):
+        rig.tick(30, **NO_PACK)
+        rig.tick(4, **DETECTING)
+    battery = rig.state.battery
+    assert battery.level == BatteryLevel.NORMAL
+    assert battery.pack_missing
+    assert not battery.evaluating
+    assert rig.toasts == []
+
+
+def test_no_pack_with_invalid_telemetry_is_not_toasted_as_unknown(rig):
+    rig.report(wire.ESC_POWER_OFF_READY)
+    for _ in range(3):
+        rig.tick(
+            30,
+            poe=True,
+            valid=False,
+            vbat_zero=True,
+            charger_state=ltc4162.BAT_MISSING_FAULT,
+            problem="vbat reads 0",
+        )
+        rig.tick(4, **DETECTING)
+    assert rig.state.battery.pack_missing
+    assert rig.toasts == []
+
+
+def test_a_pulled_pack_drops_a_critical_level_without_a_toast(rig, logs):
+    rig.report(wire.ESC_POWER_OFF_READY)
+    rig.tick(15, poe=True, cell_v=3.1)
+    assert rig.state.battery.level == BatteryLevel.CRITICAL
+    assert rig.messages() == ["Battery critical"]
+
+    rig.tick(70, **NO_PACK)
+
+    assert rig.state.battery.level == BatteryLevel.NORMAL
+    assert rig.messages() == ["Battery critical"]
+    assert ("info", "Battery back to normal: no pack on the charger") in logs
+
+
+def test_pack_missing_latches_until_the_pack_reads_present(rig):
+    rig.tick(**NO_PACK)
+    assert rig.state.battery.pack_missing
+    # Detection, and its failure, are no answer: the latch holds.
+    rig.tick(4, **DETECTING)
+    assert rig.state.battery.pack_missing
+    rig.tick(poe=True, charger_state=ltc4162.BAT_DETECT_FAILED_FAULT, cell_v=3.9)
+    assert rig.state.battery.pack_missing
+    rig.tick(poe=True, cell_v=3.9)
+    assert not rig.state.battery.pack_missing
+
+
+def test_no_poe_clears_pack_missing(rig):
+    rig.tick(**NO_PACK)
+    rig.tick(cell_v=3.9)
+    assert rig.state.battery.presence == BatteryPresence.PRESENT
+    assert not rig.state.battery.pack_missing
+
+
+def test_thruster_sag_on_poe_keeps_the_level_and_is_no_missing_pack(rig):
+    rig.tick(15, poe=True, cell_v=3.1)
+    assert rig.state.battery.level == BatteryLevel.CRITICAL
+    rig.state.thrusters.direction_vector = np.full(8, 0.8, dtype=np.float32)
+    for _ in range(5):
+        rig.state.thrusters.last_direction_time = rig.wall
+        rig.tick(poe=True, cell_v=2.3)  # 11.5 V at BAT_IN under heavy thrust
+    assert rig.state.battery.presence == BatteryPresence.ABSENT
+    assert rig.state.battery.level == BatteryLevel.CRITICAL
+    assert not rig.state.battery.pack_missing
+
+
+def test_esc_power_refusal_names_the_missing_pack_through_detection(rig):
+    rig.report(wire.ESC_POWER_OFF_READY)
+    rig.tick(**NO_PACK)
+    rig.tick(2, **DETECTING)
+    assert "No battery" in (rig.monitor.presence_blocker() or "")
+    # A pack plugged in whose detection fails says so instead.
+    rig.tick(poe=True, charger_state=ltc4162.BAT_DETECT_FAILED_FAULT, cell_v=3.9)
+    assert rig.monitor.presence_blocker() == DETECTION_FAILED
+
+
+def test_vbat_still_counts_while_detection_fails_with_a_pack_fitted(rig):
+    # A weak PSE keeps the charger in bat_detect_failed_fault; the pack runs low.
+    rig.report(wire.ESC_POWER_OFF_READY)
+    rig.tick(10, poe=True, cell_v=3.9)
+    rig.tick(15, poe=True, cell_v=3.1, charger_state=ltc4162.BAT_DETECT_FAILED_FAULT)
+    assert rig.state.battery.presence == BatteryPresence.UNKNOWN
+    assert rig.state.battery.level == BatteryLevel.CRITICAL
+
+
+def test_battery_voltage_unknown_is_toasted_after_a_replug_into_bad_telemetry(rig):
+    rig.report(wire.ESC_POWER_OFF_READY)
+    rig.tick(**NO_PACK)
+    # Pack plugged in, then the telemetry stays invalid (not a no-pack state).
+    rig.tick(20, poe=True, valid=False, charger_state=CHARGING)
+    assert "Battery voltage unknown" in rig.messages()
+    assert "No battery" not in (rig.monitor.presence_blocker() or "")

@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Final
 from .esc_power import esc_power_state
 from .models.battery import BatteryLevel
 from .models.charger import NOT_READ_YET
+from .power_policy import shows_no_pack
 from .sensors import ltc4162
 from .soc_monitor import THROTTLED_NOW_MASK, throttled_flags
 
@@ -20,6 +21,11 @@ from .soc_monitor import THROTTLED_NOW_MASK, throttled_flags
 if TYPE_CHECKING:
     from .rov_state import RovState
 
+
+# rov.chargerState in place of the two states a charger without a pack
+# alternates on PoE (power_policy.shows_no_pack), while LowBatteryMonitor latches
+# the pack missing. Every other state, faults included, shows as is.
+NO_BATTERY: Final = "no_battery"
 
 # Reading id (without "rov.") -> (name, value type, unit), like READING_DEFINITIONS.
 BOARD_READING_DEFINITIONS: Final = {
@@ -31,6 +37,8 @@ BOARD_READING_DEFINITIONS: Final = {
     "poeType": ("PoE type", "string", None),
     # The overlay's choice for the input limit (models.charger.PoeLimit).
     "poeLimit": ("PoE limit", "string", None),
+    # The overlay's charge current cap (RovConfig.charge_limit).
+    "chargeLimit": ("Charge limit", "number", "A"),
     "poeInputVoltage": ("PoE input voltage", "number", "V"),
     "poeInputCurrent": ("PoE input current", "number", "A"),
     "chargerTemperature": ("Charger temperature", "number", "°C"),
@@ -55,18 +63,33 @@ def board_readings(state: "RovState", now: float | None = None) -> dict[str, obj
     telemetry = charger.fresh_telemetry(now)
     sht45 = state.hull.fresh_sht45(now)
     pads = state.hull.fresh_pads(now)
+    # No vbat or ibat either: 0 V or the detection voltage, detection current.
+    no_pack = (
+        state.battery.pack_missing
+        and state.battery.is_fresh(now)
+        and fresh
+        and charger.poe_present is True
+        and shows_no_pack(charger)
+    )
+    if no_pack:
+        charger_state = NO_BATTERY
+    elif fresh and charger.charger_state is not None:
+        charger_state = ltc4162.charger_state_name(charger.charger_state)
+    else:
+        charger_state = None
     return {
-        "batteryVoltage": None if telemetry is None else round(telemetry.vbat_v, 2),
-        "batteryCurrent": None if telemetry is None else round(telemetry.ibat_a, 3),
-        "chargerState": (
-            ltc4162.charger_state_name(charger.charger_state)
-            if fresh and charger.charger_state is not None
-            else None
+        "batteryVoltage": (
+            None if telemetry is None or no_pack else round(telemetry.vbat_v, 2)
         ),
+        "batteryCurrent": (
+            None if telemetry is None or no_pack else round(telemetry.ibat_a, 3)
+        ),
+        "chargerState": charger_state,
         "poeType": (
             charger.poe_type.value if fresh and charger.poe_type is not None else None
         ),
         "poeLimit": state.rov_config.poe_limit.value,
+        "chargeLimit": state.rov_config.charge_limit,
         "poeInputVoltage": None if telemetry is None else round(telemetry.vin_v, 2),
         "poeInputCurrent": None if telemetry is None else round(telemetry.iin_a, 3),
         "chargerTemperature": (

@@ -265,10 +265,10 @@ sequenceDiagram
     CM->>L: read 0x14, write it only if force_telemetry_on reads 0 (RMW, run_bsr cleared)
     CM->>L: read 0x3A-0x3F, 0x34, 0x35, 0x39, 0x43, 0x4A
     CM->>P: pins, system_status, die and hull temperature, chem_cells
-    P-->>CM: PoE type, derating, targets (en_jeita 0, vcharge 31, icharge 19, input code, suspend)
+    P-->>CM: PoE type, derating, targets (en_jeita 0, vcharge 23, charge limit code, thermal regulation 90-100 °C, input code, suspend)
     alt CHARGER_WRITES_ENABLED (on since B9 step 8)
-      CM->>L: read back 0x29 first, then 0x1B, 0x1A, 0x15, 0x14, rewrite on mismatch
-      Note over CM,L: en_jeita reads 1 = chip reset, rewrite all five in this order
+      CM->>L: read back 0x29 first, then 0x1B, 0x1A, 0x10, 0x11, 0x15, 0x14, rewrite on mismatch
+      Note over CM,L: en_jeita reads 1 = chip reset, rewrite all seven in this order
     end
     CM->>CM: log state and fault changes, publish state.charger
   end
@@ -282,9 +282,9 @@ sequenceDiagram
 | Telemetry valid | `force_telemetry_on` = 1 always (RMW of 0x14 that clears `run_bsr`, bit 4). Valid only after `telemetry_valid` (0x4A bit 0) plus one conversion wait after that write: 6 s, because `telemetry_speed` stays `tel_low_speed` (8.2); not while vbat reads 0, not after an I2C error. The die temperature counts for derating once the ADC converts, also without a pack |
 | Not a validity rule | `cell_count` reads 0 without input power. Pack voltage uses a fixed 5 cells. `chem` (0 = LAD) and `cell_count` (5) are checked only while `en_chg` (0x39 bit 8) = 1 and `cell_count` ≠ 0. Three mismatching reads in a row latch a chemistry fault that suspends charging until the service restarts; a later read never releases it |
 | Invalid telemetry | `ChargerStatus.telemetry` None with `telemetry_problem` set, charger unhealthy; ESC enable blocked ("Charger unreadable, ESC power blocked:" and the reason). `charger_state` and `vbat_zero` (vbat 0 after a full conversion) are published also without valid telemetry, for the pulled-pack check **[done]** (Phase 4) |
-| Targets | vcharge code 31 = 4.20 V/cell (21.0 V; 4.10 V would be 23), charge code 19 = 2.0 A, `en_jeita` = 0 written first (else JEITA overwrites 0x1A/0x1B every 11 ms) |
-| Derating | SHT45 > 45 °C halves the limit (also while the hull temperature is unknown); > 55 °C or die > 100 °C suspends; 5 °C hysteresis; an unknown temperature never releases a suspend |
-| Reset detect | `en_jeita` reading 1 = the chip lost its registers: rewrite 0x29, 0x1B, 0x1A, 0x15, 0x14 |
+| Targets | vcharge code 23 = 4.10 V/cell (20.5 V, 8.2), charge code from the overlay's charge limit (`chargeLimit`, 2.0 A = code 19 by default), thermal regulation 0x10 = 16484 (90 °C) and 0x11 = 16949 (100 °C), `en_jeita` = 0 written first (else JEITA overwrites 0x1A/0x1B every 11 ms) |
+| Derating | The chip itself lowers the charge current from 90 °C die to zero at 100 °C (thermal regulation). SHT45 > 45 °C halves the limit (also while the hull temperature is unknown); > 55 °C or die > 100 °C suspends as a backstop; 5 °C hysteresis; an unknown temperature never releases a suspend |
+| Reset detect | `en_jeita` reading 1 = the chip lost its registers: rewrite 0x29, 0x1B, 0x1A, 0x10, 0x11, 0x15, 0x14 |
 | Never | Write 0x19 (ship mode) or undocumented addresses; port the Linux integer maths; toggle suspend needlessly |
 | On the board | Registers verified and writes enabled at **[bring-up]** (B9); CC/CV and defaults window (4.0 A in, 3.2 A charge with the magnet off) at **[bring-up]** (B10) |
 
@@ -315,11 +315,12 @@ stateDiagram-v2
 
 | Rule | Detail |
 |---|---|
-| When vbat counts | Only after all motor commands have been neutral for 2 s (ESC power off counts as neutral); otherwise keep the level and restart every window, so each window is continuous neutral time (vbat at BAT_IN sags under thrust). Sampled at 1 Hz, so a short tap between samples is not seen; the 10 s and 30 s windows outlast one sagged 5 s conversion |
+| When vbat counts | Not without a pack (absent, or latched missing while the chip shows `bat_missing_fault` or `battery_detection`, 8.2: vbat is then 0 or the detection voltage; a failed detection with a pack still counts), and only after all motor commands have been neutral for 2 s (ESC power off counts as neutral); otherwise keep the level and restart every window, so each window is continuous neutral time (vbat at BAT_IN sags under thrust). Sampled at 1 Hz, so a short tap between samples is not seen; the 10 s and 30 s windows outlast one sagged 5 s conversion |
 | 5S thresholds | 17.0 V warn, 16.0 V critical, 15.0 V shutdown (`power_policy.py`); values and auto power-off confirmed by the owner (2026-11-14) |
 | Toasts | Warn once ("Battery low"); critical at once and every 60 s ("Battery critical"); "Battery no longer critical" on recovery; "Battery empty: powering off"; "Battery voltage unknown" after 15 s of invalid telemetry; toast id `battery` |
 | Battery % | 10 s EMA of LTC4162 vbat through the min/max config (16 / 20.5 V); ESC voltage only when the charger is unhealthy |
 | Invalid telemetry | Warn only, never power off; the level stays and every window restarts |
+| Missing pack on PoE | Latched (`BatteryStatus.pack_missing`) when the pack reads absent for sure (`bat_missing_fault`, vbat 0, or a low vbat with the motors settled), cleared only when it reads present. It drops any level to normal without a toast; while the chip shows one of those two states it silences "Battery voltage unknown" and, in place of `bat_missing_fault` and `battery_detection` only, makes `rov.chargerState` read `no_battery` and `rov.batteryVoltage` and `rov.batteryCurrent` null (8.2) |
 | Shutdown chain | Toast → pilot input cleared → 0x26 off → `wait_until_off()` → PoE checked again → `systemctl poweroff` (polkit lets `pi` do it, board.nix) → EEPROM `POWER_OFF_ON_HALT=1` drops CM5 3.3 V → MCU off → GP14 low. A failed or replaced ESC off does not stop it (it still waits for off; the halt drops GP14 anyway). It holds `mcu_flash_lock` from the toast to the power-off, so no flash starts under it, and waits while a firmware update holds the lock. While the ESC recovery journal is set it does not power off and toasts every 60 s instead (8.1, 11.2); a failed `systemctl poweroff` is toasted and retried after 60 s. Checked at **[bring-up]** (B15) |
 | Recovery from WARN or CRITICAL | Phase 4 hysteresis: 10 s at or above the threshold plus 0.1 V/cell (`BATTERY_RECOVERY_HYSTERESIS_V_PER_CELL`) |
 

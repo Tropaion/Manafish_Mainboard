@@ -272,6 +272,15 @@
       "staleAfterMs": null
     },
     {
+      "id": "rov.chargeLimit",
+      "name": "Charge limit",
+      "valueType": "number",
+      "customActionId": null,
+      "unit": "A",
+      "widget": null,
+      "staleAfterMs": null
+    },
+    {
       "id": "rov.poeInputVoltage",
       "name": "PoE input voltage",
       "valueType": "number",
@@ -517,6 +526,17 @@
       "id": "rov.poeLimit.set",
       "name": "Set PoE limit",
       "inputType": "string",
+      "customActionId": null,
+      "modes": [
+        "once"
+      ],
+      "mode": "once",
+      "intervalMs": 250
+    },
+    {
+      "id": "rov.chargeLimit.set",
+      "name": "Set charge limit",
+      "inputType": "number",
       "customActionId": null,
       "modes": [
         "once"
@@ -840,72 +860,79 @@
       "ageMs": 0
     },
     {
-      "id": "rov.poeInputVoltage",
-      "value": null,
+      "id": "rov.chargeLimit",
+      "value": 2.0,
       "sequence": 31,
       "timestamp": 0,
       "ageMs": 0
     },
     {
-      "id": "rov.poeInputCurrent",
+      "id": "rov.poeInputVoltage",
       "value": null,
       "sequence": 32,
       "timestamp": 0,
       "ageMs": 0
     },
     {
-      "id": "rov.chargerTemperature",
+      "id": "rov.poeInputCurrent",
       "value": null,
       "sequence": 33,
       "timestamp": 0,
       "ageMs": 0
     },
     {
-      "id": "rov.hullTemperature",
+      "id": "rov.chargerTemperature",
       "value": null,
       "sequence": 34,
       "timestamp": 0,
       "ageMs": 0
     },
     {
-      "id": "rov.hullHumidity",
+      "id": "rov.hullTemperature",
       "value": null,
       "sequence": 35,
       "timestamp": 0,
       "ageMs": 0
     },
     {
-      "id": "rov.hullPressure",
+      "id": "rov.hullHumidity",
       "value": null,
       "sequence": 36,
       "timestamp": 0,
       "ageMs": 0
     },
     {
-      "id": "rov.socTemperature",
+      "id": "rov.hullPressure",
       "value": null,
       "sequence": 37,
       "timestamp": 0,
       "ageMs": 0
     },
     {
+      "id": "rov.socTemperature",
+      "value": null,
+      "sequence": 38,
+      "timestamp": 0,
+      "ageMs": 0
+    },
+    {
       "id": "rov.escPower",
       "value": "unavailable",
-      "sequence": 38,
+      "sequence": 39,
       "timestamp": 0,
       "ageMs": 0
     },
     {
       "id": "dispenser.dispense.running",
       "value": false,
-      "sequence": 39,
+      "sequence": 40,
       "timestamp": 0,
       "ageMs": 0
     },
     {
       "id": "depth_logger.record.running",
       "value": false,
-      "sequence": 40,
+      "sequence": 41,
       "timestamp": 0,
       "ageMs": 0
     }

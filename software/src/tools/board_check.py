@@ -46,13 +46,14 @@ from rov_firmware.mcu_usb import (
     rp_usb_devices,
 )
 from rov_firmware.models.charger import (
+    DEFAULT_CHARGE_LIMIT_A,
     ChargerSettings,
     ChargerTelemetry,
     PoeLimit,
     PoeType,
     ThermalLevel,
 )
-from rov_firmware.models.config import RovConfig
+from rov_firmware.models.config import PartialRovConfig, RovConfig
 from rov_firmware.power_policy import (
     charger_targets,
     chemistry_mismatch,
@@ -524,17 +525,41 @@ def configured_poe_limit(path: Path) -> PoeLimit:
         return PoeLimit.AUTO
 
 
+def configured_charge_limit(path: Path) -> float:
+    """The service's ``chargeLimit`` from its config.json; 2.0 A if it cannot be read.
+
+    Read only, like ``configured_poe_limit``.
+    """
+    try:
+        raw = json.loads(path.read_text())
+        amps = raw.get("chargeLimit", DEFAULT_CHARGE_LIMIT_A)
+        # The service's own rule; ValidationError is a ValueError.
+        return (
+            PartialRovConfig(charge_limit=amps).charge_limit or DEFAULT_CHARGE_LIMIT_A
+        )
+    except (OSError, ValueError, AttributeError):
+        return DEFAULT_CHARGE_LIMIT_A
+
+
 def settings_match(
-    settings: ChargerSettings, poe: PoeType, *, by_hand: bool = False
+    settings: ChargerSettings,
+    poe: PoeType,
+    *,
+    charge_limit_a: float = DEFAULT_CHARGE_LIMIT_A,
+    by_hand: bool = False,
 ) -> str:
     """Which known set ``settings`` equals: the defaults, a service target, neither.
 
     With charger writes disabled the service sets only ``force_telemetry_on``,
     so after it has run the defaults read with that bit. With writes on it
-    writes ``charger_targets`` for the PoE type and thermal level; "suspended" is heat or a chemistry fault.
+    writes ``charger_targets`` for the PoE type, thermal level and charge limit;
+    "suspended" is heat or a chemistry fault.
     ``by_hand``: ``poe`` is the overlay's PoE limit, not the detected type.
     """
     label = f"{poe.value} set by hand" if by_hand else poe.value
+    limit_label = (
+        "" if charge_limit_a == DEFAULT_CHARGE_LIMIT_A else f", {charge_limit_a:.1f} A"
+    )
     defaults = ltc4162.DEFAULT_SETTINGS
     known = {
         "power-on defaults": defaults,
@@ -543,11 +568,20 @@ def settings_match(
         ),
     }
     for thermal in ThermalLevel:
-        name = f"service targets ({label}, {thermal.name.lower()})"
-        known[name] = charger_targets(poe=poe, thermal=thermal, chemistry_fault=False)
+        name = f"service targets ({label}, {thermal.name.lower()}{limit_label})"
+        known[name] = charger_targets(
+            poe=poe,
+            thermal=thermal,
+            chemistry_fault=False,
+            charge_limit_a=charge_limit_a,
+        )
     # A chemistry suspend with a hot hull reads like the heat suspend above.
-    known[f"service targets ({label}, normal, chemistry fault)"] = charger_targets(
-        poe=poe, thermal=ThermalLevel.NORMAL, chemistry_fault=True
+    name = f"service targets ({label}, normal, chemistry fault{limit_label})"
+    known[name] = charger_targets(
+        poe=poe,
+        thermal=ThermalLevel.NORMAL,
+        chemistry_fault=True,
+        charge_limit_a=charge_limit_a,
     )
     return next((name for name, value in known.items() if value == settings), "neither")
 
@@ -558,7 +592,10 @@ def _charger_settings(board: Board) -> Result:
     detected = _service_poe(board)
     poe = limit_type(detected, limit)
     by_hand = limit != PoeLimit.AUTO and detected != PoeType.NONE
-    matches = settings_match(settings, poe, by_hand=by_hand)
+    charge_limit = configured_charge_limit(board.rov_config)
+    matches = settings_match(
+        settings, poe, charge_limit_a=charge_limit, by_hand=by_hand
+    )
     charger_config = settings.charger_config_bits
     details: dict[str, object] = {
         "vcharge_setting": settings.vcharge_setting,
@@ -569,6 +606,12 @@ def _charger_settings(board: Board) -> Result:
         "charge_current_a": round(
             ltc4162.charge_current_amps(settings.charge_current_setting), 4
         ),
+        "thermal_reg_start_c": round(
+            ltc4162.die_temp_celsius(settings.thermal_reg_start_temp), 1
+        ),
+        "thermal_reg_end_c": round(
+            ltc4162.die_temp_celsius(settings.thermal_reg_end_temp), 1
+        ),
         "iin_limit_target": settings.iin_limit_target,
         "iin_limit_a": round(ltc4162.input_limit_amps(settings.iin_limit_target), 4),
         "config_bits": ltc4162.flag_names(
@@ -578,6 +621,7 @@ def _charger_settings(board: Board) -> Result:
         "en_c_over_x_term": bool(charger_config & ltc4162.EN_C_OVER_X_TERM),
         "matches": matches,
         "poe_limit": limit.value,
+        "charge_limit_a": charge_limit,
     }
     summary = f"{ltc4162.describe_settings(settings)}; matches {matches}"
     if matches == "neither":
