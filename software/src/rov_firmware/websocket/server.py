@@ -5,8 +5,9 @@ import json
 import logging
 import os
 from pathlib import Path
+import socket
 import time
-from typing import cast
+from typing import Final, cast
 
 from pydantic import TypeAdapter
 import websockets
@@ -42,10 +43,30 @@ from .state import websocket_state
 
 
 MAX_CONCURRENT_REQUESTS = 64
+# Mainboard: a pulled tether must free the single operator slot. websockets
+# sends its keepalive ping only after the send buffer drains, so a vanished
+# peer kept the slot until the kernel gave up retransmitting (about 15 min).
+# The kernel now drops the connection once sent data stays unacknowledged
+# this long; the 0.5 s status samples keep data in flight.
+OPERATOR_TCP_USER_TIMEOUT_MS: Final = 10_000
 
 _logger = get_local_logger()
 
 websocket_message_adapter = TypeAdapter(WebsocketMessage)
+
+
+def _drop_dead_peer(websocket: ServerConnection) -> None:
+    """Mainboard: let the kernel close a connection whose peer vanished."""
+    sock = websocket.transport.get_extra_info("socket")
+    if sock is None or not hasattr(socket, "TCP_USER_TIMEOUT"):
+        return
+    try:
+        sock.setsockopt(
+            socket.IPPROTO_TCP, socket.TCP_USER_TIMEOUT, OPERATOR_TCP_USER_TIMEOUT_MS
+        )
+    except OSError as error:
+        # A peer gone right after the handshake; the connection fails anyway.
+        log_warn(f"Could not set TCP_USER_TIMEOUT on the operator socket: {error}")
 
 
 def _custom_actions_directory() -> Path:
@@ -96,6 +117,7 @@ class WebsocketServer:
         telemetry_task: asyncio.Task[None] | None = None
         requests: set[asyncio.Task[None]] = set()
         try:
+            _drop_dead_peer(websocket)
             await flush_pending_logs()
             await self.send_frame(build_config(self.state))
             log_info(

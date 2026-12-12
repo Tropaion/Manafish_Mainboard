@@ -327,7 +327,7 @@ unplugged and hardware BOOTSEL recovers one that does not enumerate before the f
 `direction_input_valid()` for the battery monitor) and `pico_protocol.py` (0x26, health
 bits); `esc_firmware.py`;
 `esc_recovery.py`; `rov_state.py`; `models/config.py` (`pico` → `pico2`, camera defaults,
-fsync, the `poe_limit` and `charge_limit` fields in `RovConfig` and `PartialRovConfig`); `websocket/receive/config.py` (save in a worker thread); `tools/__init__.py` and
+fsync, the `poe_limit` and `charge_limit` fields in `RovConfig` and `PartialRovConfig`); `websocket/receive/config.py` (save in a worker thread); `websocket/server.py` (`TCP_USER_TIMEOUT` of 10 s on the operator socket, `test_websocket_dead_peer.py`); `tools/__init__.py` and
 `tools/test_thrusters.py`; `nix/camera.nix` (1280×960 / 4500000 fallbacks, libav with
 `ffmpeg-headless`, camera index, `LIBCAMERA_LOG_LEVELS`, a `photo-$((CAMERA + 1)).sock` per camera, photo-1.sock and photo-2.sock) and
 `nix/firmware.nix` (`"$@"` in the tools wrapper); and the upstream tests and fixture they
