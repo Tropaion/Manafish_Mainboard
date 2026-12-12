@@ -265,7 +265,7 @@ sequenceDiagram
     CM->>L: read 0x14, write it only if force_telemetry_on reads 0 (RMW, run_bsr cleared)
     CM->>L: read 0x3A-0x3F, 0x34, 0x35, 0x39, 0x43, 0x4A
     CM->>P: pins, system_status, die and hull temperature, chem_cells
-    P-->>CM: PoE type, derating, targets (en_jeita 0, vcharge 23, charge limit code, thermal regulation 90-100 °C, input code, suspend)
+    P-->>CM: PoE type, derating, targets (en_jeita 0, vcharge 23, charge limit code, thermal regulation 110-120 °C, input code, suspend)
     alt CHARGER_WRITES_ENABLED (on since B9 step 8)
       CM->>L: read back 0x29 first, then 0x1B, 0x1A, 0x10, 0x11, 0x15, 0x14, rewrite on mismatch
       Note over CM,L: en_jeita reads 1 = chip reset, rewrite all seven in this order
@@ -282,8 +282,8 @@ sequenceDiagram
 | Telemetry valid | `force_telemetry_on` = 1 always (RMW of 0x14 that clears `run_bsr`, bit 4). Valid only after `telemetry_valid` (0x4A bit 0) plus one conversion wait after that write: 6 s, because `telemetry_speed` stays `tel_low_speed` (8.2); not while vbat reads 0, not after an I2C error. The die temperature counts for derating once the ADC converts, also without a pack |
 | Not a validity rule | `cell_count` reads 0 without input power. Pack voltage uses a fixed 5 cells. `chem` (0 = LAD) and `cell_count` (5) are checked only while `en_chg` (0x39 bit 8) = 1 and `cell_count` ≠ 0. Three mismatching reads in a row latch a chemistry fault that suspends charging until the service restarts; a later read never releases it |
 | Invalid telemetry | `ChargerStatus.telemetry` None with `telemetry_problem` set, charger unhealthy; ESC enable blocked ("Charger unreadable, ESC power blocked:" and the reason). `charger_state` and `vbat_zero` (vbat 0 after a full conversion) are published also without valid telemetry, for the pulled-pack check **[done]** (Phase 4) |
-| Targets | vcharge code 23 = 4.10 V/cell (20.5 V, 8.2), charge code from the overlay's charge limit (`chargeLimit`, 2.0 A = code 19 by default), thermal regulation 0x10 = 16484 (90 °C) and 0x11 = 16949 (100 °C), `en_jeita` = 0 written first (else JEITA overwrites 0x1A/0x1B every 11 ms) |
-| Derating | The chip itself lowers the charge current from 90 °C die to zero at 100 °C (thermal regulation). SHT45 > 45 °C halves the limit (also while the hull temperature is unknown); > 55 °C or die > 100 °C suspends as a backstop; 5 °C hysteresis; an unknown temperature never releases a suspend |
+| Targets | vcharge code 23 = 4.10 V/cell (20.5 V, 8.2), charge code from the overlay's charge limit (`chargeLimit`, 2.0 A = code 19 by default), thermal regulation 0x10 = 17414 (110 °C) and 0x11 = 17879 (120 °C), `en_jeita` = 0 written first (else JEITA overwrites 0x1A/0x1B every 11 ms) |
+| Derating | The chip itself lowers the charge current from 110 °C die to zero at 120 °C (thermal regulation). SHT45 > 45 °C halves the limit (also while the hull temperature is unknown); > 55 °C or die > 120 °C suspends as a backstop; a charge limit of 0 A ("Off" in the overlay) suspends too; 5 °C hysteresis; an unknown temperature never releases a suspend |
 | Reset detect | `en_jeita` reading 1 = the chip lost its registers: rewrite 0x29, 0x1B, 0x1A, 0x10, 0x11, 0x15, 0x14 |
 | Never | Write 0x19 (ship mode) or undocumented addresses; port the Linux integer maths; toggle suspend needlessly |
 | On the board | Registers verified and writes enabled at **[bring-up]** (B9); CC/CV and defaults window (4.0 A in, 3.2 A charge with the magnet off) at **[bring-up]** (B10) |

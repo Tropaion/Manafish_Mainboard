@@ -114,7 +114,7 @@ Forced-low DShot is signal inhibition, not proof that an ESC accepts neutral. Se
 | PoE present | `system_status` `vin_gt_4p2v` (0x39 bit 1); `vin_gt_vbat` (bit 2) is secondary ("can charge"). Known whenever the chip answers, also without valid telemetry | **[done]** (Phase 4); **[bring-up]** (B9) |
 | PoE type | Ag59800 PoE module TYP2/TYP3 on CM5 GPIO6/GPIO12, opto, active low, `gpio=6,12=ip,pu`; read every cycle with `Rp1Gpio.read_input` (no bias flag, so the config.txt pull-ups stay) | config.txt **[done]** (Phase 3), decoding **[done]** (Phase 4); truth table on the board **[bring-up]** (B9) |
 | Charge targets | 4.10 V/cell (code 23, 20.5 V), the charge limit (2.0 A = code 19 by default, see below), `en_jeita` = 0; named constants in [power_policy.py](https://github.com/Tropaion/Manafish_Mainboard/blob/main/software/src/rov_firmware/power_policy.py) next to the battery thresholds. 2.0 A (0.5 C at 4000 mAh) confirmed by the owner 2026-11-14; 4.10 V/cell instead of 4.20 V on 2026-12-04: the pack (Defond DF-C1617, 21700-5S1P, INR21700-40T) has a protection board that cuts charging at 4.20 ± 0.03 V/cell, and the chip is ±0.5 % at 25 °C, ±1.5 % over temperature, so a 4.20 V target could trip it. RSNSB (R20) stays 10 mΩ: the pack allows 4 A, above the chip's 3.2 A default | constants **[done]**; 4.10 V written on the board **[bring-up]** |
-| Thermal regulation | The chip's own die limit, 0x10 `thermal_reg_start_temp` = 16484 (90.0 °C) and 0x11 `thermal_reg_end_temp` = 16949 (100.0 °C), written and read back with the other targets (defaults 17897 = 120 °C, 18130 = 125 °C; code = (T + 264.4 °C) / 0.0215 °C, the die_temp scale, datasheet Rev A). Between them the chip lowers `icharge_dac` linearly from 31 to 0, so at 2.0 A (code 19) it starts to cut near 94 °C and the die settles near 95 °C instead of reaching the service's 100 °C suspend (owner 2026-12-04, after the first 2 A charge cycled suspend and resume every minute). The Linux driver does not set these registers | **[done]**; on the board **[bring-up]** |
+| Thermal regulation | The chip's own die limit, 0x10 `thermal_reg_start_temp` = 17414 (110.0 °C) and 0x11 `thermal_reg_end_temp` = 17879 (120.0 °C), written and read back with the other targets (defaults 17897 = 120 °C, 18130 = 125 °C; code = (T + 264.4 °C) / 0.0215 °C, the die_temp scale, datasheet Rev A). Between them the chip lowers `icharge_dac` linearly from 31 to 0, so at 2.0 A (code 19) it starts to cut near 114 °C, below the service's 120 °C suspend (owner 2026-12-04, after the first 2 A charge cycled suspend and resume every minute; raised from 90-100 °C on 2026-12-13, after the die settled near 110 °C at 2.0 A with heatsinks and a 120 °C suspend). The Linux driver does not set these registers | **[done]**; on the board **[bring-up]** |
 | Defaults window | With the magnet OFF the CM5 never configures the charger: 4.0 A input and 3.2 A charge apply | **[bring-up]** (B10) |
 
 ### PoE type limits
@@ -149,14 +149,17 @@ stays safe only while that load alone fits the budget **[bring-up]** (B9, B10).
 
 ### Charge limit
 
-The overlay's charger readout opens a menu (0.5, 1.0, 1.5, 2.0 A) that caps the charge
-current, for example to charge cooler on the bench. It is stored as `chargeLimit` (amps, a
+The overlay's charger readout opens a menu (Off, 0.5, 1.0, 1.5, 2.0 A) that caps the charge
+current, for example to charge cooler on the bench, or switches charging off (0 A, owner
+2026-12-13). It is stored as `chargeLimit` (amps, a
 JSON number) in `config.json` through the normal config path (action `rov.chargeLimit.set`,
 input type number; reading `rov.chargeLimit`, unit A); `RovConfig` refuses any other value.
 The default 2.0 A is the owner's limit above. The target code is amps / 0.1 A − 1 (4, 9, 14,
-19; `ltc4162.charge_current_code`). A heat or chemistry suspend still wins, and the input
+19; `ltc4162.charge_current_code`). Off sets `suspend_charger` (0x14 bit 5, as the heat
+suspend) with charge code 0, so charging stays off across restarts. A heat or chemistry suspend still wins, and the input
 limit still throttles below it. Below 2.0 A the readout shows an asterisk in yellow
-("Charge*") with the tooltip "Charge current limited to 1.0 A" **[done]**; on the charger from
+("Charge*") with the tooltip "Charge current limited to 1.0 A", and with charging off "Off"
+in yellow with the tooltip "Charging switched off" (a missing pack or a fault still shows first) **[done]**; on the charger from
 **[bring-up]**.
 
 ### Missing pack on PoE
@@ -182,7 +185,7 @@ the board **[bring-up]**.
 | Condition | Action | Status |
 |---|---|---|
 | SHT45 hull temperature > 45 °C | Halve the input limit: the largest code at or below half the current (41 → 20, 29 → 14, 14 → 6, 6 → 2); back to full at 40 °C or below (5 °C hysteresis). An unknown hull temperature also halves | **[done]** (Phase 4) |
-| SHT45 > 55 °C or LTC4162 die > 100 °C | Suspend charging; resume only when the hull reads 50 °C or below and the die 95 °C or below, both known (an unknown temperature never releases a suspend). The hysteresis avoids needless toggles, each of which restarts detection and timers | **[done]** (Phase 4) |
+| SHT45 > 55 °C or LTC4162 die > 120 °C | Suspend charging; resume only when the hull reads 50 °C or below and the die 115 °C or below, both known (an unknown temperature never releases a suspend). The hysteresis avoids needless toggles, each of which restarts detection and timers | **[done]** (Phase 4) |
 | vbat < 3.4 V/cell for 10 s | Warn: one toast "Battery low" | **[done]** (Phase 4) |
 | vbat < 3.2 V/cell for 10 s | Critical: toast every 60 s, block new ESC enables, **never** switch ESC power off (owner decision 2026-11-14; no switch in code, ADR-17) | **[done]** (Phase 4) |
 | vbat < 3.0 V/cell for 30 s, no PoE, motors neutral | Toast, pilot input cleared, 0x26 off and `wait_until_off()` (a failed or replaced off is logged and the chain still waits), PoE checked once more, then `systemctl poweroff` (polkit lets `pi` do it); `POWER_OFF_ON_HALT=1` then drops 3.3 V and GP14. The chain holds `mcu_flash_lock` from the toast to the power-off, so no MCU or ESC flash starts under it; it waits while a firmware update holds the lock. While the ESC recovery journal is set it does not power off: no ESC power change, pilot input kept, an ERROR toast every 60 s ("Connect PoE or retry the ESC firmware update now"); the trade-off is in 11.2. A failed power-off is toasted and retried after 60 s. `AUTO_POWER_OFF_ENABLED = False` would leave only the critical toasts | **[done]** (Phase 4); chain on the board **[bring-up]** (B15) |

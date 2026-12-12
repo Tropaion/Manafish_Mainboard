@@ -787,8 +787,8 @@ def test_charger_settings_at_power_on_defaults(board, fake_ltc4162):
 
 
 # The registers every service target set shares: JEITA off, 4.10 V/cell and the
-# 90-100 C thermal regulation window.
-TARGET = {0x29: 0, 0x1B: 23, 0x10: 16484, 0x11: 16949}
+# 110-120 C thermal regulation window.
+TARGET = {0x29: 0, 0x1B: 23, 0x10: 17414, 0x11: 17879}
 
 
 @pytest.mark.parametrize(
@@ -894,6 +894,19 @@ def test_charger_settings_follow_the_stored_charge_limit(board, runner, fake_ltc
     assert result.status == Status.PASS
     assert result.details["matches"] == "service targets (type4, normal, 1.0 A)"
     assert result.details["charge_limit_a"] == 1.0
+
+
+def test_charger_settings_follow_charging_switched_off(board, runner, fake_ltc4162):
+    runner.outputs[PINCTRL] = pinctrl({6: " 6: ip pu | lo", 12: "12: ip pu | lo"})
+    board.rov_config.write_text('{"chargeLimit": 0.0}')
+    # Charge code 0 and suspend_charger with force_telemetry_on.
+    fake_ltc4162.regs.update({**TARGET, 0x1A: 0, 0x15: 41, 0x14: 0x24})
+
+    result = result_of(board, "charger.settings")
+
+    assert result.status == Status.PASS
+    assert result.details["matches"] == "service targets (type4, normal, 0.0 A)"
+    assert result.details["charge_limit_a"] == 0.0
 
 
 # --- cameras ---

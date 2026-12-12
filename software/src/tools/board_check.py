@@ -534,9 +534,9 @@ def configured_charge_limit(path: Path) -> float:
         raw = json.loads(path.read_text())
         amps = raw.get("chargeLimit", DEFAULT_CHARGE_LIMIT_A)
         # The service's own rule; ValidationError is a ValueError.
-        return (
-            PartialRovConfig(charge_limit=amps).charge_limit or DEFAULT_CHARGE_LIMIT_A
-        )
+        limit = PartialRovConfig(charge_limit=amps).charge_limit
+        # 0.0 (charging off) is a real limit, so test for None, not falsiness.
+        return DEFAULT_CHARGE_LIMIT_A if limit is None else limit
     except (OSError, ValueError, AttributeError):
         return DEFAULT_CHARGE_LIMIT_A
 

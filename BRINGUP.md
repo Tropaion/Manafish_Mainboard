@@ -122,8 +122,8 @@ Charger settings; the steps refer to them as "the defaults (3.1)" and "the servi
   service has run, `config_bits` also has `force_telemetry_on` (its only write while charger writes are disabled), so
   `matches` reads "power-on defaults + force_telemetry_on". Both count as the defaults.
 - Service targets from B9 (`power_policy.charger_targets`): 4.10 V/cell (code 23), the
-  charge limit (2.0 A by default), thermal regulation 90-100 °C (0x10 = 16484,
-  0x11 = 16949), the PSE type's input limit (halved while the hull reads above 45 °C or unknown), `en_jeita` 0,
+  charge limit (2.0 A by default), thermal regulation 110-120 °C (0x10 = 17414,
+  0x11 = 17879), the PSE type's input limit (halved while the hull reads above 45 °C or unknown), `en_jeita` 0,
   C/x 0, `config_bits` = `force_telemetry_on`.
 
 On the CM5 IO Board (section 5) exit code 1 is normal: `i2c.sht45`, `i2c.pads`,
@@ -405,8 +405,8 @@ and 2.0 A; J14 open.
 
 | # | Action | Pass | board-check |
 |---|---|---|---|
-| 1 | Pack and PoE, magnet on: charge | CC then CV (`charge_status` constant_current, then constant_voltage); ibat at most 2.0 A; vbat towards 20.5 V (4.10 V/cell); with the pack well charged the die settles near 95 °C without `charger_suspended` (thermal regulation) | `charger.telemetry` |
-| 2 | Watch the inductor, Q1/Q2 and the hull (SHT45) temperatures | record; README R1 note: "limit if hull gets too hot". The service halves the limit above 45 °C and suspends above 55 °C (die above 100 °C) | |
+| 1 | Pack and PoE, magnet on: charge | CC then CV (`charge_status` constant_current, then constant_voltage); ibat at most 2.0 A; vbat towards 20.5 V (4.10 V/cell); the die stays below 120 °C without `charger_suspended` (thermal regulation from 110 °C; with heatsinks it settled near 110 °C at 2.0 A, 2026-12-13) | `charger.telemetry` |
+| 2 | Watch the inductor, Q1/Q2 and the hull (SHT45) temperatures | record; README R1 note: "limit if hull gets too hot". The service halves the limit above 45 °C and suspends above 55 °C (die above 120 °C) | |
 | 3 | `chem_cells` with pack and PoE | LAD and 5 cells | `i2c.ltc4162` |
 | 4 | Pull and replug PoE, then the pack | charging resumes each time | |
 | 5 | PoE on, pack out: `rov.escPower.on` in the app | refused: "No battery on the charger" | |

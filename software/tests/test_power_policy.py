@@ -40,10 +40,13 @@ def test_owner_confirmable_values_are_the_wiki_defaults():
     assert ltc4162.charge_voltage_per_cell(power_policy.CHARGE_VOLTAGE_CODE) == (
         pytest.approx(4.1)
     )
+    # The chip's own regulation and the service's suspend (owner 2026-12-13:
+    # with heatsinks the die settles near 110 C at 2.0 A).
     assert (power_policy.THERMAL_REG_START_C, power_policy.THERMAL_REG_END_C) == (
-        90.0,
-        100.0,
+        110.0,
+        120.0,
     )
+    assert power_policy.DIE_SUSPEND_ABOVE_C == 120.0
     assert power_policy.BATTERY_WARN_V_PER_CELL == 3.4
     assert power_policy.BATTERY_CRITICAL_V_PER_CELL == 3.2
     assert power_policy.BATTERY_SHUTDOWN_V_PER_CELL == 3.0
@@ -151,8 +154,8 @@ def test_hull_above_55_suspends_until_it_falls_to_50():
     ]
 
 
-def test_die_above_100_suspends_until_it_falls_to_95():
-    die = [90, 100, 100.5, 97, 95.1, 95]
+def test_die_above_120_suspends_until_it_falls_to_115():
+    die = [110, 120, 120.5, 117, 115.1, 115]
     assert run_levels((25.0, t) for t in die) == [
         NORMAL,
         NORMAL,
@@ -175,7 +178,7 @@ def test_unknown_hull_temperature_halves_but_never_releases_a_suspend():
     assert thermal_level(SUSPENDED, None, 40.0) is SUSPENDED
     assert thermal_level(SUSPENDED, 45.0, None) is SUSPENDED
     assert thermal_level(NORMAL, 30.0, None) is NORMAL
-    assert thermal_level(NORMAL, None, 101.0) is SUSPENDED
+    assert thermal_level(NORMAL, None, 121.0) is SUSPENDED
 
 
 def test_chemistry_is_checked_only_while_the_charger_runs():
@@ -197,8 +200,8 @@ def test_targets_charge_to_4v1_per_cell_at_2a_with_jeita_off():
         charger_config_bits=0,
         vcharge_setting=23,
         charge_current_setting=19,
-        thermal_reg_start_temp=16484,
-        thermal_reg_end_temp=16949,
+        thermal_reg_start_temp=17414,
+        thermal_reg_end_temp=17879,
         iin_limit_target=41,
         config_bits=ltc4162.FORCE_TELEMETRY_ON,
     )
@@ -210,6 +213,16 @@ def test_the_charge_limit_sets_the_charge_current(amps, code):
         poe=PoeType.TYPE_2, thermal=NORMAL, chemistry_fault=False, charge_limit_a=amps
     )
     assert targets.charge_current_setting == code
+
+
+def test_charging_off_suspends_the_charger():
+    targets = charger_targets(
+        poe=PoeType.TYPE_4, thermal=NORMAL, chemistry_fault=False, charge_limit_a=0.0
+    )
+    assert targets.config_bits & ltc4162.SUSPEND_CHARGER
+    assert targets.config_bits & ltc4162.FORCE_TELEMETRY_ON
+    # A valid code, so the read-back compares a real setting.
+    assert targets.charge_current_setting == 0
 
 
 def test_a_charge_limit_survives_a_heat_suspend():

@@ -45,8 +45,10 @@ class PoeLimit(StrEnum):
 
 
 # The charge currents the overlay's charger menu offers, in amps (RSNSB 10 mOhm,
-# 100 mA per code). 2.0 A = 0.5 C at 4000 mAh, the owner's limit (wiki 8.2).
-CHARGE_LIMITS_A = (0.5, 1.0, 1.5, 2.0)
+# 100 mA per code). 2.0 A = 0.5 C at 4000 mAh, the owner's limit (wiki 8.2);
+# 0 A switches charging off (the charger's suspend bit).
+CHARGE_OFF_A = 0.0
+CHARGE_LIMITS_A = (CHARGE_OFF_A, 0.5, 1.0, 1.5, 2.0)
 DEFAULT_CHARGE_LIMIT_A = 2.0
 
 

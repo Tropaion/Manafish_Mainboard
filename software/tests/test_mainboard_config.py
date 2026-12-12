@@ -219,7 +219,7 @@ def test_charge_limit_round_trips_as_a_float(config_path):
     assert isinstance(limit, float)
 
 
-@pytest.mark.parametrize("value", [3.0, 0.0, 0.7, -1.0])
+@pytest.mark.parametrize("value", [3.0, 0.7, -1.0, -0.5])
 def test_charge_limit_refuses_other_values(value):
     with pytest.raises(ValidationError, match="charge limit"):
         PartialRovConfig(charge_limit=value)

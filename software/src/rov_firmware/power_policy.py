@@ -10,6 +10,7 @@ from typing import Final
 
 from .models.battery import BatteryPresence
 from .models.charger import (
+    CHARGE_OFF_A,
     ChargerSettings,
     ChargerStatus,
     PoeLimit,
@@ -27,11 +28,13 @@ from .sensors import ltc4162
 # thrusters (2026-11-14). The hysteresis and the presence threshold below are
 # Phase 4 choices.
 CHARGE_VOLTAGE_CODE: Final = 23
-# The chip's own thermal regulation (0x10/0x11, owner 2026-12-04): it lowers the
-# charge current linearly from the start to zero at the end die temperature, so
-# at 2.0 A the die settles near 95 C, below the 100 C suspend in thermal_level.
-THERMAL_REG_START_C: Final = 90.0
-THERMAL_REG_END_C: Final = 100.0
+# The chip's own thermal regulation (0x10/0x11, owner 2026-12-04, raised
+# 2026-12-13): it caps the charge current linearly from step 31 at the start to
+# zero at the end die temperature, so at 2.0 A (step 19) it lowers the current
+# from about 114 C. With heatsinks the die settled near 110 C at 2.0 A. The
+# chip's defaults are 120 and 125 C (datasheet Rev A).
+THERMAL_REG_START_C: Final = 110.0
+THERMAL_REG_END_C: Final = 120.0
 _THERMAL_REG_START_CODE: Final = ltc4162.die_temp_code(THERMAL_REG_START_C)
 _THERMAL_REG_END_CODE: Final = ltc4162.die_temp_code(THERMAL_REG_END_C)
 BATTERY_WARN_V_PER_CELL: Final = 3.4
@@ -68,12 +71,13 @@ _PIN_TABLE: Final = {
 }
 
 # Derating (no pack NTC on this board): hull above 45 C halves the input limit,
-# hull above 55 C or LTC4162 die above 100 C suspends charging; each level is
+# hull above 55 C or LTC4162 die above 120 C suspends charging; each level is
 # left only 5 C below its threshold, so noise never toggles the suspend (each
 # toggle restarts battery detection and the charge timers).
 HULL_HALVE_ABOVE_C: Final = 45.0
 HULL_SUSPEND_ABOVE_C: Final = 55.0
-DIE_SUSPEND_ABOVE_C: Final = 100.0
+# The service's backstop sits where the chip's own regulation reaches zero.
+DIE_SUSPEND_ABOVE_C: Final = THERMAL_REG_END_C
 HYSTERESIS_C: Final = 5.0
 
 # The charger_state enum that proves no pack is on the charger (the board's fixed
@@ -242,17 +246,21 @@ def charger_targets(
 
     en_jeita = 0 so that 0x1A/0x1B stick; config_bits keeps force_telemetry_on,
     low-speed telemetry (see ChargerMonitor) and MPPT off, and suspends charging
-    only for heat or a confirmed chemistry mismatch. ``charge_limit_a`` is the
-    overlay's charge limit (``RovConfig.charge_limit``).
+    for heat, a confirmed chemistry mismatch or charging switched off.
+    ``charge_limit_a`` is the overlay's charge limit (``RovConfig.charge_limit``);
+    0 A switches charging off.
     """
-    suspend = thermal == ThermalLevel.SUSPENDED or chemistry_fault
+    off = charge_limit_a == CHARGE_OFF_A
+    suspend = thermal == ThermalLevel.SUSPENDED or chemistry_fault or off
     config_bits = ltc4162.FORCE_TELEMETRY_ON
     if suspend:
         config_bits |= ltc4162.SUSPEND_CHARGER
     return ChargerSettings(
         charger_config_bits=0,
         vcharge_setting=CHARGE_VOLTAGE_CODE,
-        charge_current_setting=ltc4162.charge_current_code(charge_limit_a),
+        charge_current_setting=0
+        if off
+        else ltc4162.charge_current_code(charge_limit_a),
         thermal_reg_start_temp=_THERMAL_REG_START_CODE,
         thermal_reg_end_temp=_THERMAL_REG_END_CODE,
         iin_limit_target=input_limit_code(poe, thermal),

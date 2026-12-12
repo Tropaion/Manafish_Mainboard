@@ -305,7 +305,16 @@ def test_charge_limit_action_persists_and_reports(rov_state, tmp_path, config_pa
     assert board_readings(rov_state)["chargeLimit"] == 1.0
 
 
-@pytest.mark.parametrize("value", [3.0, 0.7, "fast", None])
+def test_charging_off_is_a_charge_limit_of_zero(rov_state, tmp_path, config_path):
+    runtime = CustomActionRuntime(rov_state, tmp_path / "custom_actions")
+
+    asyncio.run(runtime.invoke("rov.chargeLimit.set", "press", 0))
+
+    assert rov_state.rov_config.charge_limit == 0.0
+    assert json.loads(config_path.read_text())["chargeLimit"] == 0.0
+
+
+@pytest.mark.parametrize("value", [3.0, 0.7, -0.5, "fast", None])
 def test_charge_limit_action_refuses_other_values(
     rov_state, tmp_path, config_path, value
 ):
