@@ -125,6 +125,7 @@ describe('mainboard default overlay layout', () => {
       ['battery-voltage', 'reading', 'rov.batteryVoltage'],
       ['charger-state', 'reading', 'rov.chargerState'],
       ['poe-type', 'reading', 'rov.poeType'],
+      ['charger-temperature', 'reading', 'rov.chargerTemperature'],
       ['hull-temperature', 'reading', 'rov.hullTemperature'],
       ['hull-humidity', 'reading', 'rov.hullHumidity'],
       ['hull-pressure', 'reading', 'rov.hullPressure'],

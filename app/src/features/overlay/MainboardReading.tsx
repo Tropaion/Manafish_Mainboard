@@ -40,8 +40,9 @@ import { readingStateLabel } from './widgets/readingFreshness';
  * The PoE readout opens a menu that sets the charger's input limit by PSE
  * type (rov.poeLimit.set); a type set by hand shows with an asterisk in yellow.
  * The charger readout opens a menu that caps the charge current
- * (rov.chargeLimit.set); below 2.0 A it shows an asterisk in yellow, and a
- * missing pack shows as "No pack" in grey.
+ * (rov.chargeLimit.set) or switches charging off; below 2.0 A it shows an
+ * asterisk in yellow, "Off" in yellow while charging is off, and a missing
+ * pack as "No pack" in grey.
  * Other readings and displays fall back to the generic CapabilityWidget.
  */
 const never = (): boolean => false;
@@ -137,6 +138,7 @@ const SPECS = new Map<string, Spec>([
   ['rov.hullHumidity', numeric(m.overlay_mainboard_humidity_short, HumidityIcon)],
   ['rov.hullPressure', numeric(m.overlay_mainboard_pressure_short, PressureIcon)],
   ['rov.socTemperature', numeric(m.overlay_mainboard_soc_short, CircuitIcon)],
+  ['rov.chargerTemperature', numeric(m.overlay_mainboard_charger_temp_short, ThermometerIcon)],
 ]);
 
 /** The readout of a mainboard reading; undefined for any other reading. */

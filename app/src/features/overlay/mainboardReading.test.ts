@@ -70,3 +70,10 @@ describe('mainboard readouts', () => {
     expect(action(null)).toBe('');
   });
 });
+
+describe('charger temperature readout', () => {
+  it('shows the LTC4162 die temperature with one decimal', () => {
+    expect(shown('rov.chargerTemperature', 108.94, '°C')).toBe('108.9°C');
+    expect(specOf('rov.chargerTemperature').label()).toBe('ChgT');
+  });
+});

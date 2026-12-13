@@ -5,7 +5,7 @@ import { OverlayAnchor, OverlayWidgetType, type OverlayWidget } from '@/stores/o
  * service (software/src/rov_firmware). They render as compact readouts
  * (features/overlay/MainboardReading.tsx): ESC power, which toggles when
  * clicked, alone at the top centre, and two columns at the top right: power
- * (battery, charger, PoE) and hull (temperature, humidity, pressure, SoC temperature). 10x2 is a supported text
+ * (battery, charger, PoE, charger temperature) and hull (temperature, humidity, pressure, SoC temperature). 10x2 is a supported text
  * footprint (overlayWidgetSizes.ts), the size of the built-in readouts.
  */
 type Placement = [
@@ -44,6 +44,7 @@ const COLUMNS: readonly (readonly [id: string, sourceId: string, label: string])
     ['battery-voltage', 'rov.batteryVoltage', 'Battery voltage'],
     ['charger-state', 'rov.chargerState', 'Charger state'],
     ['poe-type', 'rov.poeType', 'PoE'],
+    ['charger-temperature', 'rov.chargerTemperature', 'Charger temperature'],
   ],
   [
     ['hull-temperature', 'rov.hullTemperature', 'Hull temperature'],
